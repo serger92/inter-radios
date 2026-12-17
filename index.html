@@ -89,6 +89,11 @@ select option{background:var(--panel)}
 .head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:14px}
 .head h2{font:600 18px Inter;margin:0}
 .head span{color:var(--dim);font-size:13px}
+.head{flex-wrap:wrap}.head h2{margin-right:auto}
+.cc[hidden]{display:none}
+.cc{display:flex;gap:4px;padding:3px;border-radius:99px;background:var(--glass);border:1px solid var(--line)}
+.cc button{height:36px;padding:0 14px;border:0;border-radius:99px;background:none;color:var(--mute);font-size:14px;font-weight:500}
+.cc button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:14px}
 .tile{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:12px;padding:16px;border-radius:20px;border:1px solid var(--line);background:var(--glass);text-align:left;width:100%;height:100%;transition:transform .15s,background .2s,border-color .2s,box-shadow .2s}
 .tile:hover{transform:translateY(-3px);background:var(--glass2)}
@@ -177,7 +182,7 @@ select option{background:var(--panel)}
       <div class="meta">
         <span class="pill"><b></b><span id="npState">Rien en lecture</span></span>
         <h1 id="npName">Choisissez une radio</h1>
-        <div class="sub" id="npGenre">Plus de 30 stations, et tout l’annuaire dans Explorer</div>
+        <div class="sub" id="npGenre">Près de 60 stations françaises et américaines, et tout l’annuaire dans Explorer</div>
         <div class="wave" id="wave" aria-hidden="true"></div>
         <div class="ctrls">
           <button class="cb" id="prev" aria-label="Station précédente"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 5h2v14H6zM20 5v14L9 12z"/></svg></button>
@@ -193,7 +198,7 @@ select option{background:var(--panel)}
     </section>
 
     <section>
-      <div class="head"><h2 id="title">Toutes les stations</h2><span id="info"></span></div>
+      <div class="head"><h2 id="title">Toutes les stations</h2><div class="cc" id="cc" role="group" aria-label="Pays de l’annuaire" hidden><button data-cc="FR">France</button><button data-cc="US">États-Unis</button></div><span id="info"></span></div>
       <div class="grid" id="grid"></div>
     </section>
   </main>
@@ -250,6 +255,26 @@ const STATIONS = [
   {id:'fmjazz',name:'France Musique Jazz',genre:'Webradio',cat:'jazz',c:'#a3006a',url:RF('francemusiquelajazz'),q:'France Musique La Jazz'},
   {id:'fmbaroque',name:'France Musique Baroque',genre:'Webradio',cat:'jazz',c:'#7c0f52',url:RF('francemusiquebaroque'),q:'France Musique Baroque'},
   {id:'fmcontemp',name:'France Musique Classique Plus',genre:'Webradio',cat:'jazz',c:'#90105e',url:RF('francemusiqueclassiqueplus'),q:'France Musique Classique Plus'},
+  {id:'us-kexp',ab:'KEXP',name:'KEXP Seattle',genre:'Indie, rock',cat:'usa',cc:'US',c:'#f7a800',ink:'#000',url:'https://kexp-mp3-128.streamguys1.com/kexp128.mp3',q:'KEXP'},
+  {id:'us-kcrw',ab:'KCRW',name:'KCRW Los Angeles',genre:'Éclectique, NPR',cat:'usa',cc:'US',c:'#e4002b',url:'https://kcrw.streamguys1.com/kcrw_192k_mp3_on_air',q:'KCRW'},
+  {id:'us-wnyc',ab:'WNYC',name:'WNYC New York',genre:'Info, NPR',cat:'usa',cc:'US',c:'#d5202a',url:'https://fm939.wnyc.org/wnycfm',q:'WNYC'},
+  {id:'us-wqxr',ab:'WQXR',name:'WQXR New York',genre:'Classique',cat:'usa',cc:'US',c:'#1f4e8c',url:'https://stream.wqxr.org/wqxr',q:'WQXR'},
+  {id:'us-kqed',ab:'KQED',name:'KQED San Francisco',genre:'Info, NPR',cat:'usa',cc:'US',c:'#0072ce',url:'https://streams.kqed.org/kqedradio',q:'KQED'},
+  {id:'us-wbur',ab:'WBUR',name:'WBUR Boston',genre:'Info, NPR',cat:'usa',cc:'US',c:'#c8102e',url:'https://icecast-stream.wbur.org/wbur',q:'WBUR'},
+  {id:'us-wfmu',ab:'WFMU',name:'WFMU',genre:'Freeform',cat:'usa',cc:'US',c:'#2d2d2d',url:'https://stream0.wfmu.org/freeform-128k.mp3',q:'WFMU'},
+  {id:'us-current',ab:'CUR',name:'The Current',genre:'Indie, Minneapolis',cat:'usa',cc:'US',c:'#e2231a',url:'https://current.stream.publicradio.org/current.mp3',q:'The Current'},
+  {id:'us-kutx',ab:'KUTX',name:'KUTX Austin',genre:'Musique live, Texas',cat:'usa',cc:'US',c:'#f15a22',url:'https://kut.streamguys1.com/kutx-free',q:'KUTX'},
+  {id:'us-wwoz',ab:'WWOZ',name:'WWOZ New Orleans',genre:'Jazz, blues, funk',cat:'usa',cc:'US',c:'#6a2c91',url:'https://wwoz-sc.streamguys1.com/wwoz-hi.mp3',q:'WWOZ'},
+  {id:'us-wbgo',ab:'WBGO',name:'WBGO Newark',genre:'Jazz',cat:'usa',cc:'US',c:'#00539b',url:'https://wbgo.streamguys1.com/wbgo128',q:'WBGO'},
+  {id:'us-kjazz',ab:'KJZZ',name:'KJazz 88.1',genre:'Jazz, Los Angeles',cat:'usa',cc:'US',c:'#0d6e6e',url:'https://ice7.securenetsystems.net/KJAZZ',q:'KJazz'},
+  {id:'us-kusc',ab:'KUSC',name:'KUSC',genre:'Classique, Los Angeles',cat:'usa',cc:'US',c:'#990000',url:'https://kusc.streamguys1.com/kusc-128k.mp3',q:'KUSC'},
+  {id:'us-rp',ab:'RP',name:'Radio Paradise',genre:'Éclectique, Californie',cat:'usa',cc:'US',c:'#2f7d32',url:'https://stream.radioparadise.com/mp3-192',q:'Radio Paradise'},
+  {id:'us-soma-gs',ab:'SOMA',name:'SomaFM Groove Salad',genre:'Ambient, downtempo',cat:'usa',cc:'US',c:'#5b8c2a',url:'https://ice2.somafm.com/groovesalad-128-mp3',q:'SomaFM Groove Salad'},
+  {id:'us-soma-dz',ab:'SOMA',name:'SomaFM Drone Zone',genre:'Ambient',cat:'usa',cc:'US',c:'#3a4d6b',url:'https://ice2.somafm.com/dronezone-128-mp3',q:'SomaFM Drone Zone'},
+  {id:'us-soma-ip',ab:'SOMA',name:'SomaFM Indie Pop Rocks',genre:'Indie pop',cat:'usa',cc:'US',c:'#d6336c',url:'https://ice2.somafm.com/indiepop-128-mp3',q:'SomaFM Indie Pop Rocks'},
+  {id:'us-soma-sa',ab:'SOMA',name:'SomaFM Secret Agent',genre:'Lounge, spy',cat:'usa',cc:'US',c:'#8a6d1e',url:'https://ice2.somafm.com/secretagent-128-mp3',q:'SomaFM Secret Agent'},
+  {id:'us-soma-lush',ab:'SOMA',name:'SomaFM Lush',genre:'Voix douces, électro',cat:'usa',cc:'US',c:'#b05fa3',url:'https://ice2.somafm.com/lush-128-mp3',q:'SomaFM Lush'},
+  {id:'us-soma-def',ab:'SOMA',name:'SomaFM DEF CON',genre:'Électro, hacker',cat:'usa',cc:'US',c:'#222',url:'https://ice2.somafm.com/defcon-128-mp3',q:'SomaFM DEF CON'},
 ];
 const SKINS = [
   ['aurora','Aurora','conic-gradient(#ff2d7a,#4f46e5,#00c2ff,#ff2d7a)','#07070d'],
@@ -259,13 +284,14 @@ const SKINS = [
   ['noir','Noir absolu','radial-gradient(#2a2a2a,#000 70%)','#000000'],
   ['clair','Clair','conic-gradient(#ffffff,#c7d2fe,#a5f3fc,#ffffff)','#f3f1fa'],
 ];
-const TABS = [['all','Toutes les stations'],['fav','Favoris'],['info','Info & talk'],['musique','Musique'],['fip','FIP'],['jazz','Classique & jazz'],['explore','Explorer']];
+const TABS = [['all','Toutes les stations'],['fav','Favoris'],['info','Info & talk'],['musique','Musique'],['fip','FIP'],['jazz','Classique & jazz'],['usa','USA'],['explore','Explorer']];
 const API = ['de1','nl1','at1','fi1'].map(h=>`https://${h}.api.radio-browser.info/json`);
 
 const $ = i => document.getElementById(i);
 const esc = s => String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const store = {get(k,d){try{return JSON.parse(localStorage.getItem('radiofr:'+k))??d}catch{return d}},set(k,v){try{localStorage.setItem('radiofr:'+k,JSON.stringify(v))}catch{}}};
 const initials = n => { const w = n.replace(/[^\p{L}\p{N} &]/gu,'').split(/\s+/).filter(x=>x&&x!=='&'); if (!w.length) return '♪'; if (w.length===1) return (w[0].length<=5?w[0]:w[0].slice(0,2)).toUpperCase(); return w.slice(0,3).map(x=>/^\d/.test(x)?x:x[0]).join('').toUpperCase(); };
+const lab = s => s.ab || initials(s.name);
 const norm = s => (s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 const hue = str => { let h=0; for(const ch of str) h=(h*31+ch.charCodeAt(0))%360; return `hsl(${h} 65% 45%)`; };
 // station colour used for glows: dark brand colours fall back to violet so the aurora stays visible
@@ -281,6 +307,7 @@ const ICON = {
   heartO:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20s-7.5-5-7.5-10.2A4.3 4.3 0 0 1 12 7.2a4.3 4.3 0 0 1 7.5 2.6C19.5 15 12 20 12 20z"/></svg>'
 };
 
+let exCC = store.get('cc','FR') === 'US' ? 'US' : 'FR';
 let tab = store.get('tab','all'), favs = store.get('favs',{}), explore = [], exploreQ = null;
 let list = [], cur = null, state = 'idle', sleepT = null, searchT = null;
 if (!TABS.some(t=>t[0]===tab)) tab='all';
@@ -289,9 +316,9 @@ audio.volume = store.get('vol',0.8);
 
 $('wave').innerHTML = Array.from({length:56},(_,i)=>`<i style="--h:${Math.round(14+Math.abs(Math.sin(i*.55)*Math.cos(i*.17))*38)}px;--t:${(.6+((i*37)%7)/10).toFixed(2)}s;--dl:-${((i*13)%10)/10}s"></i>`).join('');
 
-function logoInner(s){ return s.favicon ? `<img src="${esc(s.favicon)}" alt="" loading="lazy" onerror="this.replaceWith(document.createTextNode('${esc(initials(s.name))}'))">` : esc(initials(s.name)); }
+function logoInner(s){ return s.favicon ? `<img src="${esc(s.favicon)}" alt="" loading="lazy" onerror="this.replaceWith(document.createTextNode('${esc(lab(s))}'))">` : esc(lab(s)); }
 function paint(el,s){
-  el.textContent = initials(s.name);
+  el.textContent = lab(s);
   if (s.favicon){ const i=new Image(); i.alt=''; i.onload=()=>{el.textContent='';el.append(i)}; i.src=s.favicon; }
 }
 function setStationColour(s){
@@ -315,6 +342,8 @@ function visible(){
 function render(){
   list = visible();
   $('title').textContent = TABS.find(t=>t[0]===tab)[1];
+  $('cc').hidden = tab!=='explore';
+  for (const b of $('cc').children) b.setAttribute('aria-pressed', b.dataset.cc===exCC);
   const g = $('grid');
   if (!list.length){
     g.innerHTML = `<div class="empty">${tab==='fav' && !$('q').value ? 'Aucun favori pour l’instant. Touchez le cœur d’une radio pour l’ajouter ici.' : tab==='explore' ? (exploreQ===null?'Chargement de l’annuaire…':'Aucune station trouvée.') : 'Aucune radio ne correspond. Essayez Explorer pour chercher dans tout l’annuaire.'}</div>`;
@@ -342,7 +371,7 @@ const fromRB = x => ({id:'rb:'+x.stationuuid,name:(x.name||'').trim(),genre:[x.s
 
 async function loadExplore(q=''){
   exploreQ = null; render();
-  const p = new URLSearchParams({countrycode:'FR',hidebroken:'true',order:'clickcount',reverse:'true',limit:'200'});
+  const p = new URLSearchParams({countrycode:exCC,hidebroken:'true',order:'clickcount',reverse:'true',limit:'200'});
   if (q) p.set('name',q);
   try{
     const data = await api('/stations/search?'+p);
@@ -355,7 +384,7 @@ async function loadExplore(q=''){
 }
 
 async function findAlt(s){
-  const p = new URLSearchParams({name:s.q||s.name,countrycode:'FR',hidebroken:'true',order:'clickcount',reverse:'true',limit:'8'});
+  const p = new URLSearchParams({name:s.q||s.name,countrycode:s.cc||'FR',hidebroken:'true',order:'clickcount',reverse:'true',limit:'8'});
   const data = await api('/stations/search?'+p);
   const urls = data.map(x=>x.url_resolved||x.url).filter(Boolean);
   urls.sort((a,b)=>(b.startsWith('https')?1:0)-(a.startsWith('https')?1:0));
@@ -438,6 +467,7 @@ $('grid').addEventListener('click',e=>{
   const s=list[+c.dataset.i];
   if (cur && cur.id===s.id && (state==='playing'||state==='loading')) toggle(); else play(s);
 });
+$('cc').addEventListener('click',e=>{ const b=e.target.closest('[data-cc]'); if(!b||b.dataset.cc===exCC) return; exCC=b.dataset.cc; store.set('cc',exCC); loadExplore($('q').value.trim()); });
 $('q').addEventListener('input',()=>{
   if (tab==='explore'){ clearTimeout(searchT); searchT=setTimeout(()=>loadExplore($('q').value.trim()),400); }
   else render();

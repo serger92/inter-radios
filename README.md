@@ -1,6 +1,6 @@
 # Radios françaises
 
-Webapp pour écouter en direct les radios françaises, dans un seul fichier HTML, sans installation ni compte.
+Webapp pour écouter en direct les radios françaises (et une sélection de radios américaines), dans un seul fichier HTML, sans installation ni compte.
 
 **▶ En ligne : https://serger92.github.io/radios-fr**
 
@@ -8,13 +8,21 @@ Interface « Aurora glass » : fond sombre avec des halos qui prennent la couleu
 
 ## Fonctionnalités
 
-- **38 stations** classées par catégorie :
+- **58 stations** classées par catégorie :
   - **Info & talk** : France Inter, franceinfo, France Culture, ici Paris, RTL, Europe 1, RMC, BFM Business, Sud Radio, RFI
   - **Musique** : France Musique, Mouv', NRJ, Chérie FM, Nostalgie, Rire & Chansons, Skyrock, Fun Radio, RTL2, Europe 2, Radio Nova, OÜI FM, Radio FG, Radio Meuh
   - **FIP** : FIP et ses webradios (Jazz, Rock, Groove, Electro, Monde, Reggae, Nouveautés, Pop)
   - **Classique & jazz** : Radio Classique, TSF Jazz, webradios France Musique
-- **Explorer** : environ 200 radios françaises de l'annuaire libre [radio-browser.info](https://www.radio-browser.info), triées par popularité, avec recherche par nom (radios locales comprises).
+  - **USA** : KEXP, KCRW, WNYC, WQXR, KQED, WBUR, WFMU, The Current, KUTX, WWOZ, WBGO, KJazz, KUSC, Radio Paradise et 6 chaînes SomaFM
+- **Explorer** : environ 200 radios françaises ou américaines (bouton France / États-Unis) de l'annuaire libre [radio-browser.info](https://www.radio-browser.info), triées par popularité, avec recherche par nom (radios locales comprises).
 - **Secours automatique** : si un flux ne répond pas, l'app cherche la station dans radio-browser.info et essaie les autres adresses connues.
+- **6 thèmes de couleurs** au choix, mémorisés dans le navigateur :
+  - **Aurora** (par défaut) : fond sombre, halo à la couleur de la station en cours
+  - **Minuit** : bleus profonds et violet
+  - **Coucher de soleil** : orange, rose et or
+  - **Lagon** : turquoise et bleu océan
+  - **Noir absolu** : noir pur sans halo, idéal pour les écrans OLED et la nuit
+  - **Clair** : fond clair, verre dépoli blanc
 - **Recherche** par nom ou par genre.
 - **Favoris**, volume et dernière station écoutée, conservés dans le navigateur.
 - **Minuterie de mise en veille** : 15 min, 30 min, 1 h ou 1 h 30.
@@ -54,7 +62,9 @@ Les stations sont définies dans la liste `STATIONS`, au début du script de `in
 | --- | --- |
 | `id` | Identifiant unique (sert aux favoris) |
 | `name`, `genre` | Texte affiché |
-| `cat` | Catégorie : `info`, `musique`, `fip` ou `jazz` |
+| `cat` | Catégorie : `info`, `musique`, `fip`, `jazz` ou `usa` |
+| `cc` | Facultatif : pays pour le secours (`FR` par défaut, `US` pour les radios américaines) |
+| `ab` | Facultatif : texte du logo (sinon les initiales du nom) |
 | `c` | Couleur de la station (pochette et halo) |
 | `url` | Adresse du flux audio, en `https` de préférence |
 | `q` | Facultatif : nom à chercher dans radio-browser.info si le flux échoue |
