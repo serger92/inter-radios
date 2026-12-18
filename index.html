@@ -224,6 +224,89 @@ input[type=color]:disabled{opacity:.35;cursor:not-allowed}
 .track svg{width:16px;height:16px;flex:none;color:var(--st)}
 .track span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .track b{font-weight:600}
+.cb[hidden]{display:none}
+.track{cursor:pointer;border:0;background:none;padding:4px 10px 4px 4px;margin-left:-4px;border-radius:12px;text-align:left;transition:background .2s}
+.track:hover{background:var(--glass2)}
+.ha{position:absolute;top:8px;right:var(--o,44px);width:36px;height:36px;border:0;border-radius:50%;background:none;color:var(--dim);display:grid;place-items:center;opacity:0;transition:opacity .2s,color .2s}
+.ha svg{width:19px;height:19px}.ha:hover{color:var(--ink)}
+.cell:hover .ha,.ha:focus-visible,.ha[aria-pressed=true]{opacity:1}
+.ha[aria-pressed=true]{color:var(--st);cursor:default}
+.cell:has(.tile.on) .ha{right:calc(var(--o,44px) + 32px)}
+.cell[draggable=true]{cursor:grab}
+.cell.drag{opacity:.4}
+.cell.over .tile{outline:2px dashed var(--st);outline-offset:3px}
+.mvb{position:absolute;right:8px;bottom:8px;display:flex;gap:4px}
+.mvb button{width:36px;height:36px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--ink);display:grid;place-items:center}
+.mvb button:disabled{opacity:.3;cursor:default}
+.mvb svg{width:16px;height:16px}
+.surp[hidden]{display:none}
+.surp[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.hlist{display:grid;gap:4px;margin:0 22px}
+.hit{display:grid;grid-template-columns:48px 1fr;gap:2px 12px;padding:10px;border-radius:14px;align-items:start}
+.hit:hover{background:var(--glass)}
+.hit .cv{grid-row:span 3;width:48px;height:48px;border-radius:10px;object-fit:cover;background:var(--glass2);display:grid;place-items:center;color:var(--st)}
+.hit .cv svg{width:20px;height:20px}
+.hit b{font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hit small{color:var(--mute);font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hit .lk{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.hit .lk a{height:28px;padding:0 10px;border-radius:99px;border:1px solid var(--line);background:var(--glass2);color:var(--ink);font-size:12px;font-weight:600;text-decoration:none;display:inline-flex;align-items:center}
+.hit .lk a:hover{border-color:var(--dim)}
+.hempty{margin:0 22px;padding:30px;text-align:center;color:var(--mute);border:1px dashed var(--line);border-radius:16px}
+.eqv{min-width:52px;text-align:right;color:var(--mute);font-variant-numeric:tabular-nums}
+.row .rv{display:flex;align-items:center;gap:10px;justify-content:flex-end;flex:1}
+.hero{position:relative}
+.fsb{position:absolute;top:14px;right:14px;width:40px;height:40px;border:0;border-radius:12px;background:none;color:var(--mute);display:grid;place-items:center;z-index:2;transition:background .2s,color .2s}
+.fsb:hover{background:var(--glass2);color:var(--ink)}
+.fsb svg{width:20px;height:20px}
+.fsclock{display:none}
+body.fs{overflow:hidden}
+body.fs aside,body.fs main>section:not(.hero),body.fs .mini{display:none!important}
+body.fs .app{display:block}
+body.fs main{padding:0}
+body.fs .hero{position:fixed;inset:0;z-index:20;border-radius:0;border:0;box-shadow:none;background:transparent;backdrop-filter:none;-webkit-backdrop-filter:none;
+  display:grid;grid-template-columns:min(46vh,38vw) minmax(0,1fr);gap:5vw;align-items:center;align-content:center;padding:6vh 6vw}
+body.fs .meta{display:block}
+body.fs .art{width:min(46vh,38vw);font-size:min(9vh,7vw);border-radius:min(4vh,3vw);grid-row:auto}
+body.fs .pill,body.fs .hero h1,body.fs .hero .sub,body.fs .site,body.fs .track,body.fs .viz,body.fs .ctrls{grid-column:auto}
+body.fs .hero h1{font-size:clamp(40px,7vw,104px);white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;margin:16px 0 10px}
+body.fs .hero .sub{font-size:clamp(16px,1.8vw,24px)}
+body.fs .track{font-size:clamp(17px,2vw,26px);margin-top:16px}
+body.fs .track img{width:clamp(44px,6vh,72px);height:clamp(44px,6vh,72px);border-radius:10px}
+body.fs .viz{height:16vh;margin:3vh 0}
+body.fs .vol{display:flex}
+body.fs #histBtn:not([hidden]){display:grid}
+body.fs .fsb{top:3vh;right:3vw;width:52px;height:52px;background:var(--glass2);color:var(--ink)}
+body.fs .fsclock{display:block;position:absolute;top:3vh;left:6vw;font:600 clamp(22px,3vw,40px) "Space Grotesk",sans-serif;color:var(--mute);font-variant-numeric:tabular-nums}
+@media(max-aspect-ratio:1/1){
+  body.fs .hero{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center;gap:3vh;padding:11vh 6vw 4vh;overflow-y:auto;align-content:safe center}
+  body.fs .viz{height:10vh;margin:2vh 0}
+  body.fs .hero h1{margin:12px 0 6px}
+  body.fs .art{width:min(54vw,27vh);font-size:min(11vw,6vh)}
+  body.fs .ctrls{justify-content:center;flex-wrap:wrap}
+  body.fs .track{justify-content:center;justify-self:center;max-width:100%}
+  body.fs .vol{display:none}
+  body.fs .hero h1{font-size:clamp(32px,9vw,80px)}
+}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 22px 0}
+.stile{padding:14px 16px;border:1px solid var(--line);border-radius:16px;background:var(--glass)}
+.stile small{display:block;font-size:13px;color:var(--mute)}
+.stile b{display:block;margin-top:4px;font:700 26px/1.1 "Space Grotesk",sans-serif;font-variant-numeric:tabular-nums}
+.top{display:grid;gap:10px;margin:0 22px}
+.trow{display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr) 64px;align-items:center;gap:12px;font-size:14px}
+.trow .n{display:flex;align-items:center;gap:8px;overflow:hidden;white-space:nowrap}
+.trow .n span{overflow:hidden;text-overflow:ellipsis}
+.trow .n i{width:10px;height:10px;border-radius:3px;flex:none}
+.trow .bar{height:12px;border-radius:0 4px 4px 0;background:color-mix(in srgb,var(--ink) 70%,var(--h2));min-width:2px}
+.trow .v{text-align:right;color:var(--mute);font-variant-numeric:tabular-nums}
+.days{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;align-items:end;height:150px;margin:0 22px;padding-top:22px;border-bottom:1px solid var(--line)}
+.day{position:relative;display:flex;flex-direction:column;justify-content:flex-end;height:100%;outline:none}
+.day .col{width:min(100%,34px);margin:0 auto;border-radius:4px 4px 0 0;background:color-mix(in srgb,var(--ink) 70%,var(--h2));min-height:2px}
+.day .lbl{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:12px;color:var(--ink);font-variant-numeric:tabular-nums;opacity:0;transition:opacity .15s}
+.day.max .lbl,.day:hover .lbl,.day:focus .lbl{opacity:1}
+.day:hover .col,.day:focus .col{filter:brightness(1.25)}
+.dnames{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;margin:6px 22px 0;font-size:12px;color:var(--dim);text-align:center}
+.dnames .today{color:var(--ink);font-weight:600}
+@media(max-width:560px){.tiles{grid-template-columns:1fr 1fr}.tiles .stile:last-child{grid-column:1/-1}.trow{grid-template-columns:minmax(0,110px) minmax(0,1fr) 56px}}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .tip{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);opacity:0;padding:10px 16px;border-radius:99px;background:var(--panel);border:1px solid var(--line);font-size:14px;z-index:9;transition:.25s;pointer-events:none}
 .tip.show{opacity:1;transform:translate(-50%,0)}
@@ -250,9 +333,10 @@ input[type=color]:disabled{opacity:.35;cursor:not-allowed}
   #sleep{flex:1;min-width:92px;padding:0 8px}
   .vol{display:none}
   .grid{grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}
-  .hf,.hs{opacity:1}
+  .hf,.hs,.ha{opacity:1}
   .site{grid-column:2;margin-top:2px;font-size:13px;justify-self:start}
   .track{grid-column:1/-1;margin-top:0;font-size:14px}
+  #histBtn{display:none}
   .mini{display:flex;position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:5;align-items:center;gap:12px;padding:10px 10px 10px 12px;border-radius:20px;background:color-mix(in srgb,var(--panel) 85%,transparent);border:1px solid var(--line);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);transform:translateY(140%);transition:transform .3s}
   .mini.show{transform:none}
   .mini .logo{width:44px;height:44px}
@@ -279,19 +363,22 @@ input[type=color]:disabled{opacity:.35;cursor:not-allowed}
 
   <main>
     <section class="hero" id="hero" aria-live="polite">
+      <div class="fsclock" id="fsClock" aria-hidden="true"></div>
+      <button class="fsb" id="fsBtn" aria-label="Plein écran" title="Plein écran (touche F)" data-ia="aria-label:fsOn,title:fsOnK"></button>
       <div class="art" id="art">FR</div>
       <div class="meta">
         <span class="pill"><b></b><span id="npState">Rien en lecture</span></span>
         <h1 id="npName">Choisissez une radio</h1>
-        <div class="sub" id="npGenre">Plus de 130 stations en France, en Europe et aux États-Unis</div>
+        <div class="sub" id="npGenre">Plus de 180 stations en France, en Europe et dans le monde</div>
         <a class="site" id="npSite" target="_blank" rel="noopener" hidden></a>
-        <div class="track" id="npTrack" hidden></div>
+        <button class="track" id="npTrack" hidden data-ia="title:histOpen"></button>
         <canvas class="viz" id="viz" aria-hidden="true"></canvas>
         <div class="ctrls">
           <button class="cb" id="prev" aria-label="Station précédente" data-ia="aria-label:prevSt"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 5h2v14H6zM20 5v14L9 12z"/></svg></button>
           <button class="cb play" id="play" aria-label="Lecture"></button>
           <button class="cb" id="next" aria-label="Station suivante" data-ia="aria-label:nextSt"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 5h2v14h-2zM4 5v14l11-7z"/></svg></button>
           <button class="cb fav" id="npFav" aria-label="Ajouter aux favoris" aria-pressed="false"></button>
+          <button class="cb" id="histBtn" hidden aria-label="Titres écoutés" title="Titres écoutés" data-ia="aria-label:histTitle,title:histTitle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h11M4 12h11M4 18h7"/><path d="M19 14v6M17 18l2 2 2-2" stroke-linejoin="round"/></svg></button>
           <div class="vol"><button class="cb" id="mute" aria-label="Couper le son" data-ia="aria-label:mute"></button><input id="vol" type="range" min="0" max="1" step="0.01" value="0.8" aria-label="Volume"></div>
           <select id="sleep" aria-label="Minuterie de mise en veille" data-ia="aria-label:sleepL">
             <option value="0" data-i="sleep0">Veille</option><option value="15" data-i="sleep15">Veille 15 min</option><option value="30" data-i="sleep30">Veille 30 min</option><option value="60" data-i="sleep60">Veille 1 h</option><option value="90" data-i="sleep90">Veille 1 h 30</option>
@@ -301,7 +388,7 @@ input[type=color]:disabled{opacity:.35;cursor:not-allowed}
     </section>
 
     <section>
-      <div class="head"><h2 id="title">Toutes les stations</h2><label class="cc" id="cc" hidden><span class="fi" id="ccFlag"></span><select id="ccSel" aria-label="Pays de l’annuaire" data-ia="aria-label:dirCountry"></select></label><span id="info"></span><button class="surp" id="surprise" title="Une radio au hasard (touche S)" data-ia="title:surpriseL"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8" cy="8" r="1.3" fill="currentColor"/><circle cx="16" cy="16" r="1.3" fill="currentColor"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/><circle cx="16" cy="8" r="1.3" fill="currentColor"/><circle cx="8" cy="16" r="1.3" fill="currentColor"/></svg><span data-i="surprise">Surprise</span></button><label class="sort"><span class="vh" data-i="sortL">Trier les radios</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4v16M3 16l4 4 4-4M17 20V4M13 8l4-4 4 4"/></svg><select id="sort"><option value="def" data-i="sortDef">Ordre par défaut</option><option value="az" data-i="sortAz">Nom de A à Z</option><option value="za" data-i="sortZa">Nom de Z à A</option><option value="cc" data-i="sortCc">Par pays</option><option value="genre" data-i="sortGenre">Par genre</option></select></label></div>
+      <div class="head"><h2 id="title">Toutes les stations</h2><label class="cc" id="cc" hidden><span class="fi" id="ccFlag"></span><select id="ccSel" aria-label="Pays de l’annuaire" data-ia="aria-label:dirCountry"></select></label><span id="info"></span><button class="surp" id="reorder" hidden aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4v16M4 8l4-4 4 4M16 20V4M12 16l4 4 4-4"/></svg><span id="reorderL" data-i="reorder">Réorganiser</span></button><button class="surp" id="surprise" title="Une radio au hasard (touche S)" data-ia="title:surpriseL"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8" cy="8" r="1.3" fill="currentColor"/><circle cx="16" cy="16" r="1.3" fill="currentColor"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/><circle cx="16" cy="8" r="1.3" fill="currentColor"/><circle cx="8" cy="16" r="1.3" fill="currentColor"/></svg><span data-i="surprise">Surprise</span></button><label class="sort"><span class="vh" data-i="sortL">Trier les radios</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4v16M3 16l4 4 4-4M17 20V4M13 8l4-4 4 4"/></svg><select id="sort"><option value="def" data-i="sortDef">Ordre par défaut</option><option value="az" data-i="sortAz">Nom de A à Z</option><option value="za" data-i="sortZa">Nom de Z à A</option><option value="cc" data-i="sortCc">Par pays</option><option value="genre" data-i="sortGenre">Par genre</option></select></label></div>
       <div class="recent" id="recent" hidden><div class="rh"><span data-i="recent">Écoutées récemment</span><button id="recClear" data-i="clear">Effacer</button></div><div class="rl" id="recList"></div></div>
       <div class="ccf" id="ccf" role="group" aria-label="Filtrer par pays" data-ia="aria-label:filterCc" hidden></div>
       <div class="grid" id="grid"></div>
@@ -363,11 +450,50 @@ input[type=color]:disabled{opacity:.35;cursor:not-allowed}
     <div class="mylist" id="mineList"></div>
   </div>
 
+  <h3 data-i="sound">Son</h3>
+  <div class="pane">
+    <p class="msg" data-i="eqHelp">Réglez les graves et les aigus. L’égaliseur agit sur les radios qui autorisent l’analyse du son (les mêmes que le spectre réel).</p>
+    <div class="row"><label for="eqB" data-i="bass">Graves</label><span class="rv"><input type="range" id="eqB" min="-12" max="12" step="1"><span class="eqv" id="eqBv"></span></span></div>
+    <div class="row"><label for="eqT" data-i="treble">Aigus</label><span class="rv"><input type="range" id="eqT" min="-12" max="12" step="1"><span class="eqv" id="eqTv"></span></span></div>
+    <div class="btns"><button class="btn" id="eqReset" data-i="eqReset">Remettre à zéro</button></div>
+    <p class="msg" id="eqMsg" role="status"></p>
+  </div>
+
+  <h3 data-i="myListening">Mon écoute</h3>
+  <div class="pane">
+    <p class="msg" data-i="myListeningHelp">Vos titres écoutés et le temps passé sur chaque radio, calculés dans votre navigateur.</p>
+    <div class="btns"><button class="btn main" id="statFromSet" data-i="statTitle">Statistiques d’écoute</button><button class="btn" id="histFromSet" data-i="histSee">Voir les titres écoutés</button></div>
+  </div>
+
+  <h3 data-i="backup">Sauvegarde</h3>
+  <div class="pane">
+    <p class="msg" data-i="backupHelp">Enregistrez vos stations, favoris, thème, image de fond et réglages dans un fichier, puis importez-le sur un autre appareil ou navigateur.</p>
+    <div class="btns">
+      <button class="btn main" id="expBtn" data-i="exportBtn">Exporter mes réglages</button>
+      <label class="btn" for="impFile" data-i="importBtn">Importer un fichier</label>
+      <input type="file" id="impFile" accept=".json,application/json" class="vh">
+    </div>
+    <p class="msg" id="bkMsg" role="status"></p>
+  </div>
+
   <h3 data-i="app">Application</h3>
   <div class="pane">
     <p class="msg" id="instMsg"></p>
     <div class="btns"><button class="btn main" id="instBtn" hidden data-i="installBtn">Installer InterRadios</button></div>
   </div>
+  <footer></footer>
+</dialog>
+<dialog class="set" id="histDlg" aria-labelledby="histTitle">
+  <header><h2 id="histTitle" data-i="histTitle">Titres écoutés</h2><button class="x" id="histClose" aria-label="Fermer" data-ia="aria-label:close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></header>
+  <p class="msg" style="margin:16px 22px 8px" data-i="histHelp">Les derniers morceaux entendus sur les radios qui publient leurs titres. Retrouvez-les sur votre service de musique.</p>
+  <div class="hlist" id="histList"></div>
+  <div class="btns" style="margin:14px 22px 0"><button class="btn" id="histClear" data-i="histClear">Effacer l’historique</button></div>
+  <footer></footer>
+</dialog>
+<dialog class="set" id="statDlg" aria-labelledby="statTitle">
+  <header><h2 id="statTitle" data-i="statTitle">Statistiques d’écoute</h2><button class="x" id="statClose" aria-label="Fermer" data-ia="aria-label:close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></header>
+  <div id="statBody"></div>
+  <div class="btns" style="margin:18px 22px 0"><button class="btn" id="statClear" data-i="statClear">Effacer les statistiques</button></div>
   <footer></footer>
 </dialog>
 <div class="tip" id="tip" role="status"></div>
@@ -465,7 +591,7 @@ const SKINS = [
   {id:'glacier',name:'Glacier',mode:'light',bg:'#f2f7f9',ink:'#0f1f2a',h1:'#22d3ee',h2:'#93c5fd',h3:'#e0f2fe',ao:.55},
   {id:'blanc',name:'Blanc pur',mode:'light',bg:'#ffffff',ink:'#111111',h1:null,h2:'#e5e7eb',h3:'#f3f4f6',ao:0},
 ];
-const TABS = [['all','Toutes les stations'],['fav','Favoris'],['mine','Mes stations'],['info','Info & talk'],['musique','Musique'],['fip','FIP'],['jazz','Classique & jazz'],['europe','Europe'],['usa','USA'],['explore','Explorer']];
+const TABS = [['all','Toutes les stations'],['fav','Favoris'],['mine','Mes stations'],['info','Info & talk'],['musique','Musique'],['fip','FIP'],['jazz','Classique & jazz'],['europe','Europe'],['monde','Monde'],['usa','USA'],['explore','Explorer']];
 const API = ['de1','nl1','at1','fi1'].map(h=>`https://${h}.api.radio-browser.info/json`);
 
 const $ = i => document.getElementById(i);
@@ -479,7 +605,7 @@ const L = {
   searchPh:['Rechercher une radio…','Search for a station…'], searchL:['Rechercher une radio','Search for a station'], categories:['Catégories','Categories'],
   help:['Espace : lecture/pause · ↑ ↓ volume · ← → changer de station · S : radio surprise','Space: play/pause · ↑ ↓ volume · ← → change station · S: surprise station'],
   dirCredit:['Annuaire Explorer et secours des flux :','Explore directory and stream fallback:'],
-  choose:['Choisissez une radio','Choose a station'], tagline:['Plus de 130 stations en France, en Europe et aux États-Unis','Over 130 stations from France, Europe and the United States'],
+  choose:['Choisissez une radio','Choose a station'], tagline:['Plus de 180 stations en France, en Europe et dans le monde','Over 180 stations from France, Europe and around the world'],
   prevSt:['Station précédente','Previous station'], nextSt:['Station suivante','Next station'], mute:['Couper le son','Mute'],
   sleepL:['Minuterie de mise en veille','Sleep timer'], sleep0:['Veille','Sleep'], sleep15:['Veille 15 min','Sleep 15 min'], sleep30:['Veille 30 min','Sleep 30 min'], sleep60:['Veille 1 h','Sleep 1 h'], sleep90:['Veille 1 h 30','Sleep 1 h 30'],
   dirCountry:['Pays de l’annuaire','Directory country'], sortL:['Trier les radios','Sort stations'],
@@ -500,7 +626,7 @@ const L = {
   mAdd:['Ajouter la station','Add the station'], mSaveEdit:['Enregistrer','Save'], mTest:['Tester le flux','Test the stream'], cancel:['Annuler','Cancel'],
   app:['Application','App'], installBtn:['Installer InterRadios','Install InterRadios'], play:['Lecture','Play'], pause:['Pause','Pause'],
   tab_all:['Toutes les stations','All stations'], tab_fav:['Favoris','Favourites'], tab_mine:['Mes stations','My stations'], tab_info:['Info & talk','News & talk'],
-  tab_musique:['Musique','Music'], tab_fip:['FIP','FIP'], tab_jazz:['Classique & jazz','Classical & jazz'], tab_europe:['Europe','Europe'], tab_usa:['USA','USA'], tab_explore:['Explorer','Explore'],
+  tab_musique:['Musique','Music'], tab_fip:['FIP','FIP'], tab_jazz:['Classique & jazz','Classical & jazz'], tab_europe:['Europe','Europe'], tab_monde:['Monde','World'], tab_usa:['USA','USA'], tab_explore:['Explorer','Explore'],
   emptyMine:['Vous n’avez pas encore ajouté de station.','You haven’t added a station yet.'], addStation:['Ajouter une station','Add a station'],
   emptyFav:['Aucun favori pour l’instant. Touchez le cœur d’une radio pour l’ajouter ici.','No favourites yet. Tap a station’s heart to add it here.'],
   loadingDir:['Chargement de l’annuaire…','Loading the directory…'], noneFound:['Aucune station trouvée.','No station found.'],
@@ -530,10 +656,40 @@ const L = {
   iosInstall:['Sur iPhone et iPad : ouvrez ce site dans Safari, touchez le bouton Partager, puis « Sur l’écran d’accueil ».','On iPhone and iPad: open this site in Safari, tap the Share button, then “Add to Home Screen”.'],
   otherInstall:['Pour installer InterRadios, utilisez le menu du navigateur : « Installer InterRadios » ou « Ajouter à l’écran d’accueil ».','To install InterRadios, use the browser menu: “Install InterRadios” or “Add to Home Screen”.'],
 };
+Object.assign(L, {
+  histTitle:['Titres écoutés','Played tracks'], histOpen:['Voir les titres écoutés','See played tracks'], histSee:['Voir les titres écoutés','See played tracks'],
+  histHelp:['Les derniers morceaux entendus sur les radios qui publient leurs titres. Retrouvez-les sur votre service de musique.','The latest tracks heard on stations that publish their titles. Find them on your music service.'],
+  histClear:['Effacer l’historique','Clear history'], histEmpty:['Aucun titre pour l’instant. Écoutez FIP, SomaFM, Radio Paradise ou KEXP : les morceaux s’ajouteront ici.','No tracks yet. Listen to FIP, SomaFM, Radio Paradise or KEXP: tracks will be added here.'],
+  searchOn:[n=>`Chercher sur ${n}`,n=>`Search on ${n}`],
+  reorder:['Réorganiser','Reorder'], reorderDone:['Terminé','Done'], moveEarlier:['Avancer','Move earlier'], moveLater:['Reculer','Move later'],
+  reorderTip:['Glissez les tuiles ou utilisez les flèches pour changer l’ordre.','Drag the tiles or use the arrows to change the order.'],
+  addMineOf:[n=>`Ajouter ${n} à Mes stations`,n=>`Add ${n} to My stations`], inMine:['Déjà dans Mes stations','Already in My stations'],
+  sound:['Son','Sound'], bass:['Graves','Bass'], treble:['Aigus','Treble'], eqReset:['Remettre à zéro','Reset'],
+  eqHelp:['Réglez les graves et les aigus. L’égaliseur agit sur les radios qui autorisent l’analyse du son (les mêmes que le spectre réel).','Adjust bass and treble. The equaliser works on stations that allow sound analysis (the same ones as the real spectrum).'],
+  eqOn:['Égaliseur actif sur la radio en cours.','Equaliser active on the current station.'], eqOff:['Cette radio n’autorise pas l’égaliseur : vos réglages s’appliqueront aux radios compatibles.','This station doesn’t allow the equaliser: your settings will apply to compatible stations.'],
+  eqIdle:['Vos réglages s’appliqueront dès qu’une radio compatible jouera.','Your settings will apply as soon as a compatible station plays.'], eqIos:['Sur iPhone et iPad, l’égaliseur n’est pas disponible.','The equaliser isn’t available on iPhone and iPad.'],
+  backup:['Sauvegarde','Backup'], exportBtn:['Exporter mes réglages','Export my settings'], importBtn:['Importer un fichier','Import a file'],
+  backupHelp:['Enregistrez vos stations, favoris, thème, image de fond et réglages dans un fichier, puis importez-le sur un autre appareil ou navigateur.','Save your stations, favourites, theme, background image and settings to a file, then import it on another device or browser.'],
+  exported:['Fichier téléchargé. Ouvrez InterRadios sur l’autre appareil, puis « Importer un fichier ».','File downloaded. Open InterRadios on the other device, then “Import a file”.'],
+  importBad:['Ce fichier ne vient pas d’InterRadios.','This file doesn’t come from InterRadios.'],
+  importConfirm:[n=>`Remplacer vos réglages actuels par ceux du fichier ? (Mes stations : ${n}, favoris : {f})`,n=>`Replace your current settings with the ones in the file? (My stations: ${n}, favourites: {f})`],
+  importFull:['Le fichier est trop lourd pour ce navigateur. Essayez sans image de fond.','The file is too large for this browser. Try without a background image.'],
+  importDone:['Réglages importés. Rechargement…','Settings imported. Reloading…'],
+});
+Object.assign(L, {
+  fsOn:['Plein écran','Full screen'], fsOnK:['Plein écran (touche F)','Full screen (F key)'], fsOff:['Quitter le plein écran','Exit full screen'],
+  myListening:['Mon écoute','My listening'], myListeningHelp:['Vos titres écoutés et le temps passé sur chaque radio, calculés dans votre navigateur.','Your played tracks and the time spent on each station, calculated in your browser.'],
+  statTitle:['Statistiques d’écoute','Listening statistics'], statClear:['Effacer les statistiques','Clear statistics'], statConfirm:['Effacer toutes vos statistiques d’écoute ?','Clear all your listening statistics?'],
+  today:['Aujourd’hui','Today'], week:['7 derniers jours','Last 7 days'], total:['Depuis le début','All time'],
+  topWeek:['Vos radios les plus écoutées · 7 jours','Your most played stations · 7 days'], perDay:['Temps d’écoute par jour','Listening time per day'],
+  statEmpty:['Écoutez une radio : votre temps d’écoute s’affichera ici.','Play a station: your listening time will show up here.'],
+  noneWeek:['Aucune écoute ces 7 derniers jours.','No listening in the last 7 days.'],
+  lessMin:['moins d’1 min','under 1 min'],
+});
 const GENRE_EN = {'Années 60-80':'60s to 80s','Classique':'Classical','idées':'ideas','musique':'music','Culture':'Culture','classique':'classical','Dance':'Dance','électro':'electronic','Électro':'Electronic',
   'Éclectique':'Eclectic','éclectique':'eclectic','Généraliste':'General','Généraliste public':'Public general','Grand mix':'Eclectic mix','Humour':'Comedy','Info':'News','Info en continu':'Rolling news',
   'Info internationale':'World news','Locale (ex-France Bleu)':'Local (ex-France Bleu)','Londres':'London','Musique live':'Live music','Musiques du monde':'World music','Rock classique':'Classic rock',
-  'Voix douces':'Soft vocals','urbain':'urban','Économie':'Business','Webradio FIP':'FIP web radio','Webradio':'Web radio','Californie':'California','Ma station':'My station','Pop-rock':'Pop rock','talk':'talk','sport':'sport','culture':'culture','hacker':'hacker','spy':'spy'};
+  'Voix douces':'Soft vocals','urbain':'urban','Économie':'Business','Webradio FIP':'FIP web radio','Webradio':'Web radio','Californie':'California','Ma station':'My station','Musique africaine':'African music','Musique':'Music','Montréal':'Montreal','Québec':'Quebec','économie':'business','soft':'soft','Bollywood':'Bollywood','Pop-rock':'Pop rock','talk':'talk','sport':'sport','culture':'culture','hacker':'hacker','spy':'spy'};
 const SKIN_EN = {minuit:'Midnight',soleil:'Sunset',lagon:'Lagoon',braise:'Embers',neon:'Neon',foret:'Forest',ardoise:'Slate',noir:'Pitch black',clair:'Light',papier:'Paper',peche:'Peach',menthe:'Mint',lavande:'Lavender',ciel:'Sky',sable:'Sand',glacier:'Glacier',blanc:'Pure white',custom:'Custom'};
 let lang = store.get('lang', /^fr\b/i.test(navigator.language||'fr') ? 'fr' : 'en'); if (lang!=='fr' && lang!=='en') lang='fr';
 const tr = (k,...a) => { const v = (L[k]||[k,k])[lang==='en'?1:0]; return typeof v==='function' ? v(...a) : v; };
@@ -624,20 +780,80 @@ const EU_RAW = [
   ['MT','Radju Malta','Généraliste','#cf142b','','Radju Malta'],
   ['CY','CyBC Radio 1','Généraliste','#d57800','','CyBC'],
 ];
-const COUNTRIES = {FR:'France',US:'États-Unis',DE:'Allemagne',AT:'Autriche',BE:'Belgique',BG:'Bulgarie',CY:'Chypre',HR:'Croatie',DK:'Danemark',ES:'Espagne',EE:'Estonie',FI:'Finlande',GR:'Grèce',HU:'Hongrie',IE:'Irlande',IS:'Islande',IT:'Italie',LV:'Lettonie',LT:'Lituanie',LU:'Luxembourg',MT:'Malte',NO:'Norvège',NL:'Pays-Bas',PL:'Pologne',PT:'Portugal',CZ:'Tchéquie',RO:'Roumanie',GB:'Royaume-Uni',RS:'Serbie',SK:'Slovaquie',SI:'Slovénie',SE:'Suède',CH:'Suisse',UA:'Ukraine'};
+const COUNTRIES = {CA:'Canada',SN:'Sénégal',CI:'Côte d’Ivoire',MA:'Maroc',DZ:'Algérie',TN:'Tunisie',CM:'Cameroun',CD:'RD Congo',HT:'Haïti',BR:'Brésil',AR:'Argentine',MX:'Mexique',CO:'Colombie',CL:'Chili',AU:'Australie',NZ:'Nouvelle-Zélande',ZA:'Afrique du Sud',NG:'Nigeria',KE:'Kenya',IN:'Inde',LB:'Liban',FR:'France',US:'États-Unis',DE:'Allemagne',AT:'Autriche',BE:'Belgique',BG:'Bulgarie',CY:'Chypre',HR:'Croatie',DK:'Danemark',ES:'Espagne',EE:'Estonie',FI:'Finlande',GR:'Grèce',HU:'Hongrie',IE:'Irlande',IS:'Islande',IT:'Italie',LV:'Lettonie',LT:'Lituanie',LU:'Luxembourg',MT:'Malte',NO:'Norvège',NL:'Pays-Bas',PL:'Pologne',PT:'Portugal',CZ:'Tchéquie',RO:'Roumanie',GB:'Royaume-Uni',RS:'Serbie',SK:'Slovaquie',SI:'Slovénie',SE:'Suède',CH:'Suisse',UA:'Ukraine'};
 const slug = t => norm(t).replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 const EU_AB = {'Deutschlandfunk':'DLF','BBC World Service':'BBC','BBC Radio 6 Music':'6MU','Ö1':'Ö1','FM4':'FM4','Hitradio Ö3':'Ö3','LOS40':'40','RTL 102.5':'RTL','Radio 3':'R3','RFM':'RFM','LBC':'LBC','1LIVE':'1LIVE'};
 const EU_SITE = {"Studio Brussel": "https://stubru.be", "Radio 1 (VRT)": "https://radio1.be", "La Première (RTBF)": "https://www.rtbf.be/lapremiere", "Classic 21": "https://www.rtbf.be/classic21", "RTS La Première": "https://www.rts.ch/la-1ere/", "Couleur 3": "https://www.couleur3.ch", "SRF 3": "https://www.srf.ch/radio-srf-3", "Radio Swiss Jazz": "https://www.radioswissjazz.ch", "RTL Radio Lëtzebuerg": "https://www.rtl.lu", "Radio 100,7": "https://www.100komma7.lu", "Deutschlandfunk": "https://www.deutschlandfunk.de", "1LIVE": "https://www1.wdr.de/radio/1live/", "Bayern 3": "https://www.bayern3.de", "radioeins": "https://www.radioeins.de", "Ö1": "https://oe1.orf.at", "FM4": "https://fm4.orf.at", "Hitradio Ö3": "https://oe3.orf.at", "BBC World Service": "https://www.bbc.co.uk/worldserviceradio", "BBC Radio 6 Music": "https://www.bbc.co.uk/6music", "Jazz FM": "https://www.jazzfm.com", "Absolute Radio": "https://absoluteradio.co.uk", "LBC": "https://www.lbc.co.uk", "RTÉ Radio 1": "https://www.rte.ie/radio/radio1/", "RTÉ 2FM": "https://www.rte.ie/2fm/", "Today FM": "https://www.todayfm.com", "Cadena SER": "https://cadenaser.com", "RNE Radio Nacional": "https://www.rtve.es/play/radio/", "Radio 3": "https://www.rtve.es/play/radio/", "LOS40": "https://los40.com", "Antena 1": "https://www.rtp.pt/antena1", "Rádio Comercial": "https://radiocomercial.pt", "RFM": "https://rfm.sapo.pt", "Rai Radio 1": "https://www.raiplaysound.it/radio1", "Rai Radio 3": "https://www.raiplaysound.it/radio3", "Radio Deejay": "https://www.deejay.it", "RTL 102.5": "https://www.rtl.it", "NPO Radio 1": "https://www.nporadio1.nl", "NPO Radio 2": "https://www.nporadio2.nl", "NPO 3FM": "https://www.npo3fm.nl", "DR P1": "https://www.dr.dk/lyd/p1", "DR P3": "https://www.dr.dk/lyd/p3", "Sveriges Radio P1": "https://sverigesradio.se/p1", "Sveriges Radio P3": "https://sverigesradio.se/p3", "NRK P1": "https://radio.nrk.no/direkte/p1", "NRK P3": "https://p3.no", "Yle Radio Suomi": "https://yle.fi", "YleX": "https://yle.fi/ylex", "RÚV Rás 2": "https://www.ruv.is", "Polskie Radio Trójka": "https://www.polskieradio.pl", "RMF FM": "https://www.rmf.fm", "Radio ZET": "https://www.radiozet.pl", "ČRo Radiožurnál": "https://radiozurnal.rozhlas.cz", "Radio Wave": "https://wave.rozhlas.cz", "Rádio Slovensko": "https://www.stvr.sk/radio", "Kossuth Rádió": "https://mediaklikk.hu", "Petőfi Rádió": "https://mediaklikk.hu", "Radio România Actualități": "https://www.romania-actualitati.ro", "Kiss FM Romania": "https://www.kissfm.ro", "BNR Horizont": "https://bnr.bg/horizont", "ERT Proto Programma": "https://www.ertecho.gr", "Kosmos 93.6": "https://www.ertecho.gr", "HRT HR1": "https://radio.hrt.hr", "Otvoreni Radio": "https://www.otvoreni.hr", "Val 202": "https://val202.rtvslo.si", "Radio Beograd 202": "https://www.rts.rs", "Hromadske Radio": "https://hromadske.radio", "Radio Promin": "https://www.ukr.radio", "Vikerraadio": "https://vikerraadio.err.ee", "Raadio 2": "https://r2.err.ee", "Latvijas Radio 1": "https://www.lsm.lv", "LRT Radijas": "https://www.lrt.lt", "Radju Malta": "https://tvmi.mt", "CyBC Radio 1": "https://cybc.com.cy"};
+// Rest of the world: streams are found through radio-browser.info, like Europe's empty urls
+// [cc, name, genre, colour, url, search name, website]
+const W_RAW = [
+  ['CA','ICI Radio-Canada Première','Info, culture','#e2231a','','ICI Radio-Canada Premiere','https://ici.radio-canada.ca/premiere'],
+  ['CA','ICI Musique','Musique, culture','#00a3e0','','ICI Musique','https://ici.radio-canada.ca/musique'],
+  ['CA','CKOI','Hits, Montréal','#e4002b','','CKOI','https://www.ckoi.com'],
+  ['CA','Rouge FM','Pop, Québec','#c8102e','','Rouge FM','https://www.rougefm.ca'],
+  ['CA','CBC Radio One','Info, talk','#d52b1e','','CBC Radio One','https://www.cbc.ca/listen'],
+  ['CA','CBC Music','Pop, indie','#ec1c24','','CBC Music','https://www.cbc.ca/music'],
+  ['SN','RFM Sénégal','Généraliste','#00853f','','RFM Senegal','https://www.rfm.sn'],
+  ['SN','Sud FM','Info','#fdef42','','Sud FM',''],
+  ['CI','Radio Côte d’Ivoire','Généraliste public','#f77f00','','Radio Cote d Ivoire','https://www.rti.ci'],
+  ['CI','Nostalgie Côte d’Ivoire','Musique africaine','#009e60','','Nostalgie Cote d Ivoire',''],
+  ['MA','Hit Radio','Hits','#e30613','','Hit Radio','https://www.hitradio.ma'],
+  ['MA','Medi 1','Info, musique','#0055a4','','Medi 1','https://www.medi1.com'],
+  ['MA','Radio 2M','Généraliste','#c1272d','','Radio 2M','https://www.radio2m.ma'],
+  ['DZ','Chaîne 3','Généraliste','#006233','','Chaine 3',''],
+  ['DZ','Jil FM','Hits','#d21034','','Jil FM',''],
+  ['TN','Mosaïque FM','Généraliste','#e70013','','Mosaique FM','https://www.mosaiquefm.net'],
+  ['TN','Express FM','Info, économie','#1d3f8f','','Express FM','https://www.radioexpressfm.com'],
+  ['CM','CRTV Radio','Généraliste public','#007a5e','','CRTV','https://www.crtv.cm'],
+  ['CD','Radio Okapi','Info','#007fff','','Radio Okapi','https://www.radiookapi.net'],
+  ['CD','Top Congo FM','Généraliste','#ce1021','','Top Congo',''],
+  ['HT','Radio Kiskeya','Info','#00209f','','Kiskeya','https://radiokiskeya.com'],
+  ['HT','Radio Métropole','Généraliste','#d21034','','Radio Metropole','https://www.metropolehaiti.com'],
+  ['BR','CBN','Info','#e2001a','','CBN','https://cbn.globo.com'],
+  ['BR','Jovem Pan','Hits','#0c4da2','','Jovem Pan','https://jovempan.com.br'],
+  ['BR','Antena 1 Brasil','Pop, soft','#00843d','','Antena 1','https://www.antena1.com.br'],
+  ['AR','Radio Mitre','Info, talk','#e30613','','Radio Mitre','https://radiomitre.cienradios.com'],
+  ['AR','La 100','Hits','#ff6900','','La 100','https://la100.cienradios.com'],
+  ['AR','Radio Nacional','Généraliste public','#74acdf','','Radio Nacional','https://www.radionacional.com.ar'],
+  ['MX','W Radio','Info','#0033a0','','W Radio','https://wradio.com.mx'],
+  ['MX','LOS40 México','Hits','#e30613','','Los 40','https://los40.com.mx'],
+  ['MX','Ibero 90.9','Indie, alternative','#e4007c','','Ibero 90.9','https://ibero909.fm'],
+  ['CO','Caracol Radio','Info, sport','#ffcd00','','Caracol Radio','https://caracol.com.co'],
+  ['CO','La FM','Info','#003893','','La FM','https://www.lafm.com.co'],
+  ['CO','Radiónica','Rock, alternative','#ce1126','','Radionica','https://www.radionica.rocks'],
+  ['CL','Radio Cooperativa','Info','#0039a6','','Cooperativa','https://www.cooperativa.cl'],
+  ['CL','Radio Bío-Bío','Info','#d52b1e','','Bio Bio','https://www.biobiochile.cl'],
+  ['AU','ABC Radio National','Info, culture','#00843d','','ABC Radio National','https://www.abc.net.au/listen/radionational'],
+  ['AU','triple j','Alternative','#e4002b','','triple j','https://www.abc.net.au/triplej'],
+  ['AU','ABC Classic','Classique','#5b2c83','','ABC Classic','https://www.abc.net.au/listen/classic'],
+  ['AU','ABC Jazz','Jazz','#1f2a44','','ABC Jazz','https://www.abc.net.au/listen/jazz'],
+  ['NZ','RNZ National','Info, culture','#012169','','RNZ National','https://www.rnz.co.nz'],
+  ['NZ','George FM','Dance, électro','#ff5f00','','George FM','https://www.georgefm.co.nz'],
+  ['ZA','5FM','Hits','#007a4d','','5FM','https://www.5fm.co.za'],
+  ['ZA','702','Info, talk','#de3831','','702','https://www.702.co.za'],
+  ['NG','Cool FM Lagos','Hits','#008751','','Cool FM','https://www.coolfm.ng'],
+  ['NG','Nigeria Info','Info, talk','#1a1a1a','','Nigeria Info','https://www.nigeriainfo.fm'],
+  ['KE','Capital FM Kenya','Hits','#bb0000','','Capital FM','https://www.capitalfm.co.ke'],
+  ['KE','Radio Citizen','Généraliste','#006600','','Radio Citizen',''],
+  ['IN','Radio Mirchi','Bollywood','#ff9933','','Radio Mirchi','https://www.radiomirchi.com'],
+  ['IN','AIR FM Gold','Info, musique','#138808','','AIR FM Gold',''],
+  ['LB','Virgin Radio Lebanon','Hits','#e4002b','','Virgin Radio Lebanon','https://www.virginradiolebanon.com'],
+  ['LB','Radio Liban','Généraliste public','#00a651','','Radio Liban',''],
+];
+const W_AB = {'ICI Radio-Canada Première':'ICI','ICI Musique':'ICI','CBC Radio One':'CBC','CBC Music':'CBC','RFM Sénégal':'RFM','Radio Côte d’Ivoire':'RTI','Medi 1':'M1','Radio 2M':'2M','Chaîne 3':'C3','CRTV Radio':'CRTV','CBN':'CBN','LOS40 México':'40','ABC Radio National':'RN','triple j':'JJJ','ABC Classic':'ABC','ABC Jazz':'ABC','RNZ National':'RNZ','5FM':'5FM','702':'702','AIR FM Gold':'AIR'};
+for (const [cc,name,genre,c,url,q,site] of W_RAW) STATIONS.push({id:'w-'+cc.toLowerCase()+'-'+slug(name),name,genre,cat:'monde',cc,c,url,q,ab:W_AB[name],site:site||undefined});
 for (const [cc,name,genre,c,url,q] of EU_RAW) STATIONS.push({id:'eu-'+cc.toLowerCase()+'-'+slug(name),name,genre,cat:'europe',cc,c,url,q,ab:EU_AB[name],site:EU_SITE[name]});
 const ccOf = s => s.cc || 'FR';
 const fresh = s => (s && STATIONS.find(x=>x.id===s.id)) || s;
 const flag = cc => `<span class="fi fi-${esc(String(cc).toLowerCase())}" aria-hidden="true"></span>`;
 const EU_CCS = [...new Set(EU_RAW.map(r=>r[0]))];
+const REG = {europe:{rows:EU_RAW, key:'eucc'}, monde:{rows:W_RAW, key:'wcc'}};
+for (const r of Object.values(REG)){ r.ccs = [...new Set(r.rows.map(x=>x[0]))]; r.cc = store.get(r.key,''); if (r.cc && !r.ccs.includes(r.cc)) r.cc=''; }
 const hue = str => { let h=0; for(const ch of str) h=(h*31+ch.charCodeAt(0))%360; return `hsl(${h} 65% 45%)`; };
 // station colour used for glows: dark brand colours fall back to violet so the aurora stays visible
 // Stations added by the user, kept in this browser
 let mine = store.get('mine',[]); if (!Array.isArray(mine)) mine = [];
-const mineStation = m => ({id:m.id,name:m.name,genre:m.genre||'Ma station',cat:'mine',cc:COUNTRIES[m.cc]?m.cc:'FR',c:hue(m.name),url:m.url,q:m.name,site:m.site||''});
+const mineStation = m => ({id:m.id,name:m.name,genre:m.genre||'Ma station',cat:'mine',cc:COUNTRIES[m.cc]?m.cc:'FR',c:hue(m.name),url:m.url,q:m.name,site:m.site||'',favicon:/^https:\/\//.test(m.favicon||'')?m.favicon:''});
 for (const m of mine) if (m && m.id && m.name && m.url) STATIONS.push(mineStation(m));
 let recent = store.get('recent',[]); if (!Array.isArray(recent)) recent = [];
 const slim = s => { const o = {}; for (const k of ['id','name','genre','cat','cc','c','url','q','ab','site','favicon','ink']) if (s[k]!==undefined) o[k]=s[k]; return o; };
@@ -656,22 +872,25 @@ const ICON = {
 
 let exCC = store.get('cc','FR'); if (!COUNTRIES[exCC]) exCC='FR';
 let sortBy = store.get('sort','def'); if (!['def','az','za','cc','genre'].includes(sortBy)) sortBy='def';
-let euCC = store.get('eucc',''); if (euCC && !EU_CCS.includes(euCC)) euCC='';
 const resolved = store.get('res',{});
 let tab = store.get('tab','all'), favs = store.get('favs',{}), explore = [], exploreQ = null;
 let list = [], cur = null, state = 'idle', sleepT = null, searchT = null;
+let reorderOn = false;
+let hist = store.get('hist',[]); if (!Array.isArray(hist)) hist = [];
 let nowT = 0, nowFor = null, track = null, nowFails = 0; // now-playing titles
 if (!TABS.some(t=>t[0]===tab)) tab='all';
 let vol = Math.min(1,Math.max(0,+store.get('vol',0.8)||0)), muted = false;
 // Web Audio analyser: real amplitude when the stream allows CORS; iOS keeps plain playback (lock-screen audio)
 const IOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform==='MacIntel' && navigator.maxTouchPoints>1);
+let bassF=null, trebF=null, eq=store.get('eq',{b:0,t:0});
 let actx=null, analyser=null, gain=null, freq=null, audio=null, routed=false;
 const noCors = new Set(store.get('nocors',[]));
 function ensureCtx(){
   if (actx || IOS) return actx;
   const C = window.AudioContext || window.webkitAudioContext; if (!C) return null;
   try{ actx=new C(); analyser=actx.createAnalyser(); analyser.fftSize=256; analyser.smoothingTimeConstant=.75;
-    gain=actx.createGain(); analyser.connect(gain); gain.connect(actx.destination); freq=new Uint8Array(analyser.frequencyBinCount); }
+    gain=actx.createGain(); bassF=actx.createBiquadFilter(); bassF.type='lowshelf'; bassF.frequency.value=200; trebF=actx.createBiquadFilter(); trebF.type='highshelf'; trebF.frequency.value=3500;
+    bassF.connect(trebF); trebF.connect(analyser); applyEq(); analyser.connect(gain); gain.connect(actx.destination); freq=new Uint8Array(analyser.frequencyBinCount); }
   catch{ actx=null; }
   return actx;
 }
@@ -683,7 +902,7 @@ function applyVol(){
 function newAudio(cors){
   if (audio){ audio.pause(); audio.removeAttribute('src'); try{audio.load()}catch{} }
   const el = new Audio(); el.preload='none'; routed=false;
-  if (cors && ensureCtx()){ el.crossOrigin='anonymous'; try{ actx.createMediaElementSource(el).connect(analyser); routed=true; }catch{ el.removeAttribute('crossorigin'); } }
+  if (cors && ensureCtx()){ el.crossOrigin='anonymous'; try{ actx.createMediaElementSource(el).connect(bassF); routed=true; }catch{ el.removeAttribute('crossorigin'); } }
   el.addEventListener('playing',()=>{ if (el!==audio) return; setState('playing'); if (cur && !cur.url && cur.id && !String(cur.id).startsWith('rb:') && resolved[cur.id]!==el._url){ resolved[cur.id]=el._url; store.set('res',resolved); } });
   el.addEventListener('waiting',()=>el===audio&&state==='playing'&&setState('loading',tr('buffering')));
   el.addEventListener('pause',()=>el===audio&&state!=='error'&&state!=='loading'&&setState('paused'));
@@ -747,7 +966,7 @@ function visible(){
   const q = norm($('q').value.trim());
   if (tab==='explore') return sortList(explore);
   let l = tab==='all' ? STATIONS : tab==='fav' ? Object.values(favs).map(fresh) : STATIONS.filter(s=>s.cat===tab);
-  if (tab==='europe' && euCC) l = l.filter(s=>s.cc===euCC);
+  if (REG[tab] && REG[tab].cc) l = l.filter(s=>s.cc===REG[tab].cc);
   if (q) l = l.filter(s=>norm([s.name,s.genre,gn(s.genre),COUNTRIES[ccOf(s)],cn(ccOf(s))].join(' ')).includes(q));
   return sortList(l);
 }
@@ -756,7 +975,7 @@ const mkColl = () => new Intl.Collator(lang,{sensitivity:'base',numeric:true,ign
 let coll = mkColl();
 function sortList(l){
   const byName = (a,b) => coll.compare(a.name,b.name);
-  if (sortBy==='def') return l;
+  if (sortBy==='def' || reorderOn) return l;
   const c = [...l];
   if (sortBy==='az') c.sort(byName);
   else if (sortBy==='za') c.sort((a,b)=>byName(b,a));
@@ -773,21 +992,26 @@ function drawRecent(){
 function render(){
   logoIO.disconnect();
   list = visible();
+  const reoOk = tab==='fav' && !$('q').value.trim() && Object.keys(favs).length > 1;
+  if (!reoOk) reorderOn = false;
+  const reo = reoOk;
+  $('reorder').hidden = !reoOk; $('reorder').setAttribute('aria-pressed', reorderOn); $('reorderL').textContent = tr(reorderOn?'reorderDone':'reorder');
   $('title').textContent = tr('tab_'+tab);
   $('cc').hidden = tab!=='explore';
   $('ccSel').value = exCC; $('ccFlag').className = 'fi fi-'+exCC.toLowerCase();
-  $('ccf').hidden = tab!=='europe';
+  $('ccf').hidden = !REG[tab];
   drawRecent();
-  if (tab==='europe') $('ccf').innerHTML = `<button data-e="" aria-pressed="${!euCC}">${esc(tr('allCountries'))} <small>${EU_RAW.length}</small></button>` +
-    [...EU_CCS].sort((a,b)=>coll.compare(cn(a),cn(b))).map(cc=>`<button data-e="${cc}" aria-pressed="${cc===euCC}">${flag(cc)}${esc(cn(cc))} <small>${EU_RAW.filter(r=>r[0]===cc).length}</small></button>`).join('');
+  const R = REG[tab];
+  if (R) $('ccf').innerHTML = `<button data-e="" aria-pressed="${!R.cc}">${esc(tr('allCountries'))} <small>${R.rows.length}</small></button>` +
+    [...R.ccs].sort((a,b)=>coll.compare(cn(a),cn(b))).map(cc=>`<button data-e="${cc}" aria-pressed="${cc===R.cc}">${flag(cc)}${esc(cn(cc))} <small>${R.rows.filter(r=>r[0]===cc).length}</small></button>`).join('');
   const g = $('grid');
   if (!list.length){
     g.innerHTML = `<div class="empty">${tab==='mine' && !$('q').value ? esc(tr('emptyMine'))+`<br><button class="btn main" id="addMine">${esc(tr('addStation'))}</button>` : esc(tab==='fav' && !$('q').value ? tr('emptyFav') : tab==='explore' ? (exploreQ===null?tr('loadingDir'):tr('noneFound')) : tr('noMatch'))}</div>`;
   } else {
-    g.innerHTML = list.map((s,i)=>`<div class="cell"><button class="tile${cur&&cur.id===s.id?' on':''}" style="--c:${esc(s.c)}" data-i="${i}" aria-label="${esc(tr('listen',s.name))}">
+    g.innerHTML = list.map((s,i)=>`<div class="cell"${reo?` draggable="true" data-fid="${esc(s.id)}"`:''}><button class="tile${cur&&cur.id===s.id?' on':''}" style="--c:${esc(s.c)}" data-i="${i}" aria-label="${esc(tr('listen',s.name))}">
       <span class="lw"><span class="logo" style="color:${esc(s.ink||'#fff')}" aria-hidden="true">${logoInner(s)}</span>${flag(ccOf(s))}</span>
       <span class="txt"><b>${esc(s.name)}</b><small>${ccOf(s)==='FR'?'':esc(cn(ccOf(s)))+' · '}${esc(gn(s.genre))}</small></span><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span></button>
-      <button class="hf" data-f="${i}" aria-pressed="${!!favs[s.id]}" aria-label="${esc(tr(favs[s.id]?'favDel':'favAdd'))}">${favs[s.id]?ICON.heart:ICON.heartO}</button>${s.site?`<a class="hs" href="${esc(s.site)}" target="_blank" rel="noopener" aria-label="${esc(tr('siteOf',s.name))}" title="${esc(host(s.site))}">${ICON.link}</a>`:''}</div>`).join('');
+      <button class="hf" data-f="${i}" aria-pressed="${!!favs[s.id]}" aria-label="${esc(tr(favs[s.id]?'favDel':'favAdd'))}">${favs[s.id]?ICON.heart:ICON.heartO}</button>${s.site?`<a class="hs" href="${esc(s.site)}" target="_blank" rel="noopener" aria-label="${esc(tr('siteOf',s.name))}" title="${esc(host(s.site))}">${ICON.link}</a>`:''}${tab==='explore'?addBtn(s,i):''}${reo?moveBtns(i):''}</div>`).join('');
   }
   for (const t of g.querySelectorAll('.tile')) logoIO.observe(t);
   const n = list.length;
@@ -936,6 +1160,8 @@ $('tabs').addEventListener('click',e=>{
 });
 $('grid').addEventListener('click',e=>{
   if (e.target.closest('#addMine')) return openSettings('mineTitle');
+  const ad=e.target.closest('[data-a]'); if (ad) return addFromExplore(list[+ad.dataset.a]);
+  const mv=e.target.closest('[data-mv]'); if (mv){ if (!mv.disabled) moveFav(list[+mv.dataset.mi].id, +mv.dataset.mi + +mv.dataset.mv); return; }
   const f=e.target.closest('[data-f]'); if (f) return toggleFav(list[+f.dataset.f]);
   const c=e.target.closest('[data-i]'); if(!c) return;
   const s=list[+c.dataset.i];
@@ -951,7 +1177,7 @@ fillCountries();
 $('sort').value = sortBy;
 $('sort').addEventListener('change',e=>{ sortBy=e.target.value; store.set('sort',sortBy); render(); });
 $('ccSel').addEventListener('change',e=>{ exCC=e.target.value; store.set('cc',exCC); loadExplore($('q').value.trim()); });
-$('ccf').addEventListener('click',e=>{ const b=e.target.closest('[data-e]'); if(!b) return; euCC=b.dataset.e; store.set('eucc',euCC); render(); });
+$('ccf').addEventListener('click',e=>{ const b=e.target.closest('[data-e]'); if(!b || !REG[tab]) return; REG[tab].cc=b.dataset.e; store.set(REG[tab].key,REG[tab].cc); render(); });
 $('q').addEventListener('input',()=>{
   if (tab==='explore'){ clearTimeout(searchT); searchT=setTimeout(()=>loadExplore($('q').value.trim()),400); }
   else render();
@@ -966,7 +1192,7 @@ $('sleep').onchange=e=>{
   if (m) sleepT=setTimeout(()=>{ if(state==='playing'||state==='loading') toggle(); e.target.value='0'; }, m*60000);
 };
 addEventListener('keydown',e=>{
-  if (e.target.matches('input,select,textarea') || $('settings').open) return;
+  if (e.target.matches('input,select,textarea') || document.querySelector('dialog[open]')) return;
   if (e.code==='Space'){ e.preventDefault(); toggle(); }
   else if (e.key==='ArrowUp'){ e.preventDefault(); setVol(vol+.05); }
   else if (e.key==='ArrowDown'){ e.preventDefault(); setVol(vol-.05); }
@@ -1087,7 +1313,7 @@ pv.addEventListener('dragover',e=>{ e.preventDefault(); pv.classList.add('drag')
 pv.addEventListener('dragleave',()=>pv.classList.remove('drag'));
 pv.addEventListener('drop',e=>{ e.preventDefault(); pv.classList.remove('drag'); loadImage(e.dataTransfer.files[0]); });
 applyBg();
-function openSettings(at){ fillCustom(); drawMine(); instUI(); const d=$('settings'); if (d.showModal) d.showModal(); else d.setAttribute('open','');
+function openSettings(at){ fillCustom(); drawMine(); instUI(); eqUI(); const d=$('settings'); if (d.showModal) d.showModal(); else d.setAttribute('open','');
   if (at){ $(at).scrollIntoView({block:'start'}); d.scrollTop -= 70; if (at==='mineTitle') $('mName').focus({preventScroll:true}); } }
 $('gear').onclick=()=>openSettings();
 $('setClose').onclick=()=>$('settings').close();
@@ -1202,6 +1428,7 @@ async function poll(id){
     if (nowFor!==id) return;
     nowFails = 0;
     track = x && x.title ? {title:String(x.title).trim(), artist:String(x.artist||'').trim(), cover:hs(x.cover)} : null;
+    if (track) addHist(track, cur);
     if (x && x.next > 5000) wait = Math.min(120000, Math.max(15000, x.next + 2000));
   }catch{
     if (nowFor!==id) return;
@@ -1211,6 +1438,7 @@ async function poll(id){
   if (nowFor===id) nowT = setTimeout(()=>poll(id), wait);
 }
 function nowUI(){
+  $('histBtn').hidden = !hist.length;
   const el = $('npTrack'), on = !!(track && cur && nowFor===cur.id && (state==='playing'||state==='loading'));
   el.hidden = !on;
   if (on){
@@ -1226,11 +1454,193 @@ function nowUI(){
   }
 }
 
+// Played tracks history, with links to music services
+function addHist(t, s){
+  if (!s) return;
+  const h = hist[0];
+  if (h && h.t===t.title && h.a===t.artist) return;
+  hist.unshift({t:t.title, a:t.artist, c:t.cover||'', s:s.name, at:Date.now()}); hist = hist.slice(0,30); store.set('hist',hist);
+  if ($('histDlg').open) drawHist();
+}
+const SVC = [['YouTube',q=>'https://www.youtube.com/results?search_query='+encodeURIComponent(q)],['Spotify',q=>'https://open.spotify.com/search/'+encodeURIComponent(q)],['Deezer',q=>'https://www.deezer.com/search/'+encodeURIComponent(q)]];
+function when(ms){
+  const d = new Date(ms), loc = lang==='en'?'en-GB':'fr-FR', today = new Date().toDateString()===d.toDateString();
+  return today ? d.toLocaleTimeString(loc,{hour:'2-digit',minute:'2-digit'}) : d.toLocaleString(loc,{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
+}
+function drawHist(){
+  const note = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 18V6l11-2v12" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/></svg>';
+  $('histClear').hidden = !hist.length;
+  $('histList').innerHTML = hist.length ? hist.map(h=>{ const q = [h.a,h.t].filter(Boolean).join(' ');
+    return `<div class="hit">${h.c?`<img class="cv" src="${esc(h.c)}" alt="" referrerpolicy="no-referrer" loading="lazy" onerror="this.outerHTML='<span class=&quot;cv&quot;></span>'">`:`<span class="cv">${note}</span>`}
+      <b>${esc(h.t)}</b><small>${esc(h.a||'—')}</small><small>${esc(h.s)} · ${esc(when(h.at))}</small>
+      <div class="lk" style="grid-column:2">${SVC.map(([n,u])=>`<a href="${esc(u(q))}" target="_blank" rel="noopener" aria-label="${esc(tr('searchOn',n))} : ${esc(q)}">${n}</a>`).join('')}</div></div>`; }).join('')
+    : `<div class="hempty">${esc(tr('histEmpty'))}</div>`;
+}
+function openHist(){ drawHist(); const d=$('histDlg'); if (d.showModal) d.showModal(); else d.setAttribute('open',''); }
+$('npTrack').onclick = $('histBtn').onclick = openHist;
+$('histFromSet').onclick = () => { $('settings').close(); openHist(); };
+$('histClose').onclick = () => $('histDlg').close();
+$('histDlg').addEventListener('click',e=>{ if (e.target===$('histDlg')) $('histDlg').close(); });
+$('histClear').onclick = () => { hist = []; store.set('hist',hist); drawHist(); nowUI(); };
+
+// Add an Explorer station to My stations
+const ICON_ADD = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>';
+const ICON_OK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg>';
+const inMine = s => mine.some(m=>m.url===s.url);
+function addBtn(s,i){ const on = inMine(s);
+  return `<button class="ha" data-a="${i}" style="--o:${s.site?80:44}px" aria-pressed="${on}" aria-label="${esc(on?tr('inMine'):tr('addMineOf',s.name))}" title="${esc(on?tr('inMine'):tr('addMineOf',s.name))}">${on?ICON_OK:ICON_ADD}</button>`; }
+function addFromExplore(s){
+  if (!s || inMine(s)) return;
+  const m = {id:'my-'+Date.now().toString(36), name:s.name.slice(0,60), url:s.url, cc:COUNTRIES[exCC]?exCC:'FR', genre:(s.genre||'').slice(0,40), site:s.site||'', favicon:s.favicon||''};
+  mine.push(m); STATIONS.push(mineStation(m)); store.set('mine',mine);
+  renderTabs(); render(); toast(tr('added',m.name));
+}
+let tipT = 0;
+function toast(msg){ const t=$('tip'); t.textContent=msg; t.classList.add('show'); clearTimeout(tipT); tipT=setTimeout(()=>t.classList.remove('show'),2600); }
+
+// Reorder favourites: drag and drop, or arrows in reorder mode
+const ICON_L = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5-7 7 7 7"/></svg>';
+const ICON_R = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg>';
+function moveBtns(i){ if (!reorderOn) return '';
+  return `<div class="mvb"><button data-mv="-1" data-mi="${i}" ${i===0?'disabled':''} aria-label="${esc(tr('moveEarlier'))}">${ICON_L}</button><button data-mv="1" data-mi="${i}" ${i===list.length-1?'disabled':''} aria-label="${esc(tr('moveLater'))}">${ICON_R}</button></div>`; }
+function moveFav(id, to){
+  const ids = Object.keys(favs), from = ids.indexOf(id); if (from<0 || to<0 || to>=ids.length || from===to) return;
+  ids.splice(from,1); ids.splice(to,0,id);
+  const n = {}; for (const k of ids) n[k] = favs[k]; favs = n; store.set('favs',favs); render();
+}
+$('reorder').onclick = () => { reorderOn = !reorderOn; render(); if (reorderOn) toast(tr('reorderTip')); };
+let dragId = null;
+$('grid').addEventListener('dragstart',e=>{ const c=e.target.closest('[data-fid]'); if (!c) return; dragId=c.dataset.fid; c.classList.add('drag'); e.dataTransfer.effectAllowed='move'; try{ e.dataTransfer.setData('text/plain',dragId); }catch{} });
+$('grid').addEventListener('dragend',()=>{ dragId=null; for (const c of document.querySelectorAll('.cell.drag,.cell.over')) c.classList.remove('drag','over'); });
+$('grid').addEventListener('dragover',e=>{ const c=e.target.closest('[data-fid]'); if (!c || !dragId) return; e.preventDefault(); for (const x of document.querySelectorAll('.cell.over')) if (x!==c) x.classList.remove('over'); c.classList.add('over'); });
+$('grid').addEventListener('drop',e=>{ const c=e.target.closest('[data-fid]'); if (!c || !dragId) return; e.preventDefault(); const to=Object.keys(favs).indexOf(c.dataset.fid); const id=dragId; dragId=null; moveFav(id,to); });
+
+// Equaliser (bass and treble), applied only when the station allows sound analysis
+function applyEq(){ if (bassF){ bassF.gain.value = eq.b; trebF.gain.value = eq.t; } }
+function eqUI(){
+  $('eqB').value = eq.b; $('eqT').value = eq.t;
+  const f = v => (v>0?'+':'') + v + ' dB';
+  $('eqBv').textContent = f(eq.b); $('eqTv').textContent = f(eq.t);
+  $('eqMsg').textContent = tr(IOS ? 'eqIos' : routed && (state==='playing'||state==='loading') ? 'eqOn' : cur && audio && audio.getAttribute('src') ? 'eqOff' : 'eqIdle');
+  $('eqB').disabled = $('eqT').disabled = IOS;
+}
+for (const [id,k] of [['eqB','b'],['eqT','t']]) $(id).addEventListener('input',e=>{ eq[k] = +e.target.value; store.set('eq',eq); applyEq(); eqUI(); });
+$('eqReset').onclick = () => { eq = {b:0,t:0}; store.set('eq',eq); applyEq(); eqUI(); };
+
+// Backup: export every setting to a file, import it elsewhere
+const CACHE_KEYS = ['meta','res','nocors'];
+$('expBtn').onclick = () => {
+  const data = {};
+  for (let i=0;i<localStorage.length;i++){ const k = localStorage.key(i); if (k.startsWith('radiofr:') && !CACHE_KEYS.includes(k.slice(8))) data[k.slice(8)] = localStorage.getItem(k); }
+  const blob = new Blob([JSON.stringify({app:'InterRadios', version:1, date:new Date().toISOString(), data})], {type:'application/json'});
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob);
+  a.download = `interradios-${lang==='en'?'settings':'reglages'}-${new Date().toISOString().slice(0,10)}.json`;
+  document.body.append(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href), 5000);
+  $('bkMsg').textContent = tr('exported');
+};
+$('impFile').addEventListener('change', async e=>{
+  const f = e.target.files[0]; e.target.value = ''; if (!f) return;
+  let o; try{ o = JSON.parse(await f.text()); }catch{ o = null; }
+  if (!o || o.app!=='InterRadios' || !o.data || typeof o.data!=='object'){ $('bkMsg').textContent = tr('importBad'); return; }
+  const d = Object.fromEntries(Object.entries(o.data).filter(([k,v])=>/^[a-z]+$/.test(k) && typeof v==='string'));
+  const cnt = k => { try{ const v = JSON.parse(d[k]||'null'); return Array.isArray(v) ? v.length : v ? Object.keys(v).length : 0; }catch{ return 0; } };
+  if (!confirm(tr('importConfirm', cnt('mine')).replace('{f}', cnt('favs')))) return;
+  const backup = {};
+  for (const k of Object.keys(localStorage)) if (k.startsWith('radiofr:') && !CACHE_KEYS.includes(k.slice(8))){ backup[k] = localStorage.getItem(k); localStorage.removeItem(k); }
+  try{ for (const [k,v] of Object.entries(d)) localStorage.setItem('radiofr:'+k, v); }
+  catch{ for (const k of Object.keys(d)) localStorage.removeItem('radiofr:'+k); for (const [k,v] of Object.entries(backup)) try{ localStorage.setItem(k,v); }catch{} $('bkMsg').textContent = tr('importFull'); return; }
+  $('bkMsg').textContent = tr('importDone'); setTimeout(()=>location.reload(), 600);
+});
+
+// Full screen: the player fills the screen, the screen stays awake
+const ICON_FS = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>';
+const ICON_FSX = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg>';
+let fsOn = false, wake = null;
+async function keepAwake(){ try{ if (fsOn && 'wakeLock' in navigator && !wake && document.visibilityState==='visible'){ wake = await navigator.wakeLock.request('screen'); wake.addEventListener('release',()=>{ wake=null; }); } }catch{} }
+function fsUI(){
+  const b = $('fsBtn'); b.innerHTML = fsOn ? ICON_FSX : ICON_FS;
+  b.setAttribute('aria-label', tr(fsOn?'fsOff':'fsOn')); b.title = tr(fsOn?'fsOff':'fsOnK');
+  $('fsClock').textContent = new Date().toLocaleTimeString(lang==='en'?'en-GB':'fr-FR',{hour:'2-digit',minute:'2-digit'});
+}
+function setFs(on){
+  if (on===fsOn) return;
+  fsOn = on; document.body.classList.toggle('fs', on); fsUI(); kick();
+  const d = document, el = d.documentElement;
+  if (on){ if (el.requestFullscreen && !d.fullscreenElement) el.requestFullscreen().catch(()=>{}); keepAwake(); }
+  else { if (d.fullscreenElement && d.exitFullscreen) d.exitFullscreen().catch(()=>{}); if (wake){ wake.release().catch(()=>{}); wake=null; } }
+}
+$('fsBtn').onclick = () => setFs(!fsOn);
+document.addEventListener('fullscreenchange',()=>{ if (!document.fullscreenElement && fsOn) setFs(false); });
+document.addEventListener('visibilitychange',keepAwake);
+addEventListener('keydown',e=>{
+  if (e.key==='Escape' && fsOn && !document.fullscreenElement){ setFs(false); return; }
+  if ((e.key==='f'||e.key==='F') && !e.ctrlKey && !e.metaKey && !e.altKey && !e.target.matches('input,select,textarea') && !document.querySelector('dialog[open]')) setFs(!fsOn);
+});
+setInterval(()=>{ if (fsOn) fsUI(); }, 10000);
+fsUI();
+
+// Listening statistics: seconds per station per day, kept 120 days
+let stats = store.get('stats',{d:{},n:{}}); if (!stats || typeof stats!=='object' || !stats.d || !stats.n) stats = {d:{},n:{}};
+const dayKey = (t=new Date()) => `${t.getFullYear()}-${String(t.getMonth()+1).padStart(2,'0')}-${String(t.getDate()).padStart(2,'0')}`;
+let statLast = Date.now(), statDirty = 0;
+function statTick(){
+  const now = Date.now(), dt = Math.min(now - statLast, 70000); statLast = now;
+  if (state!=='playing' || !cur || cur.id==='my-test' || dt <= 0) return;
+  const k = dayKey(), day = stats.d[k] || (stats.d[k] = {});
+  day[cur.id] = Math.round(((day[cur.id]||0) + dt/1000)*10)/10;
+  stats.n[cur.id] = {name:cur.name, c:cur.c};
+  if (++statDirty >= 6) statSave();
+}
+function statSave(){
+  statDirty = 0;
+  const keep = dayKey(new Date(Date.now()-120*864e5));
+  for (const k of Object.keys(stats.d)) if (k < keep) delete stats.d[k];
+  store.set('stats',stats);
+}
+setInterval(statTick, 5000);
+addEventListener('pagehide',()=>{ statTick(); statSave(); });
+document.addEventListener('visibilitychange',()=>{ if (document.visibilityState==='hidden'){ statTick(); statSave(); } });
+function dur(sec){
+  sec = Math.round(sec); if (sec < 1) return '0 min'; if (sec < 60) return tr('lessMin');
+  const h = Math.floor(sec/3600), m = Math.floor(sec%3600/60);
+  return h ? `${h} h ${String(m).padStart(2,'0')}` : `${m} min`;
+}
+function drawStats(){
+  statTick();
+  const days = [...Array(7)].map((_,i)=>{ const t = new Date(); t.setHours(12); t.setDate(t.getDate()-6+i); return t; });
+  const sumDay = k => Object.values(stats.d[k]||{}).reduce((a,b)=>a+b,0);
+  const weekBy = {}; for (const t of days) for (const [id,v] of Object.entries(stats.d[dayKey(t)]||{})) weekBy[id] = (weekBy[id]||0) + v;
+  const total = Object.values(stats.d).reduce((a,d)=>a+Object.values(d).reduce((x,y)=>x+y,0),0);
+  const today = sumDay(dayKey()), week = days.reduce((a,t)=>a+sumDay(dayKey(t)),0);
+  $('statClear').hidden = total < 1;
+  if (total < 1){ $('statBody').innerHTML = `<div class="hempty" style="margin-top:18px">${esc(tr('statEmpty'))}</div>`; return; }
+  const top = Object.entries(weekBy).sort((a,b)=>b[1]-a[1]).slice(0,5), tmax = top.length ? top[0][1] : 1;
+  const per = days.map(t=>sumDay(dayKey(t))), pmax = Math.max(...per, 1), imax = per.indexOf(Math.max(...per));
+  const loc = lang==='en'?'en-GB':'fr-FR';
+  $('statBody').innerHTML = `<div class="tiles">
+      <div class="stile"><small>${esc(tr('today'))}</small><b>${esc(dur(today))}</b></div>
+      <div class="stile"><small>${esc(tr('week'))}</small><b>${esc(dur(week))}</b></div>
+      <div class="stile"><small>${esc(tr('total'))}</small><b>${esc(dur(total))}</b></div></div>
+    <h3>${esc(tr('topWeek'))}</h3>
+    ${top.length ? `<div class="top" role="list">${top.map(([id,v])=>{ const n = stats.n[id]||{name:id,c:'#888'};
+      return `<div class="trow" role="listitem"><span class="n"><i style="background:${esc(n.c||'#888')}" aria-hidden="true"></i><span>${esc(n.name)}</span></span><span class="bar" style="width:${(v/tmax*100).toFixed(1)}%" aria-hidden="true"></span><span class="v">${esc(dur(v))}</span></div>`; }).join('')}</div>`
+      : `<div class="hempty">${esc(tr('noneWeek'))}</div>`}
+    <h3>${esc(tr('perDay'))}</h3>
+    <div class="days">${per.map((v,i)=>{ const h = v/pmax*100, name = days[i].toLocaleDateString(loc,{weekday:'long',day:'numeric',month:'long'});
+      return `<div class="day${i===imax && v>=60?' max':''}" tabindex="0" role="img" aria-label="${esc(name)}${lang==='en'?':':' :'} ${esc(dur(v))}" title="${esc(name)} · ${esc(dur(v))}"><span class="lbl" style="bottom:calc(${h.toFixed(1)}% + 4px)">${esc(v>=60?dur(v):'')}</span><span class="col" style="height:${h.toFixed(1)}%"></span></div>`; }).join('')}</div>
+    <div class="dnames">${days.map((t,i)=>`<span class="${i===6?'today':''}">${esc(t.toLocaleDateString(loc,{weekday:'short'}))}</span>`).join('')}</div>`;
+}
+function openStats(){ drawStats(); const d=$('statDlg'); if (d.showModal) d.showModal(); else d.setAttribute('open',''); }
+$('statFromSet').onclick = () => { $('settings').close(); openStats(); };
+$('statClose').onclick = () => $('statDlg').close();
+$('statDlg').addEventListener('click',e=>{ if (e.target===$('statDlg')) $('statDlg').close(); });
+$('statClear').onclick = () => { if (!confirm(tr('statConfirm'))) return; stats = {d:{},n:{}}; store.set('stats',stats); drawStats(); };
+
 // Language switch
 function setLang(l){
   if (l===lang) return;
   lang = l; store.set('lang',lang); coll = mkColl();
-  applyI18n(); fillCountries(); renderTabs(); render(); drawSkins(); drawMine(); instUI(); tick();
+  applyI18n(); fillCountries(); renderTabs(); render(); drawSkins(); drawMine(); instUI(); eqUI(); tick(); fsUI(); if ($('histDlg').open) drawHist(); if ($('statDlg').open) drawStats();
   if (cur){ show(cur); setState(state); } else { $('npName').textContent = tr('choose'); $('npGenre').textContent = tr('tagline'); setState(state); }
 }
 $('langSeg').addEventListener('click',e=>{ const b=e.target.closest('[data-l]'); if (b) setLang(b.dataset.l); });

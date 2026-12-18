@@ -8,17 +8,22 @@ Interface « Aurora glass » : fond sombre avec des halos qui prennent la couleu
 
 ## Fonctionnalités
 
-- **131 stations**, chacune avec le drapeau de son pays, classées par catégorie :
+- **183 stations**, chacune avec le drapeau de son pays, classées par catégorie :
   - **Info & talk** : France Inter, franceinfo, France Culture, ici Paris, RTL, Europe 1, RMC, BFM Business, Sud Radio, RFI
   - **Musique** : France Musique, Mouv', NRJ, Chérie FM, Nostalgie, Rire & Chansons, Skyrock, Fun Radio, RTL2, Europe 2, Radio Nova, OÜI FM, Radio FG, Radio Meuh
   - **FIP** : FIP et ses webradios (Jazz, Rock, Groove, Electro, Monde, Reggae, Nouveautés, Pop)
   - **Classique & jazz** : Radio Classique, TSF Jazz, webradios France Musique
   - **Europe** : 73 stations dans 33 pays (Allemagne, Belgique, Suisse, Royaume-Uni, Espagne, Italie, Pays-Bas, pays nordiques, Europe centrale et de l'Est…), avec un filtre par pays
+  - **Monde** : 52 stations dans 21 pays — Canada (ICI Radio-Canada, CKOI, Rouge FM, CBC), Afrique francophone (Sénégal, Côte d'Ivoire, Maroc, Algérie, Tunisie, Cameroun, RD Congo), Haïti, Amérique latine (Brésil, Argentine, Mexique, Colombie, Chili), Australie, Nouvelle-Zélande, Afrique du Sud, Nigeria, Kenya, Inde et Liban — avec un filtre par pays
   - **USA** : KEXP, KCRW, WNYC, WQXR, KQED, WBUR, WFMU, The Current, KUTX, WWOZ, WBGO, KJazz, KUSC, Radio Paradise et 6 chaînes SomaFM
 - **Application installable** : sur Chrome, Edge ou Android, un bouton d'installation apparaît à côté du logo et dans les Réglages. Sur iPhone et iPad, passez par Safari, bouton Partager, puis « Sur l'écran d'accueil ». L'app s'ouvre alors dans sa propre fenêtre, avec son icône, et son interface reste disponible hors connexion.
 - **Écoutées récemment** : une rangée en haut de « Toutes les stations » avec vos 8 dernières radios, pour les relancer en un clic. Le bouton « Effacer » la vide.
+- **Ajout depuis Explorer** : le bouton + d'une radio de l'annuaire la range dans Mes stations, avec son flux, son pays, son site et son logo.
 - **Mes stations** : ajoutez une radio absente de la liste dans les Réglages, avec son nom, l'adresse de son flux, son pays, son genre et son site web. Le bouton « Tester le flux » la lance avant l'enregistrement. Vos stations ont leur onglet, se modifient et se suppriment, et restent dans votre navigateur.
 - **Titre en cours** : pour les radios qui publient cette information (Radio France avec FIP et ses webradios, France Inter, France Culture, France Musique, Mouv', franceinfo ; SomaFM ; Radio Paradise ; KEXP ; KCRW), le titre et l'artiste s'affichent sous le nom de la station, avec la pochette quand elle existe, ainsi que dans le mini-lecteur et sur l'écran verrouillé. Ils se mettent à jour toutes les 30 secondes environ. Si une radio refuse la demande, la ligne reste simplement masquée.
+- **Mode plein écran** (bouton en haut à droite du lecteur, ou touche F) : grande pochette, titre en cours, spectre et heure sur tout l'écran, par exemple pour une tablette au salon. L'écran reste allumé tant que le mode est actif.
+- **Statistiques d'écoute** (Réglages → Mon écoute) : temps d'écoute aujourd'hui, sur 7 jours et depuis le début, vos 5 radios les plus écoutées et un graphique jour par jour. Tout est calculé dans votre navigateur.
+- **Titres écoutés** : l'historique des 30 derniers morceaux, avec l'heure et la station, et des liens pour les retrouver sur YouTube, Spotify ou Deezer. On l'ouvre en touchant le titre en cours, avec le bouton liste du lecteur ou depuis les Réglages.
 - **Bouton Surprise** (ou touche S) : lance une radio au hasard parmi celles affichées, par exemple dans un pays du filtre Europe.
 - **Français ou anglais** : choix de la langue dans les Réglages. L'interface, les noms de pays, les genres et les noms des thèmes sont traduits. Au premier passage, la langue suit celle du navigateur.
 - **Logos des stations** : le logo de chaque radio est cherché dans l'annuaire radio-browser.info, seulement pour les stations affichées à l'écran, puis gardé 30 jours dans le navigateur. À défaut, l'app utilise l'icône du site web de la station (service d'icônes de Google), sinon les initiales.
@@ -33,6 +38,9 @@ Interface « Aurora glass » : fond sombre avec des halos qui prennent la couleu
 - **Visuel d'amplitude** pendant l'écoute : un spectre qui suit le son et une pochette qui pulse au rythme du volume. Il réagit au vrai son quand la radio l'autorise (en-tête CORS), sinon une animation prend le relais. Sur iPhone et iPad, c'est toujours l'animation, pour garder la lecture écran verrouillé.
 - **Recherche** par nom, genre ou pays.
 - **Tri des radios** : ordre par défaut, nom de A à Z, de Z à A, par pays ou par genre. Les accents et majuscules sont ignorés, et le choix est mémorisé.
+- **Favoris réorganisables** : dans l'onglet Favoris, glissez les tuiles (sur ordinateur) ou touchez « Réorganiser » et utilisez les flèches (sur téléphone).
+- **Égaliseur** graves et aigus (de −12 à +12 dB) dans Réglages → Son. Il agit sur les radios qui autorisent l'analyse du son, comme le spectre réel ; il n'est pas disponible sur iPhone et iPad.
+- **Sauvegarde** : Réglages → Sauvegarde exporte dans un fichier vos stations, favoris, thème, image de fond, historique et réglages. « Importer un fichier » les restaure sur un autre appareil ou navigateur.
 - **Favoris**, volume, stations récentes et dernière station écoutée, conservés dans le navigateur.
 - **Minuterie de mise en veille** : 15 min, 30 min, 1 h ou 1 h 30.
 - **Touches média** du clavier et contrôle depuis l'écran verrouillé du téléphone.
@@ -47,6 +55,7 @@ Interface « Aurora glass » : fond sombre avec des halos qui prennent la couleu
 | ← / → | Station précédente / suivante |
 | / | Aller à la recherche |
 | S | Radio surprise |
+| F | Plein écran |
 
 ## Utilisation
 
@@ -74,7 +83,7 @@ Les stations sont définies dans la liste `STATIONS`, au début du script de `in
 | --- | --- |
 | `id` | Identifiant unique (sert aux favoris) |
 | `name`, `genre` | Texte affiché |
-| `cat` | Catégorie : `info`, `musique`, `fip`, `jazz`, `europe` ou `usa` |
+| `cat` | Catégorie : `info`, `musique`, `fip`, `jazz`, `europe`, `monde` ou `usa` |
 | `cc` | Facultatif : code pays à deux lettres (`FR` par défaut), utilisé pour le drapeau et le secours |
 | `ab` | Facultatif : texte du logo (sinon les initiales du nom) |
 | `c` | Couleur de la station (pochette et halo) |
@@ -91,10 +100,12 @@ Les radios européennes sont dans une liste plus courte, `EU_RAW`, une ligne par
 
 Leur site web se règle dans la liste `EU_SITE` (nom de la station → adresse).
 
+Les radios du reste du monde sont dans `W_RAW`, au même format avec le site web en septième colonne. Leurs flux sont tous trouvés automatiquement dans radio-browser.info.
+
 ## Limites
 
 - Les flux sont diffusés directement par les radios. Une station peut changer l'adresse de son flux : le secours automatique couvre la plupart des cas, sinon il faut corriger l'`url` dans la liste.
-- Mes stations, favoris et réglages restent dans le navigateur utilisé : ils ne se synchronisent pas entre appareils.
+- Mes stations, favoris et réglages restent dans le navigateur utilisé. Ils ne se synchronisent pas tout seuls entre appareils : passez par Réglages → Sauvegarde.
 - Une station ajoutée doit avoir un flux en `https` ; les listes `.m3u` et `.pls` ne sont pas acceptées, il faut l'adresse du flux qu'elles contiennent.
 - Titre en cours seulement pour les radios citées plus haut : les autres flux ne donnent pas cette information au navigateur. Ces services peuvent aussi changer de format ou bloquer les demandes ; la ligne disparaît alors sans gêner l'écoute.
 
