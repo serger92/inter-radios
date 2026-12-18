@@ -85,7 +85,10 @@ select option{background:var(--panel)}
 .head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:14px}
 .head h2{font:600 18px Inter;margin:0}
 .head span{color:var(--dim);font-size:13px}
-.head{flex-wrap:wrap}.head h2{margin-right:auto}
+.head{flex-wrap:wrap;align-items:center}.head h2{margin-right:auto}
+.sort{display:flex;align-items:center;gap:6px;color:var(--dim)}
+.sort svg{width:18px;height:18px}
+.sort select{height:40px;font-size:15px}
 .cc[hidden],.ccf[hidden]{display:none}
 .cc{display:flex;align-items:center;gap:8px}
 .cc .fi{font-size:18px;border-radius:3px}
@@ -104,7 +107,9 @@ select option{background:var(--panel)}
 .tile:hover{transform:translateY(-3px);background:var(--glass2)}
 .tile.on{border-color:color-mix(in srgb,var(--c) 70%,var(--ink));box-shadow:0 0 0 1px color-mix(in srgb,var(--c) 60%,transparent),0 18px 40px -18px var(--c);background:color-mix(in srgb,var(--c) 14%,transparent)}
 .logo{width:48px;height:48px;border-radius:13px;display:grid;place-items:center;font:700 15px "Space Grotesk",sans-serif;color:#fff;background:var(--c);overflow:hidden;flex:none;box-shadow:inset 0 0 0 1px #ffffff1a}
-.logo img{width:100%;height:100%;object-fit:contain;background:#fff}
+.logo{position:relative}
+.logo img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#fff;opacity:0;transition:opacity .25s}
+.logo img.ok{opacity:1}
 .tile b{display:block;font-size:15px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
 .tile small{display:block;color:var(--dim);font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
 .tile .txt{width:100%}
@@ -245,7 +250,7 @@ input[type=color]:disabled{opacity:.35;cursor:not-allowed}
     </section>
 
     <section>
-      <div class="head"><h2 id="title">Toutes les stations</h2><label class="cc" id="cc" hidden><span class="fi" id="ccFlag"></span><select id="ccSel" aria-label="Pays de l’annuaire"></select></label><span id="info"></span></div>
+      <div class="head"><h2 id="title">Toutes les stations</h2><label class="cc" id="cc" hidden><span class="fi" id="ccFlag"></span><select id="ccSel" aria-label="Pays de l’annuaire"></select></label><span id="info"></span><label class="sort"><span class="vh">Trier les radios</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4v16M3 16l4 4 4-4M17 20V4M13 8l4-4 4 4"/></svg><select id="sort"><option value="def">Ordre par défaut</option><option value="az">Nom de A à Z</option><option value="za">Nom de Z à A</option><option value="cc">Par pays</option><option value="genre">Par genre</option></select></label></div>
       <div class="ccf" id="ccf" role="group" aria-label="Filtrer par pays" hidden></div>
       <div class="grid" id="grid"></div>
     </section>
@@ -490,6 +495,7 @@ const ICON = {
 };
 
 let exCC = store.get('cc','FR'); if (!COUNTRIES[exCC]) exCC='FR';
+let sortBy = store.get('sort','def'); if (!['def','az','za','cc','genre'].includes(sortBy)) sortBy='def';
 let euCC = store.get('eucc',''); if (euCC && !EU_CCS.includes(euCC)) euCC='';
 const resolved = store.get('res',{});
 let tab = store.get('tab','all'), favs = store.get('favs',{}), explore = [], exploreQ = null;
@@ -535,15 +541,15 @@ const siteIcon = s => s.site ? `https://www.google.com/s2/favicons?domain=${enco
 function logoSrcs(s){ return [...new Set([s.favicon, meta[s.id]&&meta[s.id].f, siteIcon(s)].filter(Boolean))]; }
 function logoInner(s){
   const [a,...rest] = logoSrcs(s); if (!a) return esc(lab(s));
-  return `<img src="${esc(a)}" data-alt="${esc(rest.join(' '))}" data-l="${esc(lab(s))}" alt="" loading="lazy" referrerpolicy="no-referrer" onload="logoOk(this)" onerror="logoBad(this)">`;
+  return `${esc(lab(s))}<img src="${esc(a)}" data-alt="${esc(rest.join(' '))}" data-l="${esc(lab(s))}" alt="" loading="lazy" referrerpolicy="no-referrer" onload="logoOk(this)" onerror="logoBad(this)">`;
 }
-window.logoOk = i => { if (i.naturalWidth < 24) logoBad(i); };
-window.logoBad = i => { const alt = (i.dataset.alt||'').split(' ').filter(Boolean); if (alt.length){ i.dataset.alt = alt.slice(1).join(' '); i.src = alt[0]; } else i.replaceWith(document.createTextNode(i.dataset.l||'')); };
+window.logoOk = i => { if (i.naturalWidth < 24) logoBad(i); else i.classList.add('ok'); };
+window.logoBad = i => { const alt = (i.dataset.alt||'').split(' ').filter(Boolean); if (alt.length){ i.dataset.alt = alt.slice(1).join(' '); i.src = alt[0]; } else i.remove(); };
 function paint(el,s){
   el.textContent = lab(s);
   const srcs = logoSrcs(s), tok = el._tok = {};
   const next = () => { const u = srcs.shift(); if (!u || el._tok!==tok) return; const i = new Image(); i.alt=''; i.referrerPolicy='no-referrer';
-    i.onload = () => { if (el._tok!==tok) return; if (i.naturalWidth < 24) return next(); el.textContent=''; el.append(i); }; i.onerror = next; i.src = u; };
+    i.onload = () => { if (el._tok!==tok) return; if (i.naturalWidth < 24) return next(); el.textContent=''; i.className='ok'; el.append(i); }; i.onerror = next; i.src = u; };
   next();
 }
 // Station logos from radio-browser: looked up one station at a time, only for tiles on screen, cached 30 days
@@ -578,11 +584,23 @@ function renderTabs(){
 
 function visible(){
   const q = norm($('q').value.trim());
-  if (tab==='explore') return explore;
+  if (tab==='explore') return sortList(explore);
   let l = tab==='all' ? STATIONS : tab==='fav' ? Object.values(favs).map(fresh) : STATIONS.filter(s=>s.cat===tab);
   if (tab==='europe' && euCC) l = l.filter(s=>s.cc===euCC);
   if (q) l = l.filter(s=>norm(s.name+' '+s.genre+' '+(COUNTRIES[ccOf(s)]||'')).includes(q));
-  return l;
+  return sortList(l);
+}
+// Sorting: names compared the French way, ignoring accents and case ("Ö1" next to "O", "ici Paris" with the I)
+const coll = new Intl.Collator('fr',{sensitivity:'base',numeric:true,ignorePunctuation:true});
+function sortList(l){
+  const byName = (a,b) => coll.compare(a.name,b.name);
+  if (sortBy==='def') return l;
+  const c = [...l];
+  if (sortBy==='az') c.sort(byName);
+  else if (sortBy==='za') c.sort((a,b)=>byName(b,a));
+  else if (sortBy==='cc') c.sort((a,b)=>coll.compare(COUNTRIES[ccOf(a)]||'',COUNTRIES[ccOf(b)]||'') || byName(a,b));
+  else if (sortBy==='genre') c.sort((a,b)=>coll.compare(a.genre||'',b.genre||'') || byName(a,b));
+  return c;
 }
 
 function render(){
@@ -752,6 +770,8 @@ $('grid').addEventListener('click',e=>{
   if (cur && cur.id===s.id && (state==='playing'||state==='loading')) toggle(); else play(s);
 });
 $('ccSel').innerHTML = ['FR','US',...Object.keys(COUNTRIES).filter(c=>c!=='FR'&&c!=='US').sort((a,b)=>COUNTRIES[a].localeCompare(COUNTRIES[b],'fr'))].map(c=>`<option value="${c}">${esc(COUNTRIES[c])}</option>`).join('');
+$('sort').value = sortBy;
+$('sort').addEventListener('change',e=>{ sortBy=e.target.value; store.set('sort',sortBy); render(); });
 $('ccSel').addEventListener('change',e=>{ exCC=e.target.value; store.set('cc',exCC); loadExplore($('q').value.trim()); });
 $('ccf').addEventListener('click',e=>{ const b=e.target.closest('[data-e]'); if(!b) return; euCC=b.dataset.e; store.set('eucc',euCC); render(); });
 $('q').addEventListener('input',()=>{

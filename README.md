@@ -25,7 +25,8 @@ Interface « Aurora glass » : fond sombre avec des halos qui prennent la couleu
 - **Thème personnalisé** : partez de n'importe quel thème et réglez le mode (sombre ou clair), la couleur de fond, les trois halos (le principal peut suivre la couleur de la station) et leur intensité.
 - **Image de fond** : importez une photo (bouton ou glisser-déposer), réglez le voile de couleur et le flou. L'image est réduite automatiquement et reste dans votre navigateur ; elle n'est envoyée nulle part.
 - **Visuel d'amplitude** pendant l'écoute : un spectre qui suit le son et une pochette qui pulse au rythme du volume. Il réagit au vrai son quand la radio l'autorise (en-tête CORS), sinon une animation prend le relais. Sur iPhone et iPad, c'est toujours l'animation, pour garder la lecture écran verrouillé.
-- **Recherche** par nom ou par genre.
+- **Recherche** par nom, genre ou pays.
+- **Tri des radios** : ordre par défaut, nom de A à Z, de Z à A, par pays ou par genre. Les accents et majuscules sont ignorés, et le choix est mémorisé.
 - **Favoris**, volume et dernière station écoutée, conservés dans le navigateur.
 - **Minuterie de mise en veille** : 15 min, 30 min, 1 h ou 1 h 30.
 - **Touches média** du clavier et contrôle depuis l'écran verrouillé du téléphone.
