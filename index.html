@@ -81,6 +81,8 @@ main{padding:28px 34px 60px;display:flex;flex-direction:column;gap:30px}
 .cb.play{width:64px;height:64px;background:var(--ink);color:var(--bg);box-shadow:0 10px 30px -8px color-mix(in srgb,var(--st) 80%,transparent)}
 .cb.play svg{width:26px;height:26px}
 .cb.fav[aria-pressed=true]{color:var(--st)}
+.cb[hidden]{display:none}
+#cast[aria-pressed=true]{color:#fff;background:var(--st)}
 .vol{display:flex;align-items:center;gap:6px;margin-left:auto}
 input[type=range]{-webkit-appearance:none;appearance:none;width:120px;height:4px;border-radius:9px;background:linear-gradient(90deg,var(--ink) var(--p,80%),var(--line) 0)}
 input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;border-radius:50%;background:var(--ink);box-shadow:0 0 0 4px var(--glass2)}
@@ -255,6 +257,15 @@ input[type=color]:disabled{opacity:.35;cursor:not-allowed}
 .eqv{min-width:52px;text-align:right;color:var(--mute);font-variant-numeric:tabular-nums}
 .row .rv{display:flex;align-items:center;gap:10px;justify-content:flex-end;flex:1}
 .hero{position:relative}
+.ring{position:absolute;pointer-events:none;display:none}
+.art{position:relative;z-index:1}
+#app[data-viz=c] .ring{display:block}
+#app[data-viz=c] .viz,#app[data-viz=off] .viz{height:0;margin:8px 0 10px}
+.vizs{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:8px;padding:0 22px}
+.vizs button{display:flex;flex-direction:column;gap:6px;padding:6px 6px 9px;border:1px solid var(--line);border-radius:14px;background:var(--glass);color:var(--mute);font-size:12.5px;font-weight:500;transition:border-color .2s,background .2s}
+.vizs button:hover{background:var(--glass2);color:var(--ink)}
+.vizs button[aria-pressed=true]{border-color:var(--ink);color:var(--ink);background:var(--glass2);box-shadow:0 0 0 1px var(--ink)}
+.vizs canvas{display:block;width:100%;height:58px;border-radius:9px;background:color-mix(in srgb,var(--ink) 4%,transparent)}
 .fsb{position:absolute;top:14px;right:14px;width:40px;height:40px;border:0;border-radius:12px;background:none;color:var(--mute);display:grid;place-items:center;z-index:2;transition:background .2s,color .2s}
 .fsb:hover{background:var(--glass2);color:var(--ink)}
 .fsb svg{width:20px;height:20px}
@@ -355,6 +366,7 @@ body.fs .fsclock{display:block;position:absolute;top:3vh;left:6vw;font:600 clamp
   .ctrls{grid-column:1/-1;margin-top:14px;gap:8px;flex-wrap:nowrap}
   .ctrls .cb{width:44px;height:44px}.ctrls .cb.play{width:56px;height:56px}
   #sleep{flex:1;min-width:92px;padding:0 8px}
+  .ctrls:has(#cast:not([hidden])) #npFav{display:none}
   .vol{display:none}
   .grid{grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}
   .hf,.hs,.ha{opacity:1}
@@ -390,7 +402,7 @@ body.fs .fsclock{display:block;position:absolute;top:3vh;left:6vw;font:600 clamp
     <section class="hero" id="hero" aria-live="polite">
       <div class="fsclock" id="fsClock" aria-hidden="true"></div>
       <button class="fsb" id="fsBtn" aria-label="Plein écran" title="Plein écran (touche F)" data-ia="aria-label:fsOn,title:fsOnK"></button>
-      <div class="art" id="art">FR</div>
+      <canvas class="ring" id="ring" aria-hidden="true"></canvas><div class="art" id="art">FR</div>
       <div class="meta">
         <span class="pill"><b></b><span id="npState">Rien en lecture</span></span>
         <h1 id="npName">Choisissez une radio</h1>
@@ -404,6 +416,7 @@ body.fs .fsclock{display:block;position:absolute;top:3vh;left:6vw;font:600 clamp
           <button class="cb" id="next" aria-label="Station suivante" data-ia="aria-label:nextSt"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 5h2v14h-2zM4 5v14l11-7z"/></svg></button>
           <button class="cb fav" id="npFav" aria-label="Ajouter aux favoris" aria-pressed="false"></button>
           <button class="cb" id="histBtn" hidden aria-label="Titres écoutés" title="Titres écoutés" data-ia="aria-label:histTitle,title:histTitle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h11M4 12h11M4 18h7"/><path d="M19 14v6M17 18l2 2 2-2" stroke-linejoin="round"/></svg></button>
+          <button class="cb" id="cast" hidden aria-pressed="false" aria-label="Diffuser sur un appareil" title="Diffuser sur un appareil" data-ia="aria-label:castL,title:castL"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8V6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-5"/><path d="M3 12a8 8 0 0 1 8 8M3 16a4 4 0 0 1 4 4"/><path d="M3 20h.01"/></svg></button>
           <div class="vol"><button class="cb" id="mute" aria-label="Couper le son" data-ia="aria-label:mute"></button><input id="vol" type="range" min="0" max="1" step="0.01" value="0.8" aria-label="Volume"></div>
           <select id="sleep" aria-label="Minuterie de mise en veille" data-ia="aria-label:sleepL">
             <option value="0" data-i="sleep0">Veille</option><option value="15" data-i="sleep15">Veille 15 min</option><option value="30" data-i="sleep30">Veille 30 min</option><option value="60" data-i="sleep60">Veille 1 h</option><option value="90" data-i="sleep90">Veille 1 h 30</option>
@@ -480,6 +493,10 @@ body.fs .fsclock{display:block;position:absolute;top:3vh;left:6vw;font:600 clamp
     </form>
     <div class="mylist" id="mineList"></div>
   </div>
+
+  <h3 data-i="vizTitle">Animation du son</h3>
+  <p class="msg" style="margin:0 22px 10px" data-i="vizHelp">Choisissez l’animation qui bouge avec la radio dans le lecteur.</p>
+  <div class="vizs" id="vizPick" role="group" aria-label="Animation du son" data-ia="aria-label:vizTitle"></div>
 
   <h3 data-i="sound">Son</h3>
   <div class="pane">
@@ -670,7 +687,10 @@ const L = {
   siteOf:[n=>`Site web de ${n}`,n=>`${n} website`],
   st_idle:['Rien en lecture','Nothing playing'], st_loading:['Connexion…','Connecting…'], st_playing:['En direct','Live'], st_paused:['En pause','Paused'], st_error:['Flux indisponible','Stream unavailable'],
   buffering:['Mise en mémoire…','Buffering…'], findStream:['Recherche du flux…','Looking for the stream…'], findAlt:['Recherche d’un autre flux…','Trying another stream…'],
-  tapPlay:['Touchez lecture pour démarrer','Tap play to start'], lastPlayed:['Dernière écoute · touchez lecture','Last played · tap play'],
+  tapPlay:['Touchez lecture pour démarrer','Tap play to start'],
+  vizTitle:['Animation du son','Sound animation'], vizHelp:['Choisissez l’animation qui bouge avec la radio dans le lecteur.','Choose the animation that moves with the radio in the player.'],
+  vzA:['Barres miroir','Mirror bars'], vzB:['Onde fluide','Smooth wave'], vzC:['Anneau','Ring'], vzD:['VU-mètre LED','LED meter'], vzE:['Oscilloscope','Oscilloscope'], vzF:['Aurores','Auroras'], vzG:['Points','Dots'], vzH:['Horizon','Horizon'], vzOff:['Aucune','None'],
+  castL:['Diffuser sur un appareil','Cast to a device'], castOn:[d=>`Sur ${d}`,d=>`On ${d}`], castLoad:[d=>`Connexion à ${d}…`,d=>`Connecting to ${d}…`], castEnd:['Diffusion arrêtée','Casting stopped'], lastPlayed:['Dernière écoute · touchez lecture','Last played · tap play'],
   notImage:['Ce fichier n’est pas une image.','This file isn’t an image.'], preparing:['Préparation de l’image…','Preparing the image…'],
   bgSaved:['Image appliquée et mémorisée.','Image applied and saved.'],
   bgTooBig:['Image appliquée, mais trop lourde pour être mémorisée : elle disparaîtra si vous rechargez la page.','Image applied, but too large to be saved: it will disappear when you reload the page.'],
@@ -915,6 +935,7 @@ let sortBy = store.get('sort','def'); if (!['def','az','za','cc','genre'].includ
 const resolved = store.get('res',{});
 let tab = store.get('tab','all'), favs = store.get('favs',{}), explore = [], exploreQ = null;
 let list = [], cur = null, state = 'idle', sleepT = null, searchT = null;
+const gc = {on:false, dev:'', want:null, ctx:null, player:null, ctrl:null, cs:'NO_DEVICES_AVAILABLE'};
 let reorderOn = false;
 let mapCC = store.get('mapcc',''), mapZoom = store.get('mapz','world'), MAP = null, mapVB = null, mapAnim = 0;
 let hist = store.get('hist',[]); if (!Array.isArray(hist)) hist = [];
@@ -936,6 +957,7 @@ function ensureCtx(){
   return actx;
 }
 function applyVol(){
+  if (gc.on) castVol();
   if (!audio) return;
   if (routed){ audio.volume=1; audio.muted=false; gain.gain.value = muted?0:vol; }
   else { audio.volume=vol; audio.muted=muted; }
@@ -1097,45 +1119,145 @@ async function findAlt(s){
 }
 
 
-// Amplitude visual: real spectrum when the analyser has data, smooth simulation otherwise
-const viz = $('viz'), vctx = viz.getContext('2d'), bars = new Float32Array(96);
+// Amplitude visual: 8 styles drawn from one 64-band spectrum (real analyser data when the stream allows it, a smooth simulation otherwise)
+const viz = $('viz'), vctx = viz.getContext('2d'), ring = $('ring'), rctx = ring.getContext('2d');
 const calm = matchMedia('(prefers-reduced-motion: reduce)');
+const NB = 64, spec = new Float32Array(NB), vst = {};
+const VIZ = {a:vBars, b:vWave, c:null, d:vLeds, e:vScope, f:vAurora, g:vDots, h:vHorizon};
+const VIZ_IDS = ['a','b','c','d','e','f','g','h','off'];
+let vizStyle = store.get('viz','a'); if (!VIZ_IDS.includes(vizStyle)) vizStyle = 'a';
 let raf = 0;
 function kick(){ if (!raf) raf = requestAnimationFrame(frame); }
-function frame(t){
-  raf = 0;
-  const w = viz.clientWidth, h = viz.clientHeight; if (!w || !h) return;
-  const dpr = Math.min(2, devicePixelRatio||1);
-  if (viz.width !== Math.round(w*dpr) || viz.height !== Math.round(h*dpr)){ viz.width = Math.round(w*dpr); viz.height = Math.round(h*dpr); }
-  vctx.setTransform(dpr,0,0,dpr,0,0); vctx.clearRect(0,0,w,h);
-  const n = Math.max(24, Math.min(96, Math.floor(w/8)));
-  const active = state==='playing', real = active && routed && analyser;
-  if (real) analyser.getByteFrequencyData(freq);
-  const cs = getComputedStyle(document.documentElement), st = cs.getPropertyValue('--st').trim()||'#ff2d7a', ink = getComputedStyle(document.body).color;
-  const g = vctx.createLinearGradient(0,0,0,h); g.addColorStop(0,ink); g.addColorStop(.5,st); g.addColorStop(1,ink);
-  vctx.fillStyle = g;
-  const step = w/n, bw = Math.max(2, step*.55), s = t/1000; let sum = 0, live = false;
-  for (let i=0;i<n;i++){
-    let v = 0;
-    if (real){ const k = Math.abs(i-(n-1)/2)/(n/2); v = freq[Math.min(freq.length-1, Math.floor(Math.pow(k,1.5)*freq.length*.7))]/255; }
-    else if (active) v = calm.matches ? .3 : .14 + .34*(.5+.5*Math.sin(s*3.1+i*.55))*(.5+.5*Math.sin(s*1.7-i*.23)) + .22*Math.abs(Math.sin(s*5.3+i*1.7))*(.6+.4*Math.sin(s*.9));
-    bars[i] = bars[i]*.55 + v*.45; sum += bars[i]; if (bars[i] > .01) live = true;
-    const bh = Math.max(4, bars[i]*h), x = i*step + (step-bw)/2, y = (h-bh)/2;
-    vctx.globalAlpha = .35 + .65*Math.min(1, bars[i]*1.6);
-    if (vctx.roundRect){ vctx.beginPath(); vctx.roundRect(x,y,bw,bh,bw/2); vctx.fill(); } else vctx.fillRect(x,y,bw,bh);
-  }
-  vctx.globalAlpha = 1;
-  $('art').style.setProperty('--lvl', active && !calm.matches ? (sum/n).toFixed(3) : 0);
-  if (active || live) kick();
+
+// Simulated music: a bass kick twice a second, wandering mids, flickering highs
+function simulate(out, t, decay){
+  const beat = Math.pow(Math.max(0, 1-((t*2)%1)*3.2), 2);
+  for (let i=0;i<NB;i++){ const f=i/NB;
+    const v = (1-f)*.55*(.4+.6*beat)*Math.exp(-f*3) + .32*(.5+.5*Math.sin(t*2.3+i*.35))*(.5+.5*Math.sin(t*.8-i*.11))*(1-f*.6) + .18*Math.abs(Math.sin(t*7.1+i*1.9))*f + .05*Math.abs(Math.sin(t*13.7+i*5.3));
+    out[i] = out[i]*decay + Math.min(1,v)*(1-decay); }
+  return beat;
 }
-const vizRO = new ResizeObserver(kick); vizRO.observe(viz);
+// Colours: station colour and the two theme halos; pale halos of light themes are darkened so marks stay visible
+const rgbCache = {};
+function rgb(c){
+  if (rgbCache[c]) return rgbCache[c];
+  vctx.fillStyle = '#000'; vctx.fillStyle = c; const s = vctx.fillStyle;
+  const m = s[0]==='#' ? [1,3,5].map(i=>parseInt(s.slice(i,i+2),16)) : (s.match(/[\d.]+/g)||[0,0,0]).slice(0,3).map(Number);
+  return rgbCache[c] = m;
+}
+const mix = (a,b,p) => { const x=rgb(a), y=rgb(b); return `rgb(${x.map((v,i)=>Math.round(v*(1-p)+y[i]*p)).join(',')})`; };
+function vizColours(){
+  const r = document.documentElement, cs = getComputedStyle(r), ink = getComputedStyle(document.body).color;
+  const light = r.style.colorScheme==='light', st = cs.getPropertyValue('--st').trim()||'#ff2d7a';
+  const h2 = cs.getPropertyValue('--h2').trim()||'#4f46e5', h3 = cs.getPropertyValue('--h3').trim()||'#00c2ff';
+  return {light, ink, st, h2: light ? mix(h2,ink,.35) : h2, h3: light ? mix(h3,ink,.3) : h3};
+}
+const band = (sp,i,n) => sp[Math.min(NB-1, Math.floor(Math.pow(Math.abs(i-(n-1)/2)/(n/2),1.4)*NB*.85))];
+const rr = (x,X,Y,W,H,R) => { x.beginPath(); if (x.roundRect) x.roundRect(X,Y,W,H,R); else x.rect(X,Y,W,H); x.fill(); };
+
+function vBars(x,w,h,c,sp){ const n=Math.max(24,Math.min(96,Math.floor(w/8))), step=w/n, bw=Math.max(2,step*.55);
+  const g=x.createLinearGradient(0,0,0,h); g.addColorStop(0,c.ink); g.addColorStop(.5,c.st); g.addColorStop(1,c.ink); x.fillStyle=g;
+  for (let i=0;i<n;i++){ const v=band(sp,i,n), bh=Math.max(4,v*h); x.globalAlpha=.35+.65*Math.min(1,v*1.6); rr(x,i*step+(step-bw)/2,(h-bh)/2,bw,bh,bw/2); } }
+function vWave(x,w,h,c,sp){ const n=48, pts=[]; for (let i=0;i<=n;i++) pts.push([i/n*w, Math.max(.03,band(sp,i,n+1))*h*.46]);
+  const g=x.createLinearGradient(0,0,w,0); g.addColorStop(0,c.h2); g.addColorStop(.5,c.st); g.addColorStop(1,c.h3); x.fillStyle=g;
+  for (const [a,s] of [[.35,1.12],[.9,1]]){ x.beginPath(); x.moveTo(0,h/2);
+    for (let i=0;i<n;i++){ const [x0,y0]=pts[i],[x1,y1]=pts[i+1]; x.quadraticCurveTo(x0,h/2-y0*s,(x0+x1)/2,h/2-(y0+y1)/2*s); }
+    x.lineTo(w,h/2); for (let i=n;i>0;i--){ const [x0,y0]=pts[i],[x1,y1]=pts[i-1]; x.quadraticCurveTo(x0,h/2+y0*s,(x0+x1)/2,h/2+(y0+y1)/2*s); }
+    x.closePath(); x.globalAlpha=a; x.fill(); } }
+function vRing(x,w,h,c,sp,beat,t,inner){ // rays around a centred square of side 2*inner
+  const cx=w/2, cy=h/2, n=72, r0=inner*(1+beat*.03), len=Math.min(w,h)/2-r0-2;
+  const g=x.createLinearGradient(cx-r0,cy-r0,cx+r0,cy+r0); g.addColorStop(0,c.st); g.addColorStop(1,c.h2);
+  x.lineCap='round'; x.lineWidth=Math.max(2,r0*2*Math.PI/n*.45); x.strokeStyle=g;
+  for (let i=0;i<n;i++){ const a=i/n*Math.PI*2-Math.PI/2, v=sp[Math.floor(Math.abs(i/n*2-1)*(NB-1)*.85)], l=3+v*len;
+    x.beginPath(); x.moveTo(cx+Math.cos(a)*(r0+4),cy+Math.sin(a)*(r0+4)); x.lineTo(cx+Math.cos(a)*(r0+4+l),cy+Math.sin(a)*(r0+4+l)); x.stroke(); } }
+function vLeds(x,w,h,c,sp,beat,t,_,st){ const gap=Math.max(2,Math.min(4,w/120)), n=Math.max(12,Math.floor(w/22)), cw=(w-gap*(n-1))/n, rows=Math.max(6,Math.floor(h/8)), rh=h/rows;
+  st.pk = st.pk && st.pk.length===n ? st.pk : new Float32Array(n);
+  for (let i=0;i<n;i++){ const v=sp[Math.floor(i/n*NB*.85)], on=Math.round(v*rows); st.pk[i]=Math.max(st.pk[i]-.012,v); const pk=Math.min(rows-1,Math.round(st.pk[i]*rows));
+    for (let r=0;r<rows;r++){ const f=r/rows; x.fillStyle=f>.82?c.st:f>.55?c.h3:c.h2; x.globalAlpha=r<on?1:(r===pk&&pk>0)?.95:.1; rr(x,i*(cw+gap),h-(r+1)*rh+1,cw,rh-2,2); } } }
+function vScope(x,w,h,c,sp,beat,t){ const g=x.createLinearGradient(0,0,w,0); g.addColorStop(0,c.h3); g.addColorStop(.5,c.st); g.addColorStop(1,c.h2);
+  x.lineJoin='round'; x.strokeStyle=g; x.shadowColor=c.st;
+  for (const [a,lw,b] of [[.25,8,9],[1,2.5,0]]){ x.beginPath();
+    for (let i=0;i<=w;i+=2){ const p=i/w, env=Math.sin(p*Math.PI), y=h/2+env*h*.42*(.55*sp[2]*Math.sin(p*18+t*9)+.3*sp[12]*Math.sin(p*47-t*14)+.15*sp[30]*Math.sin(p*111+t*23)); i?x.lineTo(i,y):x.moveTo(i,y); }
+    x.globalAlpha=a; x.lineWidth=lw; x.shadowBlur=b; x.stroke(); }
+  x.shadowBlur=0; }
+function vAurora(x,w,h,c,sp,beat,t){ x.globalCompositeOperation = c.light ? 'multiply' : 'screen';
+  for (const [cl,a,ph,amp] of [[c.h2,.55,0,.9],[c.h3,.5,1.7,.7],[c.st,.7,3.1,1]]){
+    const g=x.createLinearGradient(0,0,0,h); g.addColorStop(0,'rgba(0,0,0,0)'); g.addColorStop(.5,cl); g.addColorStop(1,'rgba(0,0,0,0)');
+    const v=p=>sp[Math.floor((ph*7+p*30)%(NB*.8))]; x.beginPath(); const n=40;
+    for (let i=0;i<=n;i++){ const p=i/n, y=h/2-(Math.sin(p*5+t*1.3+ph)*.25+v(p)*amp*.55)*h*.5; i?x.lineTo(p*w,y):x.moveTo(0,y); }
+    for (let i=n;i>=0;i--){ const p=i/n; x.lineTo(p*w,h/2+(Math.sin(p*4-t*1.1+ph)*.2+v(p)*amp*.5)*h*.5); }
+    x.closePath(); x.fillStyle=g; x.globalAlpha=a; x.fill(); }
+  x.globalCompositeOperation='source-over'; }
+function vDots(x,w,h,c,sp){ const s=Math.max(7,Math.min(14,h/6.5)), cols=Math.floor(w/s), rows=Math.max(3,Math.floor(h/s)), dx=w/cols, dy=h/rows;
+  for (let i=0;i<cols;i++){ const v=band(sp,i,cols);
+    for (let r=0;r<rows;r++){ const d=Math.abs(r-(rows-1)/2)/(rows/2), on=v*1.35>d; x.fillStyle=d<.35?c.st:d<.7?c.h3:c.h2; x.globalAlpha=on?1:.18;
+      x.beginPath(); x.arc(i*dx+dx/2,r*dy+dy/2,on?Math.min(dx,dy)*.36*(1.1-d*.4):1.5,0,7); x.fill(); } } }
+function vHorizon(x,w,h,c,sp,beat,t,_,st){ const K=14, P=.09;
+  st.h = st.h || []; if (!st.lt || t-st.lt>P || t<st.lt){ st.lt=t; st.h.unshift(Float32Array.from({length:40},(_,i)=>band(sp,i,40))); st.h.length=Math.min(st.h.length,K); }
+  const H=st.h; x.lineWidth=1.6; x.lineJoin='round';
+  for (let k=H.length-1;k>=0;k--){ const z=1-(k+Math.min(1,(t-st.lt)/P))/K, sc=.35+.65*z*z, y0=h*(.3+.68*z*z), ww=w*sc, x0=(w-ww)/2;
+    x.beginPath(); x.moveTo(x0,y0); for (let i=0;i<40;i++) x.lineTo(x0+i/39*ww,y0-H[k][i]*h*.5*sc); x.lineTo(x0+ww,y0);
+    x.globalCompositeOperation='destination-out'; x.globalAlpha=1; x.fill(); x.globalCompositeOperation='source-over';
+    x.strokeStyle=k<3?c.st:c.h3; x.globalAlpha=Math.max(.1,z); x.stroke(); } }
+
+function fit(cv,w,h){ const d=Math.min(2,devicePixelRatio||1), W=Math.round(w*d), H=Math.round(h*d); if (cv.width!==W||cv.height!==H){ cv.width=W; cv.height=H; } const x=cv.getContext('2d'); x.setTransform(d,0,0,d,0,0); x.clearRect(0,0,w,h); return x; }
+function placeRing(){ // the ring canvas sits behind the artwork, centred on it, reaching into the hero padding
+  const a=$('art'), s=a.offsetWidth, k=Math.round(s*(document.body.classList.contains('fs')?.14:.12)), size=s+2*k;
+  ring.style.cssText = `left:${a.offsetLeft-k}px;top:${a.offsetTop-k}px;width:${size}px;height:${size}px`;
+  return [size, s/2];
+}
+function frame(tm){
+  raf = 0;
+  const t = tm/1000, active = state==='playing', real = active && routed && analyser && !gc.on;
+  let beat = 0;
+  if (real){ analyser.getByteFrequencyData(freq); for (let i=0;i<NB;i++) spec[i] = spec[i]*.55 + freq[Math.floor(i/NB*freq.length*.7)]/255*.45; beat = spec[1]; }
+  else if (active && !calm.matches) beat = simulate(spec, t, .55);
+  else for (let i=0;i<NB;i++) spec[i] = spec[i]*.55 + (active ? .3 : 0)*.45;
+  let sum = 0, live = false; for (let i=0;i<NB;i++){ sum += spec[i]; if (spec[i] > .01) live = true; }
+  const c = vizColours(), f = VIZ[vizStyle];
+  if (f){ const w=viz.clientWidth, h=viz.clientHeight; if (w && h){ const x=fit(viz,w,h); f(x,w,h,c,spec,beat,t,0,vst); x.globalAlpha=1; } }
+  if (vizStyle==='c'){ const [S,half]=placeRing(); const x=fit(ring,S,S); vRing(x,S,S,c,spec,beat,t,half*1.02,vst); }
+  $('art').style.setProperty('--lvl', active && !calm.matches && vizStyle!=='off' ? (sum/NB).toFixed(3) : 0);
+  if ((active || live) && vizStyle!=='off') kick();
+}
+function setViz(k){
+  vizStyle = VIZ_IDS.includes(k) ? k : 'a'; store.set('viz',vizStyle);
+  $('app').dataset.viz = vizStyle; vizPicker(); kick();
+}
+$('app').dataset.viz = vizStyle;
+const vizRO = new ResizeObserver(kick); vizRO.observe(viz); vizRO.observe($('art'));
+
+// Settings: one live preview per style, animated only while the settings dialog is open
+const VIZ_NAME = {a:'vzA',b:'vzB',c:'vzC',d:'vzD',e:'vzE',f:'vzF',g:'vzG',h:'vzH',off:'vzOff'};
+function vizPicker(){
+  const box = $('vizPick'); if (!box) return;
+  if (!box.children.length) box.innerHTML = VIZ_IDS.map(k=>`<button type="button" data-v="${k}"><canvas aria-hidden="true"></canvas><span></span></button>`).join('');
+  for (const b of box.children){ const k=b.dataset.v; b.lastChild.textContent = tr(VIZ_NAME[k]); b.setAttribute('aria-pressed', k===vizStyle); }
+}
+const pSpec = new Float32Array(NB), pState = {}; let pRaf = 0, pT = 0, pLast = 0;
+function previewFrame(tm){
+  pRaf = 0; const d = $('settings'); if (!d.open) return;
+  pT += Math.min(.05, (tm-(pLast||tm))/1000); pLast = tm;
+  const beat = simulate(pSpec, calm.matches ? 1.3 : pT, calm.matches ? 0 : .6), c = vizColours();
+  for (const b of $('vizPick').children){
+    const k = b.dataset.v, cv = b.firstChild, w = cv.clientWidth, h = cv.clientHeight; if (!w || !h) continue;
+    const x = fit(cv,w,h), st = pState[k] = pState[k] || {};
+    if (k==='c'){ const r=h*.3; vRing(x,w,h,c,pSpec,beat,pT,r*1.02,st); const g=x.createLinearGradient(w/2-r,h/2-r,w/2+r,h/2+r); g.addColorStop(0,c.st); g.addColorStop(1,c.h2); x.globalAlpha=1; x.fillStyle=g; rr(x,w/2-r,h/2-r,2*r,2*r,r*.3); }
+    else if (k==='off'){ x.fillStyle=c.ink; x.globalAlpha=.25; x.fillRect(w*.2,h/2-1,w*.6,2); }
+    else VIZ[k](x,w,h,c,pSpec,beat,pT,0,st);
+    x.globalAlpha = 1;
+  }
+  if (!calm.matches) pRaf = requestAnimationFrame(previewFrame);
+}
+function vizPreview(){ vizPicker(); pLast = 0; if (!pRaf) pRaf = requestAnimationFrame(previewFrame); }
+$('vizPick').addEventListener('click', e=>{ const b=e.target.closest('button[data-v]'); if (b) setViz(b.dataset.v); });
 
 function setState(st,msg){
   state = st; kick();
   const ic = st==='loading' ? ICON.load : st==='playing' ? ICON.pause : ICON.play;
   for (const b of [$('play'),$('miniPlay')]){ b.innerHTML = ic; b.setAttribute('aria-label', tr(st==='playing'?'pause':'play')); }
   $('app').classList.toggle('playing', st==='playing');
-  $('npState').textContent = $('miniState').textContent = msg || tr('st_'+st);
+  $('npState').textContent = $('miniState').textContent = msg || (gc.on && st==='playing' ? tr('castOn',gc.dev) : gc.on && st==='loading' ? tr('castLoad',gc.dev) : tr('st_'+st));
   if (st!=='playing' && st!=='loading') nowStop(); else nowStart();
   nowUI();
   if ('mediaSession' in navigator) navigator.mediaSession.playbackState = st==='playing'?'playing':'paused';
@@ -1168,6 +1290,7 @@ function play(s){
 }
 function start(url, cors = !noCors.has(url)){
   setState('loading');
+  if (gc.on){ stopLocal(); return castLoad(url); }
   if (actx && actx.state==='suspended') actx.resume().catch(()=>{});
   const el = newAudio(cors); el._url = url; el.src = url;
   el.play().catch(e=>{ if (e.name==='NotAllowedError') setState('paused',tr('tapPlay')); });
@@ -1182,9 +1305,10 @@ async function onFail(){
   setState('error');
 }
 
+function stopLocal(){ if (audio){ audio.pause(); audio.removeAttribute('src'); try{audio.load()}catch{} } }
 function toggle(){
   if (!cur){ const l=list.length?list:STATIONS; return play(l[0]); }
-  if (state==='playing' || state==='loading'){ if (audio){ audio.pause(); audio.removeAttribute('src'); audio.load(); } setState('paused'); }
+  if (state==='playing' || state==='loading'){ if (gc.on){ gc.want=null; try{ gc.ctrl.stop(); }catch{} } stopLocal(); setState('paused'); }
   else play(cur);
 }
 function step(d){
@@ -1252,6 +1376,85 @@ if ('mediaSession' in navigator){
   ms.setActionHandler('previoustrack',()=>step(-1));
   ms.setActionHandler('nexttrack',()=>step(1));
 }
+// Chromecast: Google Cast sender SDK, loaded only in Chrome-family browsers. The default media receiver plays the stream itself;
+// this page keeps the controls (play/stop, station changes, volume) and the simulated amplitude
+function castUI(){
+  const b = $('cast');
+  b.hidden = !gc.ctx || gc.cs==='NO_DEVICES_AVAILABLE';
+  b.setAttribute('aria-pressed', gc.on);
+  b.title = gc.on ? tr('castOn',gc.dev) : tr('castL');
+}
+const castType = u => /\.m3u8(\?|$)/i.test(u) ? 'application/x-mpegURL' : /\.(aac|aacp)(\?|$)|[/_-]aac/i.test(u) ? 'audio/aac' : /\.(ogg|oga|opus)(\?|$)/i.test(u) ? 'audio/ogg' : 'audio/mpeg';
+function castLoad(url){
+  const ses = gc.ctx && gc.ctx.getCurrentSession(), s = cur;
+  if (!ses || !s) return setState('error');
+  const C = chrome.cast.media, mi = new C.MediaInfo(url, castType(url));
+  mi.streamType = C.StreamType.LIVE;
+  const md = new C.MusicTrackMediaMetadata();
+  md.title = s.name; md.artist = cn(ccOf(s)) + ' · ' + gn(s.genre); md.albumName = 'InterRadios';
+  const logo = logoSrcs(s).find(u=>/^https:\/\//.test(u)); if (logo) md.images = [new chrome.cast.Image(logo)];
+  mi.metadata = md;
+  const rq = new C.LoadRequest(mi); rq.autoplay = true;
+  gc.want = url;
+  Promise.resolve(ses.loadMedia(rq)).then(castVol, ()=>{ if (gc.on && gc.want===url) onFail(); });
+}
+function castVol(){
+  const p = gc.player; if (!p || !p.isConnected) return;
+  try{
+    if (Math.abs(p.volumeLevel - vol) > .005){ p.volumeLevel = vol; gc.ctrl.setVolumeLevel(); }
+    if (!!p.isMuted !== !!muted) gc.ctrl.muteOrUnmute();
+  }catch{}
+}
+function castInit(){
+  const F = window.cast && window.cast.framework;
+  if (!F || !window.chrome || !chrome.cast || !chrome.cast.media) return;
+  try{
+    gc.ctx = F.CastContext.getInstance();
+    gc.ctx.setOptions({receiverApplicationId: chrome.cast.media.DEFAULT_MEDIA_RECEIVER_APP_ID, autoJoinPolicy: chrome.cast.AutoJoinPolicy.ORIGIN_SCOPED});
+    gc.player = new F.RemotePlayer(); gc.ctrl = new F.RemotePlayerController(gc.player);
+    gc.ctx.addEventListener(F.CastContextEventType.CAST_STATE_CHANGED, e=>{ gc.cs = e.castState; castUI(); });
+    gc.ctx.addEventListener(F.CastContextEventType.SESSION_STATE_CHANGED, e=>{
+      const S = F.SessionState;
+      if (e.sessionState===S.SESSION_STARTED || e.sessionState===S.SESSION_RESUMED){
+        gc.on = true;
+        try{ gc.dev = e.session.getCastDevice().friendlyName || 'Chromecast'; }catch{ gc.dev = 'Chromecast'; }
+        castUI(); stopLocal();
+        if (e.sessionState===S.SESSION_STARTED){ if (cur) play(cur); else setState('idle'); }
+        else { // page reopened while casting: follow the receiver only if it plays the current station
+          const id = gc.player.mediaInfo && gc.player.mediaInfo.contentId;
+          if (id && cur && (cur.url===id || resolved[cur.id]===id)){ gc.want = id; setState(gc.player.playerState==='PLAYING' ? 'playing' : 'paused'); }
+          else setState(state==='playing'||state==='loading' ? 'paused' : state);
+        }
+      } else if (e.sessionState===S.SESSION_ENDED){
+        const was = state==='playing' || state==='loading';
+        gc.on = false; gc.want = null; castUI();
+        if (was) setState('paused', tr('castEnd')); else setState(state);
+      }
+    });
+    gc.ctrl.addEventListener(F.RemotePlayerEventType.PLAYER_STATE_CHANGED, e=>{
+      if (!gc.on || !gc.want) return;
+      const v = e.value;
+      if (v==='PLAYING'){
+        setState('playing');
+        if (cur && !cur.url && cur.id && !String(cur.id).startsWith('rb:') && resolved[cur.id]!==gc.want){ resolved[cur.id]=gc.want; store.set('res',resolved); }
+      }
+      else if (v==='BUFFERING') setState('loading');
+      else if (v==='PAUSED') setState('paused');
+      else if (v==='IDLE'){
+        let ms = null; try{ ms = gc.ctx.getCurrentSession().getMediaSession(); }catch{}
+        if (ms && ms.idleReason==='ERROR') onFail();
+        else if (state==='playing') setState('paused');
+      }
+    });
+    gc.ctrl.addEventListener(F.RemotePlayerEventType.VOLUME_LEVEL_CHANGED, e=>{ if (gc.on && typeof e.value==='number'){ vol = e.value; store.set('vol',vol); volUI(); } });
+    gc.ctrl.addEventListener(F.RemotePlayerEventType.IS_MUTED_CHANGED, e=>{ if (gc.on){ muted = !!e.value; volUI(); } });
+    gc.cs = gc.ctx.getCastState(); castUI();
+  }catch{ gc.ctx = null; castUI(); }
+}
+$('cast').onclick = ()=>{ if (gc.ctx) gc.ctx.requestSession().catch(()=>{}); };
+window.__onGCastApiAvailable = ok => { if (ok) castInit(); };
+if (window.chrome && !IOS && isSecureContext && navigator.onLine !== false)
+  setTimeout(()=>{ const sc = document.createElement('script'); sc.src = 'https://www.gstatic.com/cv/js/sender/v1/cast_sender.js?loadCastFramework=1'; sc.async = true; document.head.append(sc); }, 1200);
 const tick=()=>{ $('clock').textContent=new Date().toLocaleString(lang==='en'?'en-GB':'fr-FR',{weekday:'long',day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'}); };
 tick(); setInterval(tick,15000);
 
@@ -1357,7 +1560,7 @@ pv.addEventListener('dragover',e=>{ e.preventDefault(); pv.classList.add('drag')
 pv.addEventListener('dragleave',()=>pv.classList.remove('drag'));
 pv.addEventListener('drop',e=>{ e.preventDefault(); pv.classList.remove('drag'); loadImage(e.dataTransfer.files[0]); });
 applyBg();
-function openSettings(at){ fillCustom(); drawMine(); instUI(); eqUI(); const d=$('settings'); if (d.showModal) d.showModal(); else d.setAttribute('open','');
+function openSettings(at){ fillCustom(); drawMine(); instUI(); eqUI(); vizPreview(); const d=$('settings'); if (d.showModal) d.showModal(); else d.setAttribute('open','');
   if (at){ $(at).scrollIntoView({block:'start'}); d.scrollTop -= 70; if (at==='mineTitle') $('mName').focus({preventScroll:true}); } }
 $('gear').onclick=()=>openSettings();
 $('setClose').onclick=()=>$('settings').close();
@@ -1743,7 +1946,7 @@ $('mSel').addEventListener('click',e=>{ if (!e.target.closest('#mExplore') || !m
 function setLang(l){
   if (l===lang) return;
   lang = l; store.set('lang',lang); coll = mkColl();
-  applyI18n(); fillCountries(); renderTabs(); render(); drawSkins(); drawMine(); instUI(); eqUI(); tick(); fsUI(); if ($('histDlg').open) drawHist(); if ($('statDlg').open) drawStats();
+  applyI18n(); fillCountries(); renderTabs(); render(); drawSkins(); drawMine(); instUI(); eqUI(); vizPicker(); tick(); fsUI(); if ($('histDlg').open) drawHist(); if ($('statDlg').open) drawStats();
   if (cur){ show(cur); setState(state); } else { $('npName').textContent = tr('choose'); $('npGenre').textContent = tr('tagline'); setState(state); }
 }
 $('langSeg').addEventListener('click',e=>{ const b=e.target.closest('[data-l]'); if (b) setLang(b.dataset.l); });

@@ -22,6 +22,7 @@ Interface « Aurora glass » : fond sombre avec des halos qui prennent la couleu
 - **Mes stations** : ajoutez une radio absente de la liste dans les Réglages, avec son nom, l'adresse de son flux, son pays, son genre et son site web. Le bouton « Tester le flux » la lance avant l'enregistrement. Vos stations ont leur onglet, se modifient et se suppriment, et restent dans votre navigateur.
 - **Titre en cours** : pour les radios qui publient cette information (Radio France avec FIP et ses webradios, France Inter, France Culture, France Musique, Mouv', franceinfo ; SomaFM ; Radio Paradise ; KEXP ; KCRW), le titre et l'artiste s'affichent sous le nom de la station, avec la pochette quand elle existe, ainsi que dans le mini-lecteur et sur l'écran verrouillé. Ils se mettent à jour toutes les 30 secondes environ. Si une radio refuse la demande, la ligne reste simplement masquée.
 - **Mode plein écran** (bouton en haut à droite du lecteur, ou touche F) : grande pochette, titre en cours, spectre et heure sur tout l'écran, par exemple pour une tablette au salon. L'écran reste allumé tant que le mode est actif.
+- **Chromecast** : dans Chrome ou Edge (ordinateur ou Android), une icône de diffusion apparaît dans le lecteur quand un Chromecast, une TV Google TV ou une enceinte compatible est sur le même réseau Wi-Fi. La radio part alors sur cet appareil ; lecture, arrêt, changement de station et volume restent pilotables depuis l'app, et l'écran affiche « Sur <nom de l'appareil> ». Pour arrêter la diffusion, touchez de nouveau l'icône.
 - **Statistiques d'écoute** (Réglages → Mon écoute) : temps d'écoute aujourd'hui, sur 7 jours et depuis le début, vos 5 radios les plus écoutées et un graphique jour par jour. Tout est calculé dans votre navigateur.
 - **Titres écoutés** : l'historique des 30 derniers morceaux, avec l'heure et la station, et des liens pour les retrouver sur YouTube, Spotify ou Deezer. On l'ouvre en touchant le titre en cours, avec le bouton liste du lecteur ou depuis les Réglages.
 - **Bouton Surprise** (ou touche S) : lance une radio au hasard parmi celles affichées, par exemple dans un pays du filtre Europe.
@@ -36,7 +37,7 @@ Interface « Aurora glass » : fond sombre avec des halos qui prennent la couleu
   - clairs : Clair, Papier, Pêche, Menthe, Lavande, Ciel, Sable, Rose, Glacier, Blanc pur
 - **Thème personnalisé** : partez de n'importe quel thème et réglez le mode (sombre ou clair), la couleur de fond, les trois halos (le principal peut suivre la couleur de la station) et leur intensité.
 - **Image de fond** : importez une photo (bouton ou glisser-déposer), réglez le voile de couleur et le flou. L'image est réduite automatiquement et reste dans votre navigateur ; elle n'est envoyée nulle part.
-- **Visuel d'amplitude** pendant l'écoute : un spectre qui suit le son et une pochette qui pulse au rythme du volume. Il réagit au vrai son quand la radio l'autorise (en-tête CORS), sinon une animation prend le relais. Sur iPhone et iPad, c'est toujours l'animation, pour garder la lecture écran verrouillé.
+- **Visuel d'amplitude** pendant l'écoute : une animation qui suit le son et une pochette qui pulse au rythme du volume. Huit styles au choix dans Réglages → Animation du son, chacun avec un aperçu animé : barres miroir, onde fluide, anneau autour de la pochette, VU-mètre LED, oscilloscope, aurores, points et horizon (ou aucune animation). Le choix est gardé dans le navigateur. Il réagit au vrai son quand la radio l'autorise (en-tête CORS), sinon une animation prend le relais. Sur iPhone et iPad, c'est toujours l'animation, pour garder la lecture écran verrouillé.
 - **Recherche** par nom, genre ou pays.
 - **Tri des radios** : ordre par défaut, nom de A à Z, de Z à A, par pays ou par genre. Les accents et majuscules sont ignorés, et le choix est mémorisé.
 - **Favoris réorganisables** : dans l'onglet Favoris, glissez les tuiles (sur ordinateur) ou touchez « Réorganiser » et utilisez les flèches (sur téléphone).
@@ -108,12 +109,14 @@ Les radios du reste du monde sont dans `W_RAW`, au même format avec le site web
 - Les flux sont diffusés directement par les radios. Une station peut changer l'adresse de son flux : le secours automatique couvre la plupart des cas, sinon il faut corriger l'`url` dans la liste.
 - Mes stations, favoris et réglages restent dans le navigateur utilisé. Ils ne se synchronisent pas tout seuls entre appareils : passez par Réglages → Sauvegarde.
 - Une station ajoutée doit avoir un flux en `https` ; les listes `.m3u` et `.pls` ne sont pas acceptées, il faut l'adresse du flux qu'elles contiennent.
+- Chromecast : pas disponible sur iPhone, iPad, Safari ni Firefox, faute de prise en charge par ces navigateurs. Pendant la diffusion, l'égaliseur ne s'applique pas et l'animation d'amplitude est simulée. Quelques rares flux refusés par le Chromecast passent automatiquement à une adresse de secours.
 - Titre en cours seulement pour les radios citées plus haut : les autres flux ne donnent pas cette information au navigateur. Ces services peuvent aussi changer de format ou bloquer les demandes ; la ligne disparaît alors sans gêner l'écoute.
 
 ## Crédits
 
 - Flux audio : les radios elles-mêmes.
 - Annuaire et adresses de secours : [radio-browser.info](https://www.radio-browser.info) (données libres).
+- Diffusion : kit Google Cast, chargé seulement dans les navigateurs compatibles.
 - Polices : Inter et Space Grotesk (Google Fonts).
 - Drapeaux : [flag-icons](https://github.com/lipis/flag-icons) (licence MIT).
 - Fond de carte : [Natural Earth](https://www.naturalearthdata.com) (domaine public), via [world-atlas](https://github.com/topojson/world-atlas), simplifié et projeté en Equal Earth.
