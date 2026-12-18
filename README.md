@@ -15,6 +15,8 @@ Interface « Aurora glass » : fond sombre avec des halos qui prennent la couleu
   - **Classique & jazz** : Radio Classique, TSF Jazz, webradios France Musique
   - **Europe** : 73 stations dans 33 pays (Allemagne, Belgique, Suisse, Royaume-Uni, Espagne, Italie, Pays-Bas, pays nordiques, Europe centrale et de l'Est…), avec un filtre par pays
   - **USA** : KEXP, KCRW, WNYC, WQXR, KQED, WBUR, WFMU, The Current, KUTX, WWOZ, WBGO, KJazz, KUSC, Radio Paradise et 6 chaînes SomaFM
+- **Logos des stations** : le logo de chaque radio est cherché dans l'annuaire radio-browser.info, seulement pour les stations affichées à l'écran, puis gardé 30 jours dans le navigateur. À défaut, l'app utilise l'icône du site web de la station (service d'icônes de Google), sinon les initiales.
+- **Site web de chaque station** : une icône globe sur chaque tuile (au survol sur ordinateur) et un lien sous le nom de la station en cours.
 - **Explorer** : environ 200 radios du pays choisi (France, États-Unis ou l'un des pays européens) de l'annuaire libre [radio-browser.info](https://www.radio-browser.info), triées par popularité, avec recherche par nom (radios locales comprises).
 - **Secours automatique** : si un flux ne répond pas, l'app cherche la station dans radio-browser.info et essaie les autres adresses connues.
 - **20 thèmes de couleurs** (10 sombres, 10 clairs), dans les **Réglages** (icône d'engrenage à côté du logo) :
@@ -67,7 +69,8 @@ Les stations sont définies dans la liste `STATIONS`, au début du script de `in
 | `ab` | Facultatif : texte du logo (sinon les initiales du nom) |
 | `c` | Couleur de la station (pochette et halo) |
 | `url` | Adresse du flux audio, en `https` de préférence (vide : l'app trouve le flux dans radio-browser.info) |
-| `q` | Facultatif : nom à chercher dans radio-browser.info si le flux échoue |
+| `q` | Facultatif : nom à chercher dans radio-browser.info (flux de secours et logo) |
+| `site` | Facultatif : site web de la station |
 
 Les radios européennes sont dans une liste plus courte, `EU_RAW`, une ligne par station :
 
@@ -75,6 +78,8 @@ Les radios européennes sont dans une liste plus courte, `EU_RAW`, une ligne par
 ['BE','Studio Brussel','Rock, indie','#e2001a','https://icecast.vrtcdn.be/stubru-high.mp3','Studio Brussel'],
 // code pays, nom, genre, couleur, adresse du flux (ou '' pour la trouver automatiquement), nom à chercher
 ```
+
+Leur site web se règle dans la liste `EU_SITE` (nom de la station → adresse).
 
 ## Limites
 

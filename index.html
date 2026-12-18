@@ -117,6 +117,15 @@ select option{background:var(--panel)}
 .cell:hover .hf,.hf[aria-pressed=true],.hf:focus-visible{opacity:1}
 .hf[aria-pressed=true]{color:var(--st)}
 .cell:has(.tile.on) .hf{right:40px}
+.hs{position:absolute;top:8px;right:44px;width:36px;height:36px;border-radius:50%;color:var(--dim);display:grid;place-items:center;opacity:0;transition:opacity .2s,color .2s}
+.hs:hover{color:var(--ink)}
+.hs svg{width:17px;height:17px}
+.cell:hover .hs,.hs:focus-visible{opacity:1}
+.cell:has(.tile.on) .hs{right:76px}
+.site{display:inline-flex;align-items:center;gap:6px;margin-top:6px;font-size:14px;color:var(--mute);text-decoration:none;border-bottom:1px solid transparent}
+.site:hover{color:var(--ink);border-bottom-color:var(--dim)}
+.site svg{width:15px;height:15px}
+.site[hidden]{display:none}
 .hf svg{width:18px;height:18px}
 .empty{grid-column:1/-1;padding:40px;text-align:center;color:var(--mute);border:1px dashed var(--line);border-radius:20px}
 
@@ -176,7 +185,7 @@ input[type=color]:disabled{opacity:.35;cursor:not-allowed}
   main{padding:18px 16px 120px;gap:22px}
   .hero{grid-template-columns:92px minmax(0,1fr);gap:4px 16px;padding:16px;border-radius:22px;align-items:start}
   .meta{display:contents}
-  .art{width:92px;font-size:26px;border-radius:16px;grid-row:1/span 3;padding:6px}
+  .art{width:92px;font-size:26px;border-radius:16px;grid-row:1/span 4;padding:6px}
   .pill,.hero h1,.hero .sub{grid-column:2}
   .pill{justify-self:start;max-width:100%;overflow:hidden;white-space:nowrap}
   .hero h1{font-size:28px;margin:4px 0 0}
@@ -187,7 +196,8 @@ input[type=color]:disabled{opacity:.35;cursor:not-allowed}
   #sleep{flex:1;min-width:92px;padding:0 8px}
   .vol{display:none}
   .grid{grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}
-  .hf{opacity:1}
+  .hf,.hs{opacity:1}
+  .site{grid-column:2;margin-top:2px;font-size:13px;justify-self:start}
   .mini{display:flex;position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:5;align-items:center;gap:12px;padding:10px 10px 10px 12px;border-radius:20px;background:color-mix(in srgb,var(--panel) 85%,transparent);border:1px solid var(--line);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);transform:translateY(140%);transition:transform .3s}
   .mini.show{transform:none}
   .mini .logo{width:44px;height:44px}
@@ -219,6 +229,7 @@ input[type=color]:disabled{opacity:.35;cursor:not-allowed}
         <span class="pill"><b></b><span id="npState">Rien en lecture</span></span>
         <h1 id="npName">Choisissez une radio</h1>
         <div class="sub" id="npGenre">Plus de 130 stations en France, en Europe et aux États-Unis</div>
+        <a class="site" id="npSite" target="_blank" rel="noopener" hidden></a>
         <canvas class="viz" id="viz" aria-hidden="true"></canvas>
         <div class="ctrls">
           <button class="cb" id="prev" aria-label="Station précédente"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 5h2v14H6zM20 5v14L9 12z"/></svg></button>
@@ -287,64 +298,64 @@ input[type=color]:disabled{opacity:.35;cursor:not-allowed}
 const RF = s => `https://icecast.radiofrance.fr/${s}-midfi.mp3`;
 // cat: info | musique | fip | jazz
 const STATIONS = [
-  {id:'inter',name:'France Inter',genre:'Généraliste',cat:'info',c:'#e2001a',url:RF('franceinter')},
-  {id:'franceinfo',name:'franceinfo',genre:'Info en continu',cat:'info',c:'#ffc800',ink:'#000',url:RF('franceinfo')},
-  {id:'culture',name:'France Culture',genre:'Culture, idées',cat:'info',c:'#5f1a8b',url:RF('franceculture')},
-  {id:'musique',name:'France Musique',genre:'Classique, jazz',cat:'musique',c:'#c3007a',url:RF('francemusique')},
-  {id:'fip',name:'FIP',genre:'Éclectique',cat:'fip',c:'#e2007a',url:RF('fip')},
-  {id:'mouv',name:"Mouv'",genre:'Rap, urbain',cat:'musique',c:'#111',url:RF('mouv')},
-  {id:'ici-paris',name:'ici Paris',genre:'Locale (ex-France Bleu)',cat:'info',c:'#0057b8',url:RF('fb1071'),q:'France Bleu Paris'},
-  {id:'rtl',name:'RTL',genre:'Généraliste',cat:'info',c:'#e30613',url:'https://streamer-01.rtl.fr/rtl-1-44-128',q:'RTL'},
-  {id:'europe1',name:'Europe 1',genre:'Généraliste',cat:'info',c:'#00a0e1',url:'https://stream.europe1.fr/europe1.mp3',q:'Europe 1'},
-  {id:'rmc',name:'RMC',genre:'Info, talk, sport',cat:'info',c:'#00539f',url:'https://audio.bfmtv.com/rmcradio_128.mp3',q:'RMC'},
-  {id:'bfmbiz',name:'BFM Business',genre:'Économie',cat:'info',c:'#0b2f6b',url:'https://audio.bfmtv.com/bfmbusiness_128.mp3',q:'BFM Business'},
-  {id:'sud',name:'Sud Radio',genre:'Talk',cat:'info',c:'#ef7d00',url:'https://start-sud.ice.infomaniak.ch/start-sud-high.mp3',q:'Sud Radio'},
-  {id:'rfi',name:'RFI',genre:'Info internationale',cat:'info',c:'#d1001f',url:'https://rfimonde64k.ice.infomaniak.ch/rfimonde-64.mp3',q:'RFI Monde'},
-  {id:'nrj',name:'NRJ',genre:'Hits',cat:'musique',c:'#e4002b',url:'https://scdn.nrjaudio.fm/adwz2/fr/30001/mp3_128.mp3',q:'NRJ'},
-  {id:'cherie',name:'Chérie FM',genre:'Love songs',cat:'musique',c:'#e5007d',url:'https://scdn.nrjaudio.fm/adwz2/fr/30201/mp3_128.mp3',q:'Chérie FM'},
-  {id:'nostalgie',name:'Nostalgie',genre:'Années 60-80',cat:'musique',c:'#00a3e0',url:'https://scdn.nrjaudio.fm/adwz2/fr/30601/mp3_128.mp3',q:'Nostalgie'},
-  {id:'rire',name:'Rire & Chansons',genre:'Humour',cat:'musique',c:'#ffd400',ink:'#000',url:'https://scdn.nrjaudio.fm/adwz2/fr/30401/mp3_128.mp3',q:'Rire et Chansons'},
-  {id:'skyrock',name:'Skyrock',genre:'Rap',cat:'musique',c:'#000',url:'https://icecast.skyrock.net/s/natio_mp3_128k',q:'Skyrock'},
-  {id:'fun',name:'Fun Radio',genre:'Dance, électro',cat:'musique',c:'#e6007e',url:'https://streamer-01.rtl.fr/fun-1-44-128',q:'Fun Radio'},
-  {id:'rtl2',name:'RTL2',genre:'Pop-rock',cat:'musique',c:'#1d1d1b',url:'https://streamer-01.rtl.fr/rtl2-1-44-128',q:'RTL2'},
-  {id:'virgin',name:'Europe 2',genre:'Pop-rock',cat:'musique',c:'#d2003c',url:'https://stream.europe2.fr/europe2.mp3',q:'Europe 2'},
-  {id:'nova',name:'Radio Nova',genre:'Grand mix',cat:'musique',c:'#ff2e63',url:'https://novazz.ice.infomaniak.ch/novazz-128.mp3',q:'Radio Nova'},
-  {id:'ouifm',name:'OÜI FM',genre:'Rock',cat:'musique',c:'#111',url:'https://ouifm.ice.infomaniak.ch/ouifm-high.mp3',q:'OUI FM'},
-  {id:'fg',name:'Radio FG',genre:'House, électro',cat:'musique',c:'#00b3a4',url:'https://radiofg.impek.com/fg',q:'Radio FG'},
-  {id:'meuh',name:'Radio Meuh',genre:'Groove, éclectique',cat:'musique',c:'#7a4b2a',url:'https://radiomeuh.ice.infomaniak.ch/radiomeuh-128.mp3',q:'Radio Meuh'},
-  {id:'classique',name:'Radio Classique',genre:'Classique',cat:'jazz',c:'#8c1d40',url:'https://radioclassique.ice.infomaniak.ch/radioclassique-high.mp3',q:'Radio Classique'},
-  {id:'tsf',name:'TSF Jazz',genre:'Jazz',cat:'jazz',c:'#222',url:'https://tsfjazz.ice.infomaniak.ch/tsfjazz-high.mp3',q:'TSF Jazz'},
-  {id:'fipjazz',name:'FIP Jazz',genre:'Webradio FIP',cat:'fip',c:'#9b1b6e',url:RF('fipjazz')},
-  {id:'fiprock',name:'FIP Rock',genre:'Webradio FIP',cat:'fip',c:'#b0125f',url:RF('fiprock')},
-  {id:'fipgroove',name:'FIP Groove',genre:'Webradio FIP',cat:'fip',c:'#c4176c',url:RF('fipgroove')},
-  {id:'fipelectro',name:'FIP Electro',genre:'Webradio FIP',cat:'fip',c:'#7d1a7a',url:RF('fipelectro')},
-  {id:'fipworld',name:'FIP Monde',genre:'Webradio FIP',cat:'fip',c:'#d03a7d',url:RF('fipworld')},
-  {id:'fipreggae',name:'FIP Reggae',genre:'Webradio FIP',cat:'fip',c:'#a8326b',url:RF('fipreggae')},
-  {id:'fipnouv',name:'FIP Nouveautés',genre:'Webradio FIP',cat:'fip',c:'#e04892',url:RF('fipnouveautes')},
-  {id:'fippop',name:'FIP Pop',genre:'Webradio FIP',cat:'fip',c:'#ef5aa0',url:RF('fippop')},
-  {id:'fmjazz',name:'France Musique Jazz',genre:'Webradio',cat:'jazz',c:'#a3006a',url:RF('francemusiquelajazz'),q:'France Musique La Jazz'},
-  {id:'fmbaroque',name:'France Musique Baroque',genre:'Webradio',cat:'jazz',c:'#7c0f52',url:RF('francemusiquebaroque'),q:'France Musique Baroque'},
-  {id:'fmcontemp',name:'France Musique Classique Plus',genre:'Webradio',cat:'jazz',c:'#90105e',url:RF('francemusiqueclassiqueplus'),q:'France Musique Classique Plus'},
-  {id:'us-kexp',ab:'KEXP',name:'KEXP Seattle',genre:'Indie, rock',cat:'usa',cc:'US',c:'#f7a800',ink:'#000',url:'https://kexp-mp3-128.streamguys1.com/kexp128.mp3',q:'KEXP'},
-  {id:'us-kcrw',ab:'KCRW',name:'KCRW Los Angeles',genre:'Éclectique, NPR',cat:'usa',cc:'US',c:'#e4002b',url:'https://kcrw.streamguys1.com/kcrw_192k_mp3_on_air',q:'KCRW'},
-  {id:'us-wnyc',ab:'WNYC',name:'WNYC New York',genre:'Info, NPR',cat:'usa',cc:'US',c:'#d5202a',url:'https://fm939.wnyc.org/wnycfm',q:'WNYC'},
-  {id:'us-wqxr',ab:'WQXR',name:'WQXR New York',genre:'Classique',cat:'usa',cc:'US',c:'#1f4e8c',url:'https://stream.wqxr.org/wqxr',q:'WQXR'},
-  {id:'us-kqed',ab:'KQED',name:'KQED San Francisco',genre:'Info, NPR',cat:'usa',cc:'US',c:'#0072ce',url:'https://streams.kqed.org/kqedradio',q:'KQED'},
-  {id:'us-wbur',ab:'WBUR',name:'WBUR Boston',genre:'Info, NPR',cat:'usa',cc:'US',c:'#c8102e',url:'https://icecast-stream.wbur.org/wbur',q:'WBUR'},
-  {id:'us-wfmu',ab:'WFMU',name:'WFMU',genre:'Freeform',cat:'usa',cc:'US',c:'#2d2d2d',url:'https://stream0.wfmu.org/freeform-128k.mp3',q:'WFMU'},
-  {id:'us-current',ab:'CUR',name:'The Current',genre:'Indie, Minneapolis',cat:'usa',cc:'US',c:'#e2231a',url:'https://current.stream.publicradio.org/current.mp3',q:'The Current'},
-  {id:'us-kutx',ab:'KUTX',name:'KUTX Austin',genre:'Musique live, Texas',cat:'usa',cc:'US',c:'#f15a22',url:'https://kut.streamguys1.com/kutx-free',q:'KUTX'},
-  {id:'us-wwoz',ab:'WWOZ',name:'WWOZ New Orleans',genre:'Jazz, blues, funk',cat:'usa',cc:'US',c:'#6a2c91',url:'https://wwoz-sc.streamguys1.com/wwoz-hi.mp3',q:'WWOZ'},
-  {id:'us-wbgo',ab:'WBGO',name:'WBGO Newark',genre:'Jazz',cat:'usa',cc:'US',c:'#00539b',url:'https://wbgo.streamguys1.com/wbgo128',q:'WBGO'},
-  {id:'us-kjazz',ab:'KJZZ',name:'KJazz 88.1',genre:'Jazz, Los Angeles',cat:'usa',cc:'US',c:'#0d6e6e',url:'https://ice7.securenetsystems.net/KJAZZ',q:'KJazz'},
-  {id:'us-kusc',ab:'KUSC',name:'KUSC',genre:'Classique, Los Angeles',cat:'usa',cc:'US',c:'#990000',url:'https://kusc.streamguys1.com/kusc-128k.mp3',q:'KUSC'},
-  {id:'us-rp',ab:'RP',name:'Radio Paradise',genre:'Éclectique, Californie',cat:'usa',cc:'US',c:'#2f7d32',url:'https://stream.radioparadise.com/mp3-192',q:'Radio Paradise'},
-  {id:'us-soma-gs',ab:'SOMA',name:'SomaFM Groove Salad',genre:'Ambient, downtempo',cat:'usa',cc:'US',c:'#5b8c2a',url:'https://ice2.somafm.com/groovesalad-128-mp3',q:'SomaFM Groove Salad'},
-  {id:'us-soma-dz',ab:'SOMA',name:'SomaFM Drone Zone',genre:'Ambient',cat:'usa',cc:'US',c:'#3a4d6b',url:'https://ice2.somafm.com/dronezone-128-mp3',q:'SomaFM Drone Zone'},
-  {id:'us-soma-ip',ab:'SOMA',name:'SomaFM Indie Pop Rocks',genre:'Indie pop',cat:'usa',cc:'US',c:'#d6336c',url:'https://ice2.somafm.com/indiepop-128-mp3',q:'SomaFM Indie Pop Rocks'},
-  {id:'us-soma-sa',ab:'SOMA',name:'SomaFM Secret Agent',genre:'Lounge, spy',cat:'usa',cc:'US',c:'#8a6d1e',url:'https://ice2.somafm.com/secretagent-128-mp3',q:'SomaFM Secret Agent'},
-  {id:'us-soma-lush',ab:'SOMA',name:'SomaFM Lush',genre:'Voix douces, électro',cat:'usa',cc:'US',c:'#b05fa3',url:'https://ice2.somafm.com/lush-128-mp3',q:'SomaFM Lush'},
-  {id:'us-soma-def',ab:'SOMA',name:'SomaFM DEF CON',genre:'Électro, hacker',cat:'usa',cc:'US',c:'#222',url:'https://ice2.somafm.com/defcon-128-mp3',q:'SomaFM DEF CON'},
+  {id:'inter',site:'https://www.radiofrance.fr/franceinter',name:'France Inter',genre:'Généraliste',cat:'info',c:'#e2001a',url:RF('franceinter')},
+  {id:'franceinfo',site:'https://www.francetvinfo.fr',name:'franceinfo',genre:'Info en continu',cat:'info',c:'#ffc800',ink:'#000',url:RF('franceinfo')},
+  {id:'culture',site:'https://www.radiofrance.fr/franceculture',name:'France Culture',genre:'Culture, idées',cat:'info',c:'#5f1a8b',url:RF('franceculture')},
+  {id:'musique',site:'https://www.radiofrance.fr/francemusique',name:'France Musique',genre:'Classique, jazz',cat:'musique',c:'#c3007a',url:RF('francemusique')},
+  {id:'fip',site:'https://www.radiofrance.fr/fip',name:'FIP',genre:'Éclectique',cat:'fip',c:'#e2007a',url:RF('fip')},
+  {id:'mouv',site:'https://www.radiofrance.fr/mouv',name:"Mouv'",genre:'Rap, urbain',cat:'musique',c:'#111',url:RF('mouv')},
+  {id:'ici-paris',site:'https://www.francebleu.fr',name:'ici Paris',genre:'Locale (ex-France Bleu)',cat:'info',c:'#0057b8',url:RF('fb1071'),q:'France Bleu Paris'},
+  {id:'rtl',site:'https://www.rtl.fr',name:'RTL',genre:'Généraliste',cat:'info',c:'#e30613',url:'https://streamer-01.rtl.fr/rtl-1-44-128',q:'RTL'},
+  {id:'europe1',site:'https://www.europe1.fr',name:'Europe 1',genre:'Généraliste',cat:'info',c:'#00a0e1',url:'https://stream.europe1.fr/europe1.mp3',q:'Europe 1'},
+  {id:'rmc',site:'https://rmc.bfmtv.com',name:'RMC',genre:'Info, talk, sport',cat:'info',c:'#00539f',url:'https://audio.bfmtv.com/rmcradio_128.mp3',q:'RMC'},
+  {id:'bfmbiz',site:'https://www.bfmtv.com/economie/',name:'BFM Business',genre:'Économie',cat:'info',c:'#0b2f6b',url:'https://audio.bfmtv.com/bfmbusiness_128.mp3',q:'BFM Business'},
+  {id:'sud',site:'https://www.sudradio.fr',name:'Sud Radio',genre:'Talk',cat:'info',c:'#ef7d00',url:'https://start-sud.ice.infomaniak.ch/start-sud-high.mp3',q:'Sud Radio'},
+  {id:'rfi',site:'https://www.rfi.fr',name:'RFI',genre:'Info internationale',cat:'info',c:'#d1001f',url:'https://rfimonde64k.ice.infomaniak.ch/rfimonde-64.mp3',q:'RFI Monde'},
+  {id:'nrj',site:'https://www.nrj.fr',name:'NRJ',genre:'Hits',cat:'musique',c:'#e4002b',url:'https://scdn.nrjaudio.fm/adwz2/fr/30001/mp3_128.mp3',q:'NRJ'},
+  {id:'cherie',site:'https://www.cheriefm.fr',name:'Chérie FM',genre:'Love songs',cat:'musique',c:'#e5007d',url:'https://scdn.nrjaudio.fm/adwz2/fr/30201/mp3_128.mp3',q:'Chérie FM'},
+  {id:'nostalgie',site:'https://www.nostalgie.fr',name:'Nostalgie',genre:'Années 60-80',cat:'musique',c:'#00a3e0',url:'https://scdn.nrjaudio.fm/adwz2/fr/30601/mp3_128.mp3',q:'Nostalgie'},
+  {id:'rire',site:'https://www.rireetchansons.fr',name:'Rire & Chansons',genre:'Humour',cat:'musique',c:'#ffd400',ink:'#000',url:'https://scdn.nrjaudio.fm/adwz2/fr/30401/mp3_128.mp3',q:'Rire et Chansons'},
+  {id:'skyrock',site:'https://www.skyrock.com',name:'Skyrock',genre:'Rap',cat:'musique',c:'#000',url:'https://icecast.skyrock.net/s/natio_mp3_128k',q:'Skyrock'},
+  {id:'fun',site:'https://www.funradio.fr',name:'Fun Radio',genre:'Dance, électro',cat:'musique',c:'#e6007e',url:'https://streamer-01.rtl.fr/fun-1-44-128',q:'Fun Radio'},
+  {id:'rtl2',site:'https://www.rtl2.fr',name:'RTL2',genre:'Pop-rock',cat:'musique',c:'#1d1d1b',url:'https://streamer-01.rtl.fr/rtl2-1-44-128',q:'RTL2'},
+  {id:'virgin',site:'https://www.europe2.fr',name:'Europe 2',genre:'Pop-rock',cat:'musique',c:'#d2003c',url:'https://stream.europe2.fr/europe2.mp3',q:'Europe 2'},
+  {id:'nova',site:'https://www.nova.fr',name:'Radio Nova',genre:'Grand mix',cat:'musique',c:'#ff2e63',url:'https://novazz.ice.infomaniak.ch/novazz-128.mp3',q:'Radio Nova'},
+  {id:'ouifm',site:'https://www.ouifm.fr',name:'OÜI FM',genre:'Rock',cat:'musique',c:'#111',url:'https://ouifm.ice.infomaniak.ch/ouifm-high.mp3',q:'OUI FM'},
+  {id:'fg',site:'https://www.radiofg.com',name:'Radio FG',genre:'House, électro',cat:'musique',c:'#00b3a4',url:'https://radiofg.impek.com/fg',q:'Radio FG'},
+  {id:'meuh',site:'https://www.radiomeuh.com',name:'Radio Meuh',genre:'Groove, éclectique',cat:'musique',c:'#7a4b2a',url:'https://radiomeuh.ice.infomaniak.ch/radiomeuh-128.mp3',q:'Radio Meuh'},
+  {id:'classique',site:'https://www.radioclassique.fr',name:'Radio Classique',genre:'Classique',cat:'jazz',c:'#8c1d40',url:'https://radioclassique.ice.infomaniak.ch/radioclassique-high.mp3',q:'Radio Classique'},
+  {id:'tsf',site:'https://www.tsfjazz.com',name:'TSF Jazz',genre:'Jazz',cat:'jazz',c:'#222',url:'https://tsfjazz.ice.infomaniak.ch/tsfjazz-high.mp3',q:'TSF Jazz'},
+  {id:'fipjazz',site:'https://www.radiofrance.fr/fip',name:'FIP Jazz',genre:'Webradio FIP',cat:'fip',c:'#9b1b6e',url:RF('fipjazz')},
+  {id:'fiprock',site:'https://www.radiofrance.fr/fip',name:'FIP Rock',genre:'Webradio FIP',cat:'fip',c:'#b0125f',url:RF('fiprock')},
+  {id:'fipgroove',site:'https://www.radiofrance.fr/fip',name:'FIP Groove',genre:'Webradio FIP',cat:'fip',c:'#c4176c',url:RF('fipgroove')},
+  {id:'fipelectro',site:'https://www.radiofrance.fr/fip',name:'FIP Electro',genre:'Webradio FIP',cat:'fip',c:'#7d1a7a',url:RF('fipelectro')},
+  {id:'fipworld',site:'https://www.radiofrance.fr/fip',name:'FIP Monde',genre:'Webradio FIP',cat:'fip',c:'#d03a7d',url:RF('fipworld')},
+  {id:'fipreggae',site:'https://www.radiofrance.fr/fip',name:'FIP Reggae',genre:'Webradio FIP',cat:'fip',c:'#a8326b',url:RF('fipreggae')},
+  {id:'fipnouv',site:'https://www.radiofrance.fr/fip',name:'FIP Nouveautés',genre:'Webradio FIP',cat:'fip',c:'#e04892',url:RF('fipnouveautes')},
+  {id:'fippop',site:'https://www.radiofrance.fr/fip',name:'FIP Pop',genre:'Webradio FIP',cat:'fip',c:'#ef5aa0',url:RF('fippop')},
+  {id:'fmjazz',site:'https://www.radiofrance.fr/francemusique',name:'France Musique Jazz',genre:'Webradio',cat:'jazz',c:'#a3006a',url:RF('francemusiquelajazz'),q:'France Musique La Jazz'},
+  {id:'fmbaroque',site:'https://www.radiofrance.fr/francemusique',name:'France Musique Baroque',genre:'Webradio',cat:'jazz',c:'#7c0f52',url:RF('francemusiquebaroque'),q:'France Musique Baroque'},
+  {id:'fmcontemp',site:'https://www.radiofrance.fr/francemusique',name:'France Musique Classique Plus',genre:'Webradio',cat:'jazz',c:'#90105e',url:RF('francemusiqueclassiqueplus'),q:'France Musique Classique Plus'},
+  {id:'us-kexp',site:'https://www.kexp.org',ab:'KEXP',name:'KEXP Seattle',genre:'Indie, rock',cat:'usa',cc:'US',c:'#f7a800',ink:'#000',url:'https://kexp-mp3-128.streamguys1.com/kexp128.mp3',q:'KEXP'},
+  {id:'us-kcrw',site:'https://www.kcrw.com',ab:'KCRW',name:'KCRW Los Angeles',genre:'Éclectique, NPR',cat:'usa',cc:'US',c:'#e4002b',url:'https://kcrw.streamguys1.com/kcrw_192k_mp3_on_air',q:'KCRW'},
+  {id:'us-wnyc',site:'https://www.wnyc.org',ab:'WNYC',name:'WNYC New York',genre:'Info, NPR',cat:'usa',cc:'US',c:'#d5202a',url:'https://fm939.wnyc.org/wnycfm',q:'WNYC'},
+  {id:'us-wqxr',site:'https://www.wqxr.org',ab:'WQXR',name:'WQXR New York',genre:'Classique',cat:'usa',cc:'US',c:'#1f4e8c',url:'https://stream.wqxr.org/wqxr',q:'WQXR'},
+  {id:'us-kqed',site:'https://www.kqed.org',ab:'KQED',name:'KQED San Francisco',genre:'Info, NPR',cat:'usa',cc:'US',c:'#0072ce',url:'https://streams.kqed.org/kqedradio',q:'KQED'},
+  {id:'us-wbur',site:'https://www.wbur.org',ab:'WBUR',name:'WBUR Boston',genre:'Info, NPR',cat:'usa',cc:'US',c:'#c8102e',url:'https://icecast-stream.wbur.org/wbur',q:'WBUR'},
+  {id:'us-wfmu',site:'https://wfmu.org',ab:'WFMU',name:'WFMU',genre:'Freeform',cat:'usa',cc:'US',c:'#2d2d2d',url:'https://stream0.wfmu.org/freeform-128k.mp3',q:'WFMU'},
+  {id:'us-current',site:'https://www.thecurrent.org',ab:'CUR',name:'The Current',genre:'Indie, Minneapolis',cat:'usa',cc:'US',c:'#e2231a',url:'https://current.stream.publicradio.org/current.mp3',q:'The Current'},
+  {id:'us-kutx',site:'https://kutx.org',ab:'KUTX',name:'KUTX Austin',genre:'Musique live, Texas',cat:'usa',cc:'US',c:'#f15a22',url:'https://kut.streamguys1.com/kutx-free',q:'KUTX'},
+  {id:'us-wwoz',site:'https://www.wwoz.org',ab:'WWOZ',name:'WWOZ New Orleans',genre:'Jazz, blues, funk',cat:'usa',cc:'US',c:'#6a2c91',url:'https://wwoz-sc.streamguys1.com/wwoz-hi.mp3',q:'WWOZ'},
+  {id:'us-wbgo',site:'https://www.wbgo.org',ab:'WBGO',name:'WBGO Newark',genre:'Jazz',cat:'usa',cc:'US',c:'#00539b',url:'https://wbgo.streamguys1.com/wbgo128',q:'WBGO'},
+  {id:'us-kjazz',site:'https://www.kjazz.org',ab:'KJZZ',name:'KJazz 88.1',genre:'Jazz, Los Angeles',cat:'usa',cc:'US',c:'#0d6e6e',url:'https://ice7.securenetsystems.net/KJAZZ',q:'KJazz'},
+  {id:'us-kusc',site:'https://www.kusc.org',ab:'KUSC',name:'KUSC',genre:'Classique, Los Angeles',cat:'usa',cc:'US',c:'#990000',url:'https://kusc.streamguys1.com/kusc-128k.mp3',q:'KUSC'},
+  {id:'us-rp',site:'https://radioparadise.com',ab:'RP',name:'Radio Paradise',genre:'Éclectique, Californie',cat:'usa',cc:'US',c:'#2f7d32',url:'https://stream.radioparadise.com/mp3-192',q:'Radio Paradise'},
+  {id:'us-soma-gs',site:'https://somafm.com/groovesalad/',ab:'SOMA',name:'SomaFM Groove Salad',genre:'Ambient, downtempo',cat:'usa',cc:'US',c:'#5b8c2a',url:'https://ice2.somafm.com/groovesalad-128-mp3',q:'SomaFM Groove Salad'},
+  {id:'us-soma-dz',site:'https://somafm.com/dronezone/',ab:'SOMA',name:'SomaFM Drone Zone',genre:'Ambient',cat:'usa',cc:'US',c:'#3a4d6b',url:'https://ice2.somafm.com/dronezone-128-mp3',q:'SomaFM Drone Zone'},
+  {id:'us-soma-ip',site:'https://somafm.com/indiepop/',ab:'SOMA',name:'SomaFM Indie Pop Rocks',genre:'Indie pop',cat:'usa',cc:'US',c:'#d6336c',url:'https://ice2.somafm.com/indiepop-128-mp3',q:'SomaFM Indie Pop Rocks'},
+  {id:'us-soma-sa',site:'https://somafm.com/secretagent/',ab:'SOMA',name:'SomaFM Secret Agent',genre:'Lounge, spy',cat:'usa',cc:'US',c:'#8a6d1e',url:'https://ice2.somafm.com/secretagent-128-mp3',q:'SomaFM Secret Agent'},
+  {id:'us-soma-lush',site:'https://somafm.com/lush/',ab:'SOMA',name:'SomaFM Lush',genre:'Voix douces, électro',cat:'usa',cc:'US',c:'#b05fa3',url:'https://ice2.somafm.com/lush-128-mp3',q:'SomaFM Lush'},
+  {id:'us-soma-def',site:'https://somafm.com/defcon/',ab:'SOMA',name:'SomaFM DEF CON',genre:'Électro, hacker',cat:'usa',cc:'US',c:'#222',url:'https://ice2.somafm.com/defcon-128-mp3',q:'SomaFM DEF CON'},
 ];
 // Themes: h1 null = main halo follows the playing station's colour
 const SKINS = [
@@ -457,8 +468,10 @@ const EU_RAW = [
 const COUNTRIES = {FR:'France',US:'États-Unis',DE:'Allemagne',AT:'Autriche',BE:'Belgique',BG:'Bulgarie',CY:'Chypre',HR:'Croatie',DK:'Danemark',ES:'Espagne',EE:'Estonie',FI:'Finlande',GR:'Grèce',HU:'Hongrie',IE:'Irlande',IS:'Islande',IT:'Italie',LV:'Lettonie',LT:'Lituanie',LU:'Luxembourg',MT:'Malte',NO:'Norvège',NL:'Pays-Bas',PL:'Pologne',PT:'Portugal',CZ:'Tchéquie',RO:'Roumanie',GB:'Royaume-Uni',RS:'Serbie',SK:'Slovaquie',SI:'Slovénie',SE:'Suède',CH:'Suisse',UA:'Ukraine'};
 const slug = t => norm(t).replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 const EU_AB = {'Deutschlandfunk':'DLF','BBC World Service':'BBC','BBC Radio 6 Music':'6MU','Ö1':'Ö1','FM4':'FM4','Hitradio Ö3':'Ö3','LOS40':'40','RTL 102.5':'RTL','Radio 3':'R3','RFM':'RFM','LBC':'LBC','1LIVE':'1LIVE'};
-for (const [cc,name,genre,c,url,q] of EU_RAW) STATIONS.push({id:'eu-'+cc.toLowerCase()+'-'+slug(name),name,genre,cat:'europe',cc,c,url,q,ab:EU_AB[name]});
+const EU_SITE = {"Studio Brussel": "https://stubru.be", "Radio 1 (VRT)": "https://radio1.be", "La Première (RTBF)": "https://www.rtbf.be/lapremiere", "Classic 21": "https://www.rtbf.be/classic21", "RTS La Première": "https://www.rts.ch/la-1ere/", "Couleur 3": "https://www.couleur3.ch", "SRF 3": "https://www.srf.ch/radio-srf-3", "Radio Swiss Jazz": "https://www.radioswissjazz.ch", "RTL Radio Lëtzebuerg": "https://www.rtl.lu", "Radio 100,7": "https://www.100komma7.lu", "Deutschlandfunk": "https://www.deutschlandfunk.de", "1LIVE": "https://www1.wdr.de/radio/1live/", "Bayern 3": "https://www.bayern3.de", "radioeins": "https://www.radioeins.de", "Ö1": "https://oe1.orf.at", "FM4": "https://fm4.orf.at", "Hitradio Ö3": "https://oe3.orf.at", "BBC World Service": "https://www.bbc.co.uk/worldserviceradio", "BBC Radio 6 Music": "https://www.bbc.co.uk/6music", "Jazz FM": "https://www.jazzfm.com", "Absolute Radio": "https://absoluteradio.co.uk", "LBC": "https://www.lbc.co.uk", "RTÉ Radio 1": "https://www.rte.ie/radio/radio1/", "RTÉ 2FM": "https://www.rte.ie/2fm/", "Today FM": "https://www.todayfm.com", "Cadena SER": "https://cadenaser.com", "RNE Radio Nacional": "https://www.rtve.es/play/radio/", "Radio 3": "https://www.rtve.es/play/radio/", "LOS40": "https://los40.com", "Antena 1": "https://www.rtp.pt/antena1", "Rádio Comercial": "https://radiocomercial.pt", "RFM": "https://rfm.sapo.pt", "Rai Radio 1": "https://www.raiplaysound.it/radio1", "Rai Radio 3": "https://www.raiplaysound.it/radio3", "Radio Deejay": "https://www.deejay.it", "RTL 102.5": "https://www.rtl.it", "NPO Radio 1": "https://www.nporadio1.nl", "NPO Radio 2": "https://www.nporadio2.nl", "NPO 3FM": "https://www.npo3fm.nl", "DR P1": "https://www.dr.dk/lyd/p1", "DR P3": "https://www.dr.dk/lyd/p3", "Sveriges Radio P1": "https://sverigesradio.se/p1", "Sveriges Radio P3": "https://sverigesradio.se/p3", "NRK P1": "https://radio.nrk.no/direkte/p1", "NRK P3": "https://p3.no", "Yle Radio Suomi": "https://yle.fi", "YleX": "https://yle.fi/ylex", "RÚV Rás 2": "https://www.ruv.is", "Polskie Radio Trójka": "https://www.polskieradio.pl", "RMF FM": "https://www.rmf.fm", "Radio ZET": "https://www.radiozet.pl", "ČRo Radiožurnál": "https://radiozurnal.rozhlas.cz", "Radio Wave": "https://wave.rozhlas.cz", "Rádio Slovensko": "https://www.stvr.sk/radio", "Kossuth Rádió": "https://mediaklikk.hu", "Petőfi Rádió": "https://mediaklikk.hu", "Radio România Actualități": "https://www.romania-actualitati.ro", "Kiss FM Romania": "https://www.kissfm.ro", "BNR Horizont": "https://bnr.bg/horizont", "ERT Proto Programma": "https://www.ertecho.gr", "Kosmos 93.6": "https://www.ertecho.gr", "HRT HR1": "https://radio.hrt.hr", "Otvoreni Radio": "https://www.otvoreni.hr", "Val 202": "https://val202.rtvslo.si", "Radio Beograd 202": "https://www.rts.rs", "Hromadske Radio": "https://hromadske.radio", "Radio Promin": "https://www.ukr.radio", "Vikerraadio": "https://vikerraadio.err.ee", "Raadio 2": "https://r2.err.ee", "Latvijas Radio 1": "https://www.lsm.lv", "LRT Radijas": "https://www.lrt.lt", "Radju Malta": "https://tvmi.mt", "CyBC Radio 1": "https://cybc.com.cy"};
+for (const [cc,name,genre,c,url,q] of EU_RAW) STATIONS.push({id:'eu-'+cc.toLowerCase()+'-'+slug(name),name,genre,cat:'europe',cc,c,url,q,ab:EU_AB[name],site:EU_SITE[name]});
 const ccOf = s => s.cc || 'FR';
+const fresh = s => (s && STATIONS.find(x=>x.id===s.id)) || s;
 const flag = cc => `<span class="fi fi-${esc(String(cc).toLowerCase())}" aria-hidden="true"></span>`;
 const EU_CCS = [...new Set(EU_RAW.map(r=>r[0]))].sort((a,b)=>COUNTRIES[a].localeCompare(COUNTRIES[b],'fr'));
 const hue = str => { let h=0; for(const ch of str) h=(h*31+ch.charCodeAt(0))%360; return `hsl(${h} 65% 45%)`; };
@@ -471,6 +484,7 @@ const ICON = {
   load:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path class="spin" d="M12 3a9 9 0 1 0 9 9"/></svg>',
   vol:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8a5 5 0 0 1 0 8M19 5a9 9 0 0 1 0 14"/></svg>',
   muted:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="m17 9 5 6m0-6-5 6"/></svg>',
+  link:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg>',
   heart:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-8-5.3-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.7-8 11-8 11z"/></svg>',
   heartO:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20s-7.5-5-7.5-10.2A4.3 4.3 0 0 1 12 7.2a4.3 4.3 0 0 1 7.5 2.6C19.5 15 12 20 12 20z"/></svg>'
 };
@@ -515,10 +529,42 @@ function newAudio(cors){
 }
 
 
-function logoInner(s){ return s.favicon ? `<img src="${esc(s.favicon)}" alt="" loading="lazy" onerror="this.replaceWith(document.createTextNode('${esc(lab(s))}'))">` : esc(lab(s)); }
+// Logo sources in order: directory logo, the station's own logo found in radio-browser, the website icon; initials otherwise
+const host = u => { try{ return new URL(u).hostname.replace(/^www\./,''); }catch{ return ''; } };
+const siteIcon = s => s.site ? `https://www.google.com/s2/favicons?domain=${encodeURIComponent(host(s.site))}&sz=128` : '';
+function logoSrcs(s){ return [...new Set([s.favicon, meta[s.id]&&meta[s.id].f, siteIcon(s)].filter(Boolean))]; }
+function logoInner(s){
+  const [a,...rest] = logoSrcs(s); if (!a) return esc(lab(s));
+  return `<img src="${esc(a)}" data-alt="${esc(rest.join(' '))}" data-l="${esc(lab(s))}" alt="" loading="lazy" referrerpolicy="no-referrer" onload="logoOk(this)" onerror="logoBad(this)">`;
+}
+window.logoOk = i => { if (i.naturalWidth < 24) logoBad(i); };
+window.logoBad = i => { const alt = (i.dataset.alt||'').split(' ').filter(Boolean); if (alt.length){ i.dataset.alt = alt.slice(1).join(' '); i.src = alt[0]; } else i.replaceWith(document.createTextNode(i.dataset.l||'')); };
 function paint(el,s){
   el.textContent = lab(s);
-  if (s.favicon){ const i=new Image(); i.alt=''; i.onload=()=>{el.textContent='';el.append(i)}; i.src=s.favicon; }
+  const srcs = logoSrcs(s), tok = el._tok = {};
+  const next = () => { const u = srcs.shift(); if (!u || el._tok!==tok) return; const i = new Image(); i.alt=''; i.referrerPolicy='no-referrer';
+    i.onload = () => { if (el._tok!==tok) return; if (i.naturalWidth < 24) return next(); el.textContent=''; el.append(i); }; i.onerror = next; i.src = u; };
+  next();
+}
+// Station logos from radio-browser: looked up one station at a time, only for tiles on screen, cached 30 days
+const meta = store.get('meta',{});
+const key = t => norm(t).replace(/[^a-z0-9]+/g,' ').trim();
+const needMeta = s => s && !String(s.id).startsWith('rb:') && !(meta[s.id] && meta[s.id].t > Date.now()-30*864e5);
+const mq = []; let running = 0, saveT = 0;
+const logoIO = new IntersectionObserver(es=>{ for (const e of es) if (e.isIntersecting){ logoIO.unobserve(e.target); const s = list[+e.target.dataset.i]; if (needMeta(s) && !mq.some(x=>x.id===s.id)){ mq.push(s); pump(); } } },{rootMargin:'300px'});
+function pump(){ while (running < 2 && mq.length){ const s = mq.shift(); running++; lookup(s).finally(()=>{ running--; pump(); }); } }
+async function lookup(s){
+  try{
+    const p = new URLSearchParams({name:s.q||s.name,countrycode:ccOf(s),order:'clickcount',reverse:'true',limit:'6',hidebroken:'true'});
+    const k = key(s.q||s.name), rows = (await api('/stations/search?'+p)).filter(x=>/^https:\/\//.test(x.favicon||''));
+    const r = rows.find(x=>key(x.name)===k) || rows.find(x=>key(x.name).startsWith(k)) || rows.find(x=>key(x.name).includes(k));
+    meta[s.id] = {f:r?r.favicon:'', t:Date.now()};
+  }catch{ meta[s.id] = {f:'', t:Date.now()-29*864e5}; }
+  clearTimeout(saveT); saveT = setTimeout(()=>store.set('meta',meta), 800);
+  if (meta[s.id].f){
+    for (const t of document.querySelectorAll('.tile')){ if (list[+t.dataset.i] && list[+t.dataset.i].id===s.id) t.querySelector('.logo').innerHTML = logoInner(s); }
+    if (cur && cur.id===s.id){ paint($('art'),s); paint($('miniLogo'),s); }
+  }
 }
 function setStationColour(s){
   document.documentElement.style.setProperty('--st', glow(s.c));
@@ -533,13 +579,14 @@ function renderTabs(){
 function visible(){
   const q = norm($('q').value.trim());
   if (tab==='explore') return explore;
-  let l = tab==='all' ? STATIONS : tab==='fav' ? Object.values(favs) : STATIONS.filter(s=>s.cat===tab);
+  let l = tab==='all' ? STATIONS : tab==='fav' ? Object.values(favs).map(fresh) : STATIONS.filter(s=>s.cat===tab);
   if (tab==='europe' && euCC) l = l.filter(s=>s.cc===euCC);
   if (q) l = l.filter(s=>norm(s.name+' '+s.genre+' '+(COUNTRIES[ccOf(s)]||'')).includes(q));
   return l;
 }
 
 function render(){
+  logoIO.disconnect();
   list = visible();
   $('title').textContent = TABS.find(t=>t[0]===tab)[1];
   $('cc').hidden = tab!=='explore';
@@ -554,8 +601,9 @@ function render(){
     g.innerHTML = list.map((s,i)=>`<div class="cell"><button class="tile${cur&&cur.id===s.id?' on':''}" style="--c:${esc(s.c)}" data-i="${i}" aria-label="Écouter ${esc(s.name)}">
       <span class="lw"><span class="logo" style="color:${esc(s.ink||'#fff')}" aria-hidden="true">${logoInner(s)}</span>${flag(ccOf(s))}</span>
       <span class="txt"><b>${esc(s.name)}</b><small>${ccOf(s)==='FR'?'':esc(COUNTRIES[ccOf(s)]||'')+' · '}${esc(s.genre)}</small></span><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span></button>
-      <button class="hf" data-f="${i}" aria-pressed="${!!favs[s.id]}" aria-label="${favs[s.id]?'Retirer des':'Ajouter aux'} favoris">${favs[s.id]?ICON.heart:ICON.heartO}</button></div>`).join('');
+      <button class="hf" data-f="${i}" aria-pressed="${!!favs[s.id]}" aria-label="${favs[s.id]?'Retirer des':'Ajouter aux'} favoris">${favs[s.id]?ICON.heart:ICON.heartO}</button>${s.site?`<a class="hs" href="${esc(s.site)}" target="_blank" rel="noopener" aria-label="Site web de ${esc(s.name)}" title="${esc(host(s.site))}">${ICON.link}</a>`:''}</div>`).join('');
   }
+  for (const t of g.querySelectorAll('.tile')) logoIO.observe(t);
   const n = list.length;
   $('info').textContent = tab==='explore'
     ? (exploreQ===null ? '' : `${n} radios${exploreQ?` pour « ${exploreQ} »`:' les plus écoutées'} · radio-browser.info`)
@@ -570,7 +618,7 @@ async function api(path){
   throw new Error('annuaire injoignable');
 }
 const fromRB = x => ({id:'rb:'+x.stationuuid,name:(x.name||'').trim(),genre:[x.state,(x.tags||'').split(',').slice(0,2).join(', ')].filter(Boolean).join(' · ')||'Radio',
-  url:x.url_resolved||x.url,favicon:x.favicon&&x.favicon.startsWith('https')?x.favicon:'',c:hue(x.name||'')});
+  url:x.url_resolved||x.url,favicon:x.favicon&&x.favicon.startsWith('https')?x.favicon:'',site:/^https?:\/\//.test(x.homepage||'')?x.homepage:'',c:hue(x.name||'')});
 
 async function loadExplore(q=''){
   exploreQ = null; render();
@@ -648,6 +696,8 @@ function show(s){
   paint($('art'),s); paint($('miniLogo'),s);
   $('npName').textContent = $('miniName').textContent = s.name;
   $('npGenre').innerHTML = flag(ccOf(s)) + esc((COUNTRIES[ccOf(s)]||'') + ' · ' + s.genre);
+  const site = $('npSite'); site.hidden = !s.site;
+  if (s.site){ site.href = s.site; site.innerHTML = ICON.link + esc(host(s.site)); site.setAttribute('aria-label','Site web de '+s.name); }
   $('mini').classList.add('show');
 }
 
@@ -842,7 +892,7 @@ $('gear').onclick=()=>{ fillCustom(); const d=$('settings'); if (d.showModal) d.
 $('setClose').onclick=()=>$('settings').close();
 $('settings').addEventListener('click',e=>{ if (e.target===$('settings')) $('settings').close(); });
 applySkin(skin);
-const last = store.get('last',null);
+const last = fresh(store.get('last',null));
 if (last){ show(last); $('npState').textContent=$('miniState').textContent='Dernière écoute · touchez lecture'; }
 if (tab==='explore') loadExplore();
 render();
