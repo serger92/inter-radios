@@ -26,6 +26,7 @@ Interface « Aurora glass » : fond sombre avec des halos qui prennent la couleu
 - **Titres écoutés** : l'historique des 30 derniers morceaux, avec l'heure et la station, et des liens pour les retrouver sur YouTube, Spotify ou Deezer. On l'ouvre en touchant le titre en cours, avec le bouton liste du lecteur ou depuis les Réglages.
 - **Bouton Surprise** (ou touche S) : lance une radio au hasard parmi celles affichées, par exemple dans un pays du filtre Europe.
 - **Français ou anglais** : choix de la langue dans les Réglages. L'interface, les noms de pays, les genres et les noms des thèmes sont traduits. Au premier passage, la langue suit celle du navigateur.
+- **Carte du monde** (onglet Carte) : chaque pays est coloré selon son nombre de stations dans la liste, avec une légende de 1 à 10+. Survolez un pays pour voir son nom et son nombre de radios ; touchez-le, ou choisissez-le dans la liste des pays sous la carte, pour afficher ses stations. Les petits pays (Malte, Luxembourg, Chypre…) sont marqués d'un point. Des boutons cadrent la carte sur l'Europe, les Amériques, l'Afrique ou l'Asie-Océanie. Pour un pays sans station dans la liste, comme le Japon, un bouton ouvre l'annuaire Explorer sur ce pays.
 - **Logos des stations** : le logo de chaque radio est cherché dans l'annuaire radio-browser.info, seulement pour les stations affichées à l'écran, puis gardé 30 jours dans le navigateur. À défaut, l'app utilise l'icône du site web de la station (service d'icônes de Google), sinon les initiales.
 - **Site web de chaque station** : une icône globe sur chaque tuile (au survol sur ordinateur) et un lien sous le nom de la station en cours.
 - **Explorer** : environ 200 radios du pays choisi (France, États-Unis ou l'un des pays européens) de l'annuaire libre [radio-browser.info](https://www.radio-browser.info), triées par popularité, avec recherche par nom (radios locales comprises).
@@ -115,3 +116,4 @@ Les radios du reste du monde sont dans `W_RAW`, au même format avec le site web
 - Annuaire et adresses de secours : [radio-browser.info](https://www.radio-browser.info) (données libres).
 - Polices : Inter et Space Grotesk (Google Fonts).
 - Drapeaux : [flag-icons](https://github.com/lipis/flag-icons) (licence MIT).
+- Fond de carte : [Natural Earth](https://www.naturalearthdata.com) (domaine public), via [world-atlas](https://github.com/topojson/world-atlas), simplifié et projeté en Equal Earth.
