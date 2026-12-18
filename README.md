@@ -17,13 +17,14 @@ Interface « Aurora glass » : fond sombre avec des halos qui prennent la couleu
   - **USA** : KEXP, KCRW, WNYC, WQXR, KQED, WBUR, WFMU, The Current, KUTX, WWOZ, WBGO, KJazz, KUSC, Radio Paradise et 6 chaînes SomaFM
 - **Explorer** : environ 200 radios du pays choisi (France, États-Unis ou l'un des pays européens) de l'annuaire libre [radio-browser.info](https://www.radio-browser.info), triées par popularité, avec recherche par nom (radios locales comprises).
 - **Secours automatique** : si un flux ne répond pas, l'app cherche la station dans radio-browser.info et essaie les autres adresses connues.
-- **6 thèmes de couleurs** au choix, mémorisés dans le navigateur :
+- **6 thèmes de couleurs**, à choisir dans les **Réglages** (icône d'engrenage à côté du logo), mémorisés dans le navigateur :
   - **Aurora** (par défaut) : fond sombre, halo à la couleur de la station en cours
   - **Minuit** : bleus profonds et violet
   - **Coucher de soleil** : orange, rose et or
   - **Lagon** : turquoise et bleu océan
   - **Noir absolu** : noir pur sans halo, idéal pour les écrans OLED et la nuit
   - **Clair** : fond clair, verre dépoli blanc
+- **Visuel d'amplitude** pendant l'écoute : un spectre qui suit le son et une pochette qui pulse au rythme du volume. Il réagit au vrai son quand la radio l'autorise (en-tête CORS), sinon une animation prend le relais. Sur iPhone et iPad, c'est toujours l'animation, pour garder la lecture écran verrouillé.
 - **Recherche** par nom ou par genre.
 - **Favoris**, volume et dernière station écoutée, conservés dans le navigateur.
 - **Minuterie de mise en veille** : 15 min, 30 min, 1 h ou 1 h 30.

@@ -59,7 +59,7 @@ nav small{font-size:12px;color:var(--dim)}
 /* Main */
 main{padding:28px 34px 60px;display:flex;flex-direction:column;gap:30px}
 .hero{display:grid;grid-template-columns:220px minmax(0,1fr);gap:30px;align-items:center;padding:26px;border-radius:28px;background:linear-gradient(135deg,var(--glass2),var(--glass));border:1px solid var(--line);backdrop-filter:blur(30px);-webkit-backdrop-filter:blur(30px);box-shadow:0 30px 80px -40px #000}
-.art{width:220px;aspect-ratio:1;border-radius:22px;display:grid;place-items:center;font:700 58px/1 "Space Grotesk",sans-serif;color:#fff;background:linear-gradient(140deg,var(--st),color-mix(in srgb,var(--st) 45%,var(--deep)));box-shadow:0 24px 70px -14px color-mix(in srgb,var(--st) 75%,transparent);overflow:hidden;transition:background .8s,box-shadow .8s;text-align:center;padding:12px}
+.art{width:220px;aspect-ratio:1;border-radius:22px;display:grid;place-items:center;font:700 58px/1 "Space Grotesk",sans-serif;color:#fff;background:linear-gradient(140deg,var(--st),color-mix(in srgb,var(--st) 45%,var(--deep)));box-shadow:0 24px calc(70px + var(--lvl,0) * 90px) calc(-14px + var(--lvl,0) * 10px) color-mix(in srgb,var(--st) 75%,transparent);transform:scale(calc(1 + var(--lvl,0) * .05));overflow:hidden;transition:background .8s;text-align:center;padding:12px}
 .art img{width:100%;height:100%;object-fit:contain;background:#fff;border-radius:12px}
 .pill{display:inline-flex;align-items:center;gap:7px;height:28px;padding:0 12px;border-radius:99px;background:var(--glass2);font-size:13px;color:var(--mute)}
 .pill b{width:7px;height:7px;border-radius:50%;background:var(--dim)}
@@ -68,9 +68,7 @@ main{padding:28px 34px 60px;display:flex;flex-direction:column;gap:30px}
 @keyframes blink{50%{opacity:.35}}
 .hero h1{font:700 clamp(36px,5vw,58px)/1 "Space Grotesk",sans-serif;margin:12px 0 6px;letter-spacing:-.02em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .hero .sub{color:var(--mute);font-size:16px}
-.wave{display:flex;gap:3px;align-items:center;height:52px;margin:18px 0 20px}
-.wave i{flex:1;max-width:6px;height:6px;border-radius:3px;background:linear-gradient(var(--ink),var(--dim));transition:height .4s}
-.playing .wave i{height:var(--h);animation:wv var(--t) ease-in-out infinite alternate;animation-delay:var(--dl)}
+.viz{display:block;width:100%;height:64px;margin:14px 0 16px}
 @keyframes wv{0%{transform:scaleY(.25)}100%{transform:scaleY(1)}}
 .ctrls{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
 .cb{width:48px;height:48px;border-radius:50%;border:0;background:var(--glass2);display:grid;place-items:center;transition:background .2s,transform .1s}
@@ -162,7 +160,7 @@ dialog.set[open]{animation:pop .2s ease-out}
   .pill{justify-self:start;max-width:100%;overflow:hidden;white-space:nowrap}
   .hero h1{font-size:28px;margin:4px 0 0}
   .hero .sub{font-size:14px}
-  .wave{display:none}
+  .viz{grid-column:1/-1;height:44px;margin:12px 0 0}
   .ctrls{grid-column:1/-1;margin-top:14px;gap:8px;flex-wrap:nowrap}
   .ctrls .cb{width:44px;height:44px}.ctrls .cb.play{width:56px;height:56px}
   #sleep{flex:1;min-width:92px;padding:0 8px}
@@ -178,7 +176,7 @@ dialog.set[open]{animation:pop .2s ease-out}
   .mini .cb{width:44px;height:44px}
   .mini .cb.play{width:48px;height:48px}
 }
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.playing .wave i{transform:scaleY(.6)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
@@ -199,7 +197,7 @@ dialog.set[open]{animation:pop .2s ease-out}
         <span class="pill"><b></b><span id="npState">Rien en lecture</span></span>
         <h1 id="npName">Choisissez une radio</h1>
         <div class="sub" id="npGenre">Plus de 130 stations en France, en Europe et aux États-Unis</div>
-        <div class="wave" id="wave" aria-hidden="true"></div>
+        <canvas class="viz" id="viz" aria-hidden="true"></canvas>
         <div class="ctrls">
           <button class="cb" id="prev" aria-label="Station précédente"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 5h2v14H6zM20 5v14L9 12z"/></svg></button>
           <button class="cb play" id="play" aria-label="Lecture"></button>
@@ -418,10 +416,39 @@ const resolved = store.get('res',{});
 let tab = store.get('tab','all'), favs = store.get('favs',{}), explore = [], exploreQ = null;
 let list = [], cur = null, state = 'idle', sleepT = null, searchT = null;
 if (!TABS.some(t=>t[0]===tab)) tab='all';
-const audio = new Audio(); audio.preload = 'none';
-audio.volume = store.get('vol',0.8);
+let vol = Math.min(1,Math.max(0,+store.get('vol',0.8)||0)), muted = false;
+// Web Audio analyser: real amplitude when the stream allows CORS; iOS keeps plain playback (lock-screen audio)
+const IOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform==='MacIntel' && navigator.maxTouchPoints>1);
+let actx=null, analyser=null, gain=null, freq=null, audio=null, routed=false;
+const noCors = new Set(store.get('nocors',[]));
+function ensureCtx(){
+  if (actx || IOS) return actx;
+  const C = window.AudioContext || window.webkitAudioContext; if (!C) return null;
+  try{ actx=new C(); analyser=actx.createAnalyser(); analyser.fftSize=256; analyser.smoothingTimeConstant=.75;
+    gain=actx.createGain(); analyser.connect(gain); gain.connect(actx.destination); freq=new Uint8Array(analyser.frequencyBinCount); }
+  catch{ actx=null; }
+  return actx;
+}
+function applyVol(){
+  if (!audio) return;
+  if (routed){ audio.volume=1; audio.muted=false; gain.gain.value = muted?0:vol; }
+  else { audio.volume=vol; audio.muted=muted; }
+}
+function newAudio(cors){
+  if (audio){ audio.pause(); audio.removeAttribute('src'); try{audio.load()}catch{} }
+  const el = new Audio(); el.preload='none'; routed=false;
+  if (cors && ensureCtx()){ el.crossOrigin='anonymous'; try{ actx.createMediaElementSource(el).connect(analyser); routed=true; }catch{ el.removeAttribute('crossorigin'); } }
+  el.addEventListener('playing',()=>{ if (el!==audio) return; setState('playing'); if (cur && !cur.url && cur.id && !String(cur.id).startsWith('rb:') && resolved[cur.id]!==el._url){ resolved[cur.id]=el._url; store.set('res',resolved); } });
+  el.addEventListener('waiting',()=>el===audio&&state==='playing'&&setState('loading','Mise en mémoire…'));
+  el.addEventListener('pause',()=>el===audio&&state!=='error'&&state!=='loading'&&setState('paused'));
+  el.addEventListener('error',()=>{
+    if (el!==audio || !el.getAttribute('src')) return;
+    if (routed){ noCors.add(el._url); store.set('nocors',[...noCors].slice(-300)); return start(el._url,false); } // stream refuses CORS: replay without analyser
+    onFail();
+  });
+  audio = el; applyVol(); return el;
+}
 
-$('wave').innerHTML = Array.from({length:56},(_,i)=>`<i style="--h:${Math.round(14+Math.abs(Math.sin(i*.55)*Math.cos(i*.17))*38)}px;--t:${(.6+((i*37)%7)/10).toFixed(2)}s;--dl:-${((i*13)%10)/10}s"></i>`).join('');
 
 function logoInner(s){ return s.favicon ? `<img src="${esc(s.favicon)}" alt="" loading="lazy" onerror="this.replaceWith(document.createTextNode('${esc(lab(s))}'))">` : esc(lab(s)); }
 function paint(el,s){
@@ -503,8 +530,41 @@ async function findAlt(s){
 }
 
 const LABEL = {idle:'Rien en lecture',loading:'Connexion…',playing:'En direct',paused:'En pause',error:'Flux indisponible'};
+// Amplitude visual: real spectrum when the analyser has data, smooth simulation otherwise
+const viz = $('viz'), vctx = viz.getContext('2d'), bars = new Float32Array(96);
+const calm = matchMedia('(prefers-reduced-motion: reduce)');
+let raf = 0;
+function kick(){ if (!raf) raf = requestAnimationFrame(frame); }
+function frame(t){
+  raf = 0;
+  const w = viz.clientWidth, h = viz.clientHeight; if (!w || !h) return;
+  const dpr = Math.min(2, devicePixelRatio||1);
+  if (viz.width !== Math.round(w*dpr) || viz.height !== Math.round(h*dpr)){ viz.width = Math.round(w*dpr); viz.height = Math.round(h*dpr); }
+  vctx.setTransform(dpr,0,0,dpr,0,0); vctx.clearRect(0,0,w,h);
+  const n = Math.max(24, Math.min(96, Math.floor(w/8)));
+  const active = state==='playing', real = active && routed && analyser;
+  if (real) analyser.getByteFrequencyData(freq);
+  const cs = getComputedStyle(document.documentElement), st = cs.getPropertyValue('--st').trim()||'#ff2d7a', ink = getComputedStyle(document.body).color;
+  const g = vctx.createLinearGradient(0,0,0,h); g.addColorStop(0,ink); g.addColorStop(.5,st); g.addColorStop(1,ink);
+  vctx.fillStyle = g;
+  const step = w/n, bw = Math.max(2, step*.55), s = t/1000; let sum = 0, live = false;
+  for (let i=0;i<n;i++){
+    let v = 0;
+    if (real){ const k = Math.abs(i-(n-1)/2)/(n/2); v = freq[Math.min(freq.length-1, Math.floor(Math.pow(k,1.5)*freq.length*.7))]/255; }
+    else if (active) v = calm.matches ? .3 : .14 + .34*(.5+.5*Math.sin(s*3.1+i*.55))*(.5+.5*Math.sin(s*1.7-i*.23)) + .22*Math.abs(Math.sin(s*5.3+i*1.7))*(.6+.4*Math.sin(s*.9));
+    bars[i] = bars[i]*.55 + v*.45; sum += bars[i]; if (bars[i] > .01) live = true;
+    const bh = Math.max(4, bars[i]*h), x = i*step + (step-bw)/2, y = (h-bh)/2;
+    vctx.globalAlpha = .35 + .65*Math.min(1, bars[i]*1.6);
+    if (vctx.roundRect){ vctx.beginPath(); vctx.roundRect(x,y,bw,bh,bw/2); vctx.fill(); } else vctx.fillRect(x,y,bw,bh);
+  }
+  vctx.globalAlpha = 1;
+  $('art').style.setProperty('--lvl', active && !calm.matches ? (sum/n).toFixed(3) : 0);
+  if (active || live) kick();
+}
+const vizRO = new ResizeObserver(kick); vizRO.observe(viz);
+
 function setState(st,msg){
-  state = st;
+  state = st; kick();
   const ic = st==='loading' ? ICON.load : st==='playing' ? ICON.pause : ICON.play;
   for (const b of [$('play'),$('miniPlay')]){ b.innerHTML = ic; b.setAttribute('aria-label', st==='playing'?'Pause':'Lecture'); }
   $('app').classList.toggle('playing', st==='playing');
@@ -534,10 +594,11 @@ function play(s){
   const u = s.url || resolved[s.id];
   if (u) start(u); else { setState('loading','Recherche du flux…'); onFail(); }
 }
-function start(url){
+function start(url, cors = !noCors.has(url)){
   setState('loading');
-  audio.src = url;
-  audio.play().catch(e=>{ if (e.name==='NotAllowedError') setState('paused','Touchez lecture pour démarrer'); });
+  if (actx && actx.state==='suspended') actx.resume().catch(()=>{});
+  const el = newAudio(cors); el._url = url; el.src = url;
+  el.play().catch(e=>{ if (e.name==='NotAllowedError') setState('paused','Touchez lecture pour démarrer'); });
 }
 async function onFail(){
   if (!cur) return;
@@ -548,14 +609,10 @@ async function onFail(){
   }catch{}
   setState('error');
 }
-audio.addEventListener('playing',()=>{ setState('playing'); if (cur && !cur.url && cur.id && !String(cur.id).startsWith('rb:') && resolved[cur.id]!==audio.src){ resolved[cur.id]=audio.src; store.set('res',resolved); } });
-audio.addEventListener('waiting',()=>state==='playing'&&setState('loading','Mise en mémoire…'));
-audio.addEventListener('pause',()=>state!=='error'&&state!=='loading'&&setState('paused'));
-audio.addEventListener('error',()=>{ if (audio.getAttribute('src')) onFail(); });
 
 function toggle(){
   if (!cur){ const l=list.length?list:STATIONS; return play(l[0]); }
-  if (state==='playing' || state==='loading'){ audio.pause(); audio.removeAttribute('src'); audio.load(); setState('paused'); }
+  if (state==='playing' || state==='loading'){ if (audio){ audio.pause(); audio.removeAttribute('src'); audio.load(); } setState('paused'); }
   else play(cur);
 }
 function step(d){
@@ -563,8 +620,8 @@ function step(d){
   const i = cur ? l.findIndex(s=>s.id===cur.id) : -1;
   play(l[(i+d+l.length)%l.length]);
 }
-function setVol(v){ audio.volume=Math.min(1,Math.max(0,v)); audio.muted=false; store.set('vol',audio.volume); volUI(); }
-function volUI(){ const v=audio.muted?0:audio.volume; $('vol').value=v; $('vol').style.setProperty('--p',v*100+'%'); $('mute').innerHTML = v===0?ICON.muted:ICON.vol; }
+function setVol(v){ vol=Math.min(1,Math.max(0,v)); muted=false; store.set('vol',vol); applyVol(); volUI(); }
+function volUI(){ const v=muted?0:vol; $('vol').value=v; $('vol').style.setProperty('--p',v*100+'%'); $('mute').innerHTML = v===0?ICON.muted:ICON.vol; }
 function toggleFav(s){ if(favs[s.id]) delete favs[s.id]; else favs[s.id]=s; store.set('favs',favs); renderTabs(); render(); }
 
 $('tabs').addEventListener('click',e=>{
@@ -590,7 +647,7 @@ $('play').onclick=$('miniPlay').onclick=toggle;
 $('prev').onclick=()=>step(-1); $('next').onclick=$('miniNext').onclick=()=>step(1);
 $('npFav').onclick=()=>cur&&toggleFav(cur);
 $('vol').oninput=e=>setVol(+e.target.value);
-$('mute').onclick=()=>{audio.muted=!audio.muted; volUI();};
+$('mute').onclick=()=>{ muted=!muted; applyVol(); volUI(); };
 $('sleep').onchange=e=>{
   clearTimeout(sleepT); const m=+e.target.value;
   if (m) sleepT=setTimeout(()=>{ if(state==='playing'||state==='loading') toggle(); e.target.value='0'; }, m*60000);
@@ -598,8 +655,8 @@ $('sleep').onchange=e=>{
 addEventListener('keydown',e=>{
   if (e.target.matches('input,select,textarea') || $('settings').open) return;
   if (e.code==='Space'){ e.preventDefault(); toggle(); }
-  else if (e.key==='ArrowUp'){ e.preventDefault(); setVol(audio.volume+.05); }
-  else if (e.key==='ArrowDown'){ e.preventDefault(); setVol(audio.volume-.05); }
+  else if (e.key==='ArrowUp'){ e.preventDefault(); setVol(vol+.05); }
+  else if (e.key==='ArrowDown'){ e.preventDefault(); setVol(vol-.05); }
   else if (e.key==='ArrowRight') step(1);
   else if (e.key==='ArrowLeft') step(-1);
   else if (e.key==='/'){ e.preventDefault(); $('q').focus(); }
