@@ -6,6 +6,13 @@
 <title>InterRadios</title>
 <meta name="description" content="Écoutez en direct les radios françaises : France Inter, franceinfo, FIP, RTL, NRJ, Nova et des centaines d'autres.">
 <meta name="theme-color" content="#07070d">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="InterRadios">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
 <link href="https://cdn.jsdelivr.net/npm/flag-icons@7.5.0/css/flag-icons.min.css" rel="stylesheet">
@@ -170,11 +177,43 @@ input[type=color]:disabled{opacity:.35;cursor:not-allowed}
 .btn.main{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .btn:disabled{opacity:.4;cursor:not-allowed}
 .btns{display:flex;flex-wrap:wrap;gap:8px}
+.btn[hidden]{display:none}
 .bgprev{height:120px;border-radius:12px;border:1px dashed var(--line);display:grid;place-items:center;color:var(--dim);font-size:13px;background:center/cover no-repeat var(--glass);text-align:center;padding:10px;transition:border-color .2s}
 .bgprev.has{border-style:solid;color:transparent}
 .bgprev.drag{border-color:var(--ink);color:var(--ink)}
 .msg{font-size:13px;color:var(--mute);min-height:1em;margin:0}
 .set footer{height:22px}
+.inst{width:40px;height:40px;border:0;border-radius:12px;background:var(--glass2);color:var(--ink);display:grid;place-items:center}
+.inst[hidden]{display:none}.inst svg{width:20px;height:20px}
+.brand .inst+.gear{margin-left:4px}.brand .inst{margin-left:auto}
+.recent{margin:0 0 18px}.recent[hidden]{display:none}
+.rh{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;font-size:13px;font-weight:600;color:var(--mute)}
+.rh button{border:0;background:none;color:var(--dim);font-size:13px;font-weight:400;padding:4px 0}
+.rh button:hover{color:var(--ink)}
+.rl{display:flex;gap:10px;overflow-x:auto;padding:2px 2px 6px;scrollbar-width:thin}
+.rl button{flex:none;display:flex;align-items:center;gap:10px;max-width:230px;padding:7px 14px 7px 7px;border:1px solid var(--line);border-radius:16px;background:var(--glass);text-align:left;transition:background .2s}
+.rl button:hover{background:var(--glass2)}
+.rl button.on{border-color:color-mix(in srgb,var(--c) 70%,var(--ink));background:color-mix(in srgb,var(--c) 14%,transparent)}
+.rl .logo{width:38px;height:38px;border-radius:10px;font-size:12px}
+.rl .txt{overflow:hidden}
+.rl b{display:block;font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rl small{display:flex;align-items:center;gap:6px;color:var(--dim);font-size:12px;white-space:nowrap}
+.empty .btn{margin-top:14px}
+.fld{display:grid;gap:6px;font-size:13px;color:var(--mute)}
+.fld input,.fld select{height:42px;width:100%;padding:0 12px;border:1px solid var(--line);border-radius:12px;background:var(--glass2);color:var(--ink);font-size:14px}
+.fld input:focus{outline:2px solid var(--h2);outline-offset:0}
+.f2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.msg.err{color:#e5484d}
+.mylist{display:grid;gap:8px}.mylist:empty{display:none}
+.myit{display:flex;align-items:center;gap:10px;padding:8px;border:1px solid var(--line);border-radius:14px;background:var(--glass)}
+.myit .logo{width:38px;height:38px;border-radius:10px;font-size:12px}
+.myit .t{flex:1;overflow:hidden;font-size:14px}
+.myit b,.myit small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.myit small{color:var(--dim);font-size:12px}
+.myit button{width:36px;height:36px;flex:none;border:0;border-radius:10px;background:none;color:var(--mute);display:grid;place-items:center}
+.myit button:hover{background:var(--glass2);color:var(--ink)}
+.myit button svg{width:18px;height:18px}
+@media(max-width:560px){.f2{grid-template-columns:1fr}}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .tip{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);opacity:0;padding:10px 16px;border-radius:99px;background:var(--panel);border:1px solid var(--line);font-size:14px;z-index:9;transition:.25s;pointer-events:none}
 .tip.show{opacity:1;transform:translate(-50%,0)}
@@ -220,7 +259,7 @@ input[type=color]:disabled{opacity:.35;cursor:not-allowed}
 <div class="aurora" aria-hidden="true"><i class="a1"></i><i class="a2"></i><i class="a3"></i></div>
 <div class="app" id="app">
   <aside>
-    <div class="brand"><i></i>InterRadios<button class="gear" id="gear" aria-label="Réglages" title="Réglages" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button></div>
+    <div class="brand"><i></i>InterRadios<button class="inst" id="instSide" hidden aria-label="Installer l’application" title="Installer l’application"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></button><button class="gear" id="gear" aria-label="Réglages" title="Réglages" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button></div>
     <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
       <input id="q" type="search" placeholder="Rechercher une radio…" aria-label="Rechercher une radio" autocomplete="off"></label>
     <nav id="tabs" aria-label="Catégories"></nav>
@@ -251,6 +290,7 @@ input[type=color]:disabled{opacity:.35;cursor:not-allowed}
 
     <section>
       <div class="head"><h2 id="title">Toutes les stations</h2><label class="cc" id="cc" hidden><span class="fi" id="ccFlag"></span><select id="ccSel" aria-label="Pays de l’annuaire"></select></label><span id="info"></span><label class="sort"><span class="vh">Trier les radios</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4v16M3 16l4 4 4-4M17 20V4M13 8l4-4 4 4"/></svg><select id="sort"><option value="def">Ordre par défaut</option><option value="az">Nom de A à Z</option><option value="za">Nom de Z à A</option><option value="cc">Par pays</option><option value="genre">Par genre</option></select></label></div>
+      <div class="recent" id="recent" hidden><div class="rh"><span>Écoutées récemment</span><button id="recClear">Effacer</button></div><div class="rl" id="recList"></div></div>
       <div class="ccf" id="ccf" role="group" aria-label="Filtrer par pays" hidden></div>
       <div class="grid" id="grid"></div>
     </section>
@@ -287,6 +327,31 @@ input[type=color]:disabled{opacity:.35;cursor:not-allowed}
     <div class="row"><label for="bgDim">Voile de couleur sur l’image</label><input type="range" id="bgDim" min="0" max="90" step="1"></div>
     <div class="row"><label for="bgBlur">Flou de l’image</label><input type="range" id="bgBlur" min="0" max="30" step="1"></div>
     <p class="msg" id="bgMsg" role="status"></p>
+  </div>
+
+  <h3 id="mineTitle">Mes stations</h3>
+  <div class="pane">
+    <p class="msg">Ajoutez une radio absente de la liste avec l’adresse de son flux audio. Elle apparaît dans l’onglet « Mes stations ».</p>
+    <form id="mineForm" novalidate>
+      <div class="pane" style="margin:0;padding:0;border:0;background:none">
+        <label class="fld">Nom de la radio<input id="mName" maxlength="60" required placeholder="Ex. : Radio Campus Paris"></label>
+        <label class="fld">Adresse du flux<input id="mUrl" type="url" inputmode="url" required placeholder="https://…/stream.mp3" spellcheck="false"></label>
+        <div class="f2">
+          <label class="fld">Pays<select id="mCc"></select></label>
+          <label class="fld">Genre<input id="mGenre" maxlength="40" placeholder="Ex. : Indé, électro"></label>
+        </div>
+        <label class="fld">Site web (facultatif)<input id="mSite" type="url" inputmode="url" placeholder="https://…" spellcheck="false"></label>
+        <div class="btns"><button class="btn main" id="mSave" type="submit">Ajouter la station</button><button class="btn" id="mTest" type="button">Tester le flux</button><button class="btn" id="mCancel" type="button" hidden>Annuler</button></div>
+        <p class="msg" id="mMsg" role="status"></p>
+      </div>
+    </form>
+    <div class="mylist" id="mineList"></div>
+  </div>
+
+  <h3>Application</h3>
+  <div class="pane">
+    <p class="msg" id="instMsg"></p>
+    <div class="btns"><button class="btn main" id="instBtn" hidden>Installer InterRadios</button></div>
   </div>
   <footer></footer>
 </dialog>
@@ -385,7 +450,7 @@ const SKINS = [
   {id:'glacier',name:'Glacier',mode:'light',bg:'#f2f7f9',ink:'#0f1f2a',h1:'#22d3ee',h2:'#93c5fd',h3:'#e0f2fe',ao:.55},
   {id:'blanc',name:'Blanc pur',mode:'light',bg:'#ffffff',ink:'#111111',h1:null,h2:'#e5e7eb',h3:'#f3f4f6',ao:0},
 ];
-const TABS = [['all','Toutes les stations'],['fav','Favoris'],['info','Info & talk'],['musique','Musique'],['fip','FIP'],['jazz','Classique & jazz'],['europe','Europe'],['usa','USA'],['explore','Explorer']];
+const TABS = [['all','Toutes les stations'],['fav','Favoris'],['mine','Mes stations'],['info','Info & talk'],['musique','Musique'],['fip','FIP'],['jazz','Classique & jazz'],['europe','Europe'],['usa','USA'],['explore','Explorer']];
 const API = ['de1','nl1','at1','fi1'].map(h=>`https://${h}.api.radio-browser.info/json`);
 
 const $ = i => document.getElementById(i);
@@ -481,6 +546,12 @@ const flag = cc => `<span class="fi fi-${esc(String(cc).toLowerCase())}" aria-hi
 const EU_CCS = [...new Set(EU_RAW.map(r=>r[0]))].sort((a,b)=>COUNTRIES[a].localeCompare(COUNTRIES[b],'fr'));
 const hue = str => { let h=0; for(const ch of str) h=(h*31+ch.charCodeAt(0))%360; return `hsl(${h} 65% 45%)`; };
 // station colour used for glows: dark brand colours fall back to violet so the aurora stays visible
+// Stations added by the user, kept in this browser
+let mine = store.get('mine',[]); if (!Array.isArray(mine)) mine = [];
+const mineStation = m => ({id:m.id,name:m.name,genre:m.genre||'Ma station',cat:'mine',cc:COUNTRIES[m.cc]?m.cc:'FR',c:hue(m.name),url:m.url,q:m.name,site:m.site||''});
+for (const m of mine) if (m && m.id && m.name && m.url) STATIONS.push(mineStation(m));
+let recent = store.get('recent',[]); if (!Array.isArray(recent)) recent = [];
+const slim = s => { const o = {}; for (const k of ['id','name','genre','cat','cc','c','url','q','ab','site','favicon','ink']) if (s[k]!==undefined) o[k]=s[k]; return o; };
 const glow = c => { const m=/^#([0-9a-f]{6})$/i.exec(c||''); if(!m) return c||'#ff2d7a'; const n=parseInt(m[1],16); return Math.max(n>>16,n>>8&255,n&255)<90?'#7c5cff':c; };
 
 const ICON = {
@@ -603,6 +674,11 @@ function sortList(l){
   return c;
 }
 
+function drawRecent(){
+  const r = recent.map(fresh), show = tab==='all' && !$('q').value.trim() && r.length > 0;
+  $('recent').hidden = !show; if (!show) return;
+  $('recList').innerHTML = r.map((s,i)=>`<button data-r="${i}" class="${cur&&cur.id===s.id?'on':''}" style="--c:${esc(s.c)}" aria-label="Écouter ${esc(s.name)}"><span class="logo" style="color:${esc(s.ink||'#fff')}" aria-hidden="true">${logoInner(s)}</span><span class="txt"><b>${esc(s.name)}</b><small>${flag(ccOf(s))}${esc(COUNTRIES[ccOf(s)]||'')}</small></span></button>`).join('');
+}
 function render(){
   logoIO.disconnect();
   list = visible();
@@ -610,11 +686,12 @@ function render(){
   $('cc').hidden = tab!=='explore';
   $('ccSel').value = exCC; $('ccFlag').className = 'fi fi-'+exCC.toLowerCase();
   $('ccf').hidden = tab!=='europe';
+  drawRecent();
   if (tab==='europe') $('ccf').innerHTML = `<button data-e="" aria-pressed="${!euCC}">Tous les pays <small>${EU_RAW.length}</small></button>` +
     EU_CCS.map(cc=>`<button data-e="${cc}" aria-pressed="${cc===euCC}">${flag(cc)}${esc(COUNTRIES[cc])} <small>${EU_RAW.filter(r=>r[0]===cc).length}</small></button>`).join('');
   const g = $('grid');
   if (!list.length){
-    g.innerHTML = `<div class="empty">${tab==='fav' && !$('q').value ? 'Aucun favori pour l’instant. Touchez le cœur d’une radio pour l’ajouter ici.' : tab==='explore' ? (exploreQ===null?'Chargement de l’annuaire…':'Aucune station trouvée.') : 'Aucune radio ne correspond. Essayez Explorer pour chercher dans tout l’annuaire.'}</div>`;
+    g.innerHTML = `<div class="empty">${tab==='mine' && !$('q').value ? 'Vous n’avez pas encore ajouté de station.<br><button class="btn main" id="addMine">Ajouter une station</button>' : tab==='fav' && !$('q').value ? 'Aucun favori pour l’instant. Touchez le cœur d’une radio pour l’ajouter ici.' : tab==='explore' ? (exploreQ===null?'Chargement de l’annuaire…':'Aucune station trouvée.') : 'Aucune radio ne correspond. Essayez Explorer pour chercher dans tout l’annuaire.'}</div>`;
   } else {
     g.innerHTML = list.map((s,i)=>`<div class="cell"><button class="tile${cur&&cur.id===s.id?' on':''}" style="--c:${esc(s.c)}" data-i="${i}" aria-label="Écouter ${esc(s.name)}">
       <span class="lw"><span class="logo" style="color:${esc(s.ink||'#fff')}" aria-hidden="true">${logoInner(s)}</span>${flag(ccOf(s))}</span>
@@ -720,7 +797,8 @@ function show(s){
 }
 
 function play(s){
-  show(s); store.set('last',s); s._alt = null;
+  show(s); s._alt = null;
+  if (s.id!=='my-test'){ store.set('last',slim(s)); recent = [slim(s), ...recent.filter(x=>x.id!==s.id)].slice(0,8); store.set('recent',recent); }
   document.title = s.name + ' · InterRadios';
   if ('mediaSession' in navigator) navigator.mediaSession.metadata = new MediaMetadata({title:s.name,artist:s.genre,album:'InterRadios'});
   render();
@@ -764,6 +842,7 @@ $('tabs').addEventListener('click',e=>{
   render();
 });
 $('grid').addEventListener('click',e=>{
+  if (e.target.closest('#addMine')) return openSettings('mineTitle');
   const f=e.target.closest('[data-f]'); if (f) return toggleFav(list[+f.dataset.f]);
   const c=e.target.closest('[data-i]'); if(!c) return;
   const s=list[+c.dataset.i];
@@ -908,10 +987,82 @@ pv.addEventListener('dragover',e=>{ e.preventDefault(); pv.classList.add('drag')
 pv.addEventListener('dragleave',()=>pv.classList.remove('drag'));
 pv.addEventListener('drop',e=>{ e.preventDefault(); pv.classList.remove('drag'); loadImage(e.dataTransfer.files[0]); });
 applyBg();
-$('gear').onclick=()=>{ fillCustom(); const d=$('settings'); if (d.showModal) d.showModal(); else d.setAttribute('open',''); };
+function openSettings(at){ fillCustom(); drawMine(); instUI(); const d=$('settings'); if (d.showModal) d.showModal(); else d.setAttribute('open','');
+  if (at){ $(at).scrollIntoView({block:'start'}); d.scrollTop -= 70; if (at==='mineTitle') $('mName').focus({preventScroll:true}); } }
+$('gear').onclick=()=>openSettings();
 $('setClose').onclick=()=>$('settings').close();
 $('settings').addEventListener('click',e=>{ if (e.target===$('settings')) $('settings').close(); });
 applySkin(skin);
+// Recently played row
+$('recList').addEventListener('click',e=>{ const b=e.target.closest('[data-r]'); if (!b) return; const s=fresh(recent[+b.dataset.r]);
+  if (cur && cur.id===s.id && (state==='playing'||state==='loading')) toggle(); else play(s); });
+$('recClear').onclick=()=>{ recent=[]; store.set('recent',recent); drawRecent(); };
+
+// My stations: add, edit, test, delete
+const ICON_EDIT = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg>';
+const ICON_DEL = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>';
+let editing = null;
+$('mCc').innerHTML = ['FR',...Object.keys(COUNTRIES).filter(c=>c!=='FR').sort((a,b)=>COUNTRIES[a].localeCompare(COUNTRIES[b],'fr'))].map(c=>`<option value="${c}">${esc(COUNTRIES[c])}</option>`).join('');
+function drawMine(){
+  $('mineList').innerHTML = mine.map(m=>{ const s=mineStation(m); return `<div class="myit"><span class="logo" style="--c:${esc(s.c)};background:${esc(s.c)}" aria-hidden="true">${logoInner(s)}</span>
+    <div class="t"><b>${esc(s.name)}</b><small>${esc(COUNTRIES[s.cc])} · ${esc(host(s.url))}</small></div>
+    <button data-me="${esc(m.id)}" aria-label="Modifier ${esc(s.name)}" title="Modifier">${ICON_EDIT}</button><button data-md="${esc(m.id)}" aria-label="Supprimer ${esc(s.name)}" title="Supprimer">${ICON_DEL}</button></div>`; }).join('');
+}
+function mineMsg(t,err){ $('mMsg').textContent=t; $('mMsg').classList.toggle('err',!!err); }
+function readForm(){
+  const name=$('mName').value.trim(), url=$('mUrl').value.trim(), site=$('mSite').value.trim();
+  const isUrl = u => { try{ return /^https?:$/.test(new URL(u).protocol); }catch{ return false; } };
+  if (!name){ mineMsg('Indiquez le nom de la radio.',1); $('mName').focus(); return null; }
+  if (!isUrl(url)){ mineMsg('L’adresse du flux doit commencer par https://',1); $('mUrl').focus(); return null; }
+  if (location.protocol==='https:' && url.startsWith('http:')){ mineMsg('Ce flux est en http : le navigateur bloque ce type d’adresse sur un site sécurisé. Cherchez la version https du flux.',1); $('mUrl').focus(); return null; }
+  if (/\.(m3u8?|pls|asx|xspf)(\?|$)/i.test(url) && !/\.m3u8/i.test(url)){ mineMsg('Ce lien est une liste de lecture (.m3u, .pls) : ouvrez-la et copiez l’adresse du flux qu’elle contient.',1); $('mUrl').focus(); return null; }
+  if (site && !isUrl(site)){ mineMsg('L’adresse du site web doit commencer par https://',1); $('mSite').focus(); return null; }
+  return {name,url,cc:$('mCc').value,genre:$('mGenre').value.trim(),site};
+}
+function resetForm(){ editing=null; $('mineForm').reset(); $('mCc').value='FR'; $('mSave').textContent='Ajouter la station'; $('mCancel').hidden=true; }
+$('mineForm').addEventListener('submit',e=>{
+  e.preventDefault(); const f=readForm(); if (!f) return;
+  let m;
+  if (editing){ m = mine.find(x=>x.id===editing); Object.assign(m,f); const i=STATIONS.findIndex(s=>s.id===m.id); if (i>=0) STATIONS[i]=mineStation(m); delete meta[m.id]; mineMsg(`« ${f.name} » a été modifiée.`); }
+  else { m = {id:'my-'+Date.now().toString(36),...f}; mine.push(m); STATIONS.push(mineStation(m)); mineMsg(`« ${f.name} » a été ajoutée à Mes stations.`); }
+  store.set('mine',mine); resetForm(); drawMine(); renderTabs(); render();
+});
+$('mTest').onclick=()=>{ const f=readForm(); if (!f) return; mineMsg('Test en cours : le flux se lance dans le lecteur.');
+  play({...mineStation({id:editing||'my-test',...f})}); };
+$('mCancel').onclick=()=>{ resetForm(); mineMsg(''); };
+$('mineList').addEventListener('click',e=>{
+  const ed=e.target.closest('[data-me]'), del=e.target.closest('[data-md]');
+  if (ed){ const m=mine.find(x=>x.id===ed.dataset.me); if (!m) return; editing=m.id;
+    $('mName').value=m.name; $('mUrl').value=m.url; $('mCc').value=COUNTRIES[m.cc]?m.cc:'FR'; $('mGenre').value=m.genre||''; $('mSite').value=m.site||'';
+    $('mSave').textContent='Enregistrer'; $('mCancel').hidden=false; mineMsg(''); $('mName').focus(); }
+  if (del){ const m=mine.find(x=>x.id===del.dataset.md); if (!m || !confirm(`Supprimer « ${m.name} » de vos stations ?`)) return;
+    mine=mine.filter(x=>x!==m); store.set('mine',mine);
+    const i=STATIONS.findIndex(s=>s.id===m.id); if (i>=0) STATIONS.splice(i,1);
+    if (favs[m.id]){ delete favs[m.id]; store.set('favs',favs); }
+    recent=recent.filter(x=>x.id!==m.id); store.set('recent',recent);
+    if (editing===m.id) resetForm();
+    mineMsg(`« ${m.name} » a été supprimée.`); drawMine(); renderTabs(); render(); }
+});
+
+// Installable app
+let instEvt = null;
+const standalone = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone===true;
+function instUI(){
+  const b=$('instBtn'), m=$('instMsg');
+  $('instSide').hidden = !instEvt || standalone();
+  b.hidden = !instEvt || standalone();
+  m.textContent = standalone() ? 'InterRadios est installée sur cet appareil.'
+    : instEvt ? 'Installez InterRadios : elle s’ouvre dans sa propre fenêtre, avec son icône, comme une application.'
+    : IOS ? 'Sur iPhone et iPad : ouvrez ce site dans Safari, touchez le bouton Partager, puis « Sur l’écran d’accueil ».'
+    : 'Pour installer InterRadios, utilisez le menu du navigateur : « Installer InterRadios » ou « Ajouter à l’écran d’accueil ».';
+}
+async function install(){ if (!instEvt) return; instEvt.prompt(); try{ await instEvt.userChoice; }catch{} instEvt=null; instUI(); }
+addEventListener('beforeinstallprompt',e=>{ e.preventDefault(); instEvt=e; instUI(); });
+addEventListener('appinstalled',()=>{ instEvt=null; instUI(); });
+$('instBtn').onclick=$('instSide').onclick=install;
+instUI();
+if ('serviceWorker' in navigator && isSecureContext) navigator.serviceWorker.register('sw.js').catch(()=>{});
+
 const last = fresh(store.get('last',null));
 if (last){ show(last); $('npState').textContent=$('miniState').textContent='Dernière écoute · touchez lecture'; }
 if (tab==='explore') loadExplore();

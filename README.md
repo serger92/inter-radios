@@ -1,6 +1,6 @@
 # InterRadios
 
-Webapp pour écouter en direct les radios françaises, européennes et américaines, dans un seul fichier HTML, sans installation ni compte.
+Webapp pour écouter en direct les radios françaises, européennes et américaines, sans compte. Elle tient dans un seul fichier HTML et peut s'installer comme une application sur téléphone et ordinateur.
 
 **▶ En ligne : https://serger92.github.io/inter-radios**
 
@@ -15,6 +15,9 @@ Interface « Aurora glass » : fond sombre avec des halos qui prennent la couleu
   - **Classique & jazz** : Radio Classique, TSF Jazz, webradios France Musique
   - **Europe** : 73 stations dans 33 pays (Allemagne, Belgique, Suisse, Royaume-Uni, Espagne, Italie, Pays-Bas, pays nordiques, Europe centrale et de l'Est…), avec un filtre par pays
   - **USA** : KEXP, KCRW, WNYC, WQXR, KQED, WBUR, WFMU, The Current, KUTX, WWOZ, WBGO, KJazz, KUSC, Radio Paradise et 6 chaînes SomaFM
+- **Application installable** : sur Chrome, Edge ou Android, un bouton d'installation apparaît à côté du logo et dans les Réglages. Sur iPhone et iPad, passez par Safari, bouton Partager, puis « Sur l'écran d'accueil ». L'app s'ouvre alors dans sa propre fenêtre, avec son icône, et son interface reste disponible hors connexion.
+- **Écoutées récemment** : une rangée en haut de « Toutes les stations » avec vos 8 dernières radios, pour les relancer en un clic. Le bouton « Effacer » la vide.
+- **Mes stations** : ajoutez une radio absente de la liste dans les Réglages, avec son nom, l'adresse de son flux, son pays, son genre et son site web. Le bouton « Tester le flux » la lance avant l'enregistrement. Vos stations ont leur onglet, se modifient et se suppriment, et restent dans votre navigateur.
 - **Logos des stations** : le logo de chaque radio est cherché dans l'annuaire radio-browser.info, seulement pour les stations affichées à l'écran, puis gardé 30 jours dans le navigateur. À défaut, l'app utilise l'icône du site web de la station (service d'icônes de Google), sinon les initiales.
 - **Site web de chaque station** : une icône globe sur chaque tuile (au survol sur ordinateur) et un lien sous le nom de la station en cours.
 - **Explorer** : environ 200 radios du pays choisi (France, États-Unis ou l'un des pays européens) de l'annuaire libre [radio-browser.info](https://www.radio-browser.info), triées par popularité, avec recherche par nom (radios locales comprises).
@@ -27,7 +30,7 @@ Interface « Aurora glass » : fond sombre avec des halos qui prennent la couleu
 - **Visuel d'amplitude** pendant l'écoute : un spectre qui suit le son et une pochette qui pulse au rythme du volume. Il réagit au vrai son quand la radio l'autorise (en-tête CORS), sinon une animation prend le relais. Sur iPhone et iPad, c'est toujours l'animation, pour garder la lecture écran verrouillé.
 - **Recherche** par nom, genre ou pays.
 - **Tri des radios** : ordre par défaut, nom de A à Z, de Z à A, par pays ou par genre. Les accents et majuscules sont ignorés, et le choix est mémorisé.
-- **Favoris**, volume et dernière station écoutée, conservés dans le navigateur.
+- **Favoris**, volume, stations récentes et dernière station écoutée, conservés dans le navigateur.
 - **Minuterie de mise en veille** : 15 min, 30 min, 1 h ou 1 h 30.
 - **Touches média** du clavier et contrôle depuis l'écran verrouillé du téléphone.
 - **Mobile** : catégories qui défilent horizontalement et mini-lecteur flottant en bas de l'écran.
@@ -48,11 +51,13 @@ Interface « Aurora glass » : fond sombre avec des halos qui prennent la couleu
 
 ## Publier sa propre copie
 
-1. Créez un dépôt GitHub public et ajoutez-y `index.html` à la racine.
+1. Créez un dépôt GitHub public et ajoutez-y, à la racine, `index.html`, `manifest.webmanifest`, `sw.js` et les icônes (`icon.svg`, `icon-192.png`, `icon-512.png`, `apple-touch-icon.png`). Seul `index.html` est indispensable : les autres fichiers servent à installer l'app.
 2. Allez dans **Settings → Pages**, choisissez **Deploy from a branch**, puis `main` et `/ (root)`.
 3. Après une ou deux minutes, le site est en ligne sur `https://<votre-compte>.github.io/<nom-du-depot>`.
 
 ## Ajouter ou corriger une station
+
+Pour vous seul, le plus simple est **Réglages → Mes stations**. Pour ajouter une station pour tout le monde, modifiez `index.html`.
 
 Les stations sont définies dans la liste `STATIONS`, au début du script de `index.html` :
 
@@ -85,6 +90,8 @@ Leur site web se règle dans la liste `EU_SITE` (nom de la station → adresse).
 ## Limites
 
 - Les flux sont diffusés directement par les radios. Une station peut changer l'adresse de son flux : le secours automatique couvre la plupart des cas, sinon il faut corriger l'`url` dans la liste.
+- Mes stations, favoris et réglages restent dans le navigateur utilisé : ils ne se synchronisent pas entre appareils.
+- Une station ajoutée doit avoir un flux en `https` ; les listes `.m3u` et `.pls` ne sont pas acceptées, il faut l'adresse du flux qu'elles contiennent.
 - Pas de titre du morceau en cours : les flux ne donnent pas cette information au navigateur.
 
 ## Crédits
