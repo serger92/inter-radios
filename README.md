@@ -18,6 +18,9 @@ Interface « Aurora glass » : fond sombre avec des halos qui prennent la couleu
 - **Application installable** : sur Chrome, Edge ou Android, un bouton d'installation apparaît à côté du logo et dans les Réglages. Sur iPhone et iPad, passez par Safari, bouton Partager, puis « Sur l'écran d'accueil ». L'app s'ouvre alors dans sa propre fenêtre, avec son icône, et son interface reste disponible hors connexion.
 - **Écoutées récemment** : une rangée en haut de « Toutes les stations » avec vos 8 dernières radios, pour les relancer en un clic. Le bouton « Effacer » la vide.
 - **Mes stations** : ajoutez une radio absente de la liste dans les Réglages, avec son nom, l'adresse de son flux, son pays, son genre et son site web. Le bouton « Tester le flux » la lance avant l'enregistrement. Vos stations ont leur onglet, se modifient et se suppriment, et restent dans votre navigateur.
+- **Titre en cours** : pour les radios qui publient cette information (Radio France avec FIP et ses webradios, France Inter, France Culture, France Musique, Mouv', franceinfo ; SomaFM ; Radio Paradise ; KEXP ; KCRW), le titre et l'artiste s'affichent sous le nom de la station, avec la pochette quand elle existe, ainsi que dans le mini-lecteur et sur l'écran verrouillé. Ils se mettent à jour toutes les 30 secondes environ. Si une radio refuse la demande, la ligne reste simplement masquée.
+- **Bouton Surprise** (ou touche S) : lance une radio au hasard parmi celles affichées, par exemple dans un pays du filtre Europe.
+- **Français ou anglais** : choix de la langue dans les Réglages. L'interface, les noms de pays, les genres et les noms des thèmes sont traduits. Au premier passage, la langue suit celle du navigateur.
 - **Logos des stations** : le logo de chaque radio est cherché dans l'annuaire radio-browser.info, seulement pour les stations affichées à l'écran, puis gardé 30 jours dans le navigateur. À défaut, l'app utilise l'icône du site web de la station (service d'icônes de Google), sinon les initiales.
 - **Site web de chaque station** : une icône globe sur chaque tuile (au survol sur ordinateur) et un lien sous le nom de la station en cours.
 - **Explorer** : environ 200 radios du pays choisi (France, États-Unis ou l'un des pays européens) de l'annuaire libre [radio-browser.info](https://www.radio-browser.info), triées par popularité, avec recherche par nom (radios locales comprises).
@@ -43,6 +46,7 @@ Interface « Aurora glass » : fond sombre avec des halos qui prennent la couleu
 | ↑ / ↓ | Volume |
 | ← / → | Station précédente / suivante |
 | / | Aller à la recherche |
+| S | Radio surprise |
 
 ## Utilisation
 
@@ -92,7 +96,7 @@ Leur site web se règle dans la liste `EU_SITE` (nom de la station → adresse).
 - Les flux sont diffusés directement par les radios. Une station peut changer l'adresse de son flux : le secours automatique couvre la plupart des cas, sinon il faut corriger l'`url` dans la liste.
 - Mes stations, favoris et réglages restent dans le navigateur utilisé : ils ne se synchronisent pas entre appareils.
 - Une station ajoutée doit avoir un flux en `https` ; les listes `.m3u` et `.pls` ne sont pas acceptées, il faut l'adresse du flux qu'elles contiennent.
-- Pas de titre du morceau en cours : les flux ne donnent pas cette information au navigateur.
+- Titre en cours seulement pour les radios citées plus haut : les autres flux ne donnent pas cette information au navigateur. Ces services peuvent aussi changer de format ou bloquer les demandes ; la ligne disparaît alors sans gêner l'écoute.
 
 ## Crédits
 

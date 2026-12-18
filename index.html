@@ -214,6 +214,16 @@ input[type=color]:disabled{opacity:.35;cursor:not-allowed}
 .myit button:hover{background:var(--glass2);color:var(--ink)}
 .myit button svg{width:18px;height:18px}
 @media(max-width:560px){.f2{grid-template-columns:1fr}}
+.surp{display:inline-flex;align-items:center;gap:7px;height:40px;padding:0 14px;border:1px solid var(--line);border-radius:12px;background:var(--glass);color:var(--mute);font-size:14px;font-weight:500;transition:color .2s,background .2s}
+.surp:hover{color:var(--ink);background:var(--glass2)}
+.surp svg{width:18px;height:18px;transition:transform .4s}
+.surp:hover svg{transform:rotate(90deg)}
+.track{display:flex;align-items:center;gap:8px;margin-top:8px;font-size:15px;color:var(--ink);max-width:100%}
+.track[hidden]{display:none}
+.track img{width:34px;height:34px;border-radius:8px;object-fit:cover;flex:none;background:var(--glass2)}
+.track svg{width:16px;height:16px;flex:none;color:var(--st)}
+.track span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.track b{font-weight:600}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .tip{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);opacity:0;padding:10px 16px;border-radius:99px;background:var(--panel);border:1px solid var(--line);font-size:14px;z-index:9;transition:.25s;pointer-events:none}
 .tip.show{opacity:1;transform:translate(-50%,0)}
@@ -242,6 +252,7 @@ input[type=color]:disabled{opacity:.35;cursor:not-allowed}
   .grid{grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}
   .hf,.hs{opacity:1}
   .site{grid-column:2;margin-top:2px;font-size:13px;justify-self:start}
+  .track{grid-column:1/-1;margin-top:0;font-size:14px}
   .mini{display:flex;position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:5;align-items:center;gap:12px;padding:10px 10px 10px 12px;border-radius:20px;background:color-mix(in srgb,var(--panel) 85%,transparent);border:1px solid var(--line);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);transform:translateY(140%);transition:transform .3s}
   .mini.show{transform:none}
   .mini .logo{width:44px;height:44px}
@@ -259,11 +270,11 @@ input[type=color]:disabled{opacity:.35;cursor:not-allowed}
 <div class="aurora" aria-hidden="true"><i class="a1"></i><i class="a2"></i><i class="a3"></i></div>
 <div class="app" id="app">
   <aside>
-    <div class="brand"><i></i>InterRadios<button class="inst" id="instSide" hidden aria-label="Installer l’application" title="Installer l’application"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></button><button class="gear" id="gear" aria-label="Réglages" title="Réglages" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button></div>
+    <div class="brand"><i></i>InterRadios<button class="inst" id="instSide" hidden aria-label="Installer l’application" title="Installer l’application" data-ia="aria-label:install,title:install"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></button><button class="gear" id="gear" aria-label="Réglages" title="Réglages" aria-haspopup="dialog" data-ia="aria-label:settings,title:settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button></div>
     <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
-      <input id="q" type="search" placeholder="Rechercher une radio…" aria-label="Rechercher une radio" autocomplete="off"></label>
-    <nav id="tabs" aria-label="Catégories"></nav>
-    <div class="side-foot"><div id="clock"></div>Espace : lecture/pause · ↑ ↓ volume · ← → changer de station<br><br>Annuaire Explorer et secours des flux : <a href="https://www.radio-browser.info" target="_blank" rel="noopener">radio-browser.info</a></div>
+      <input id="q" type="search" placeholder="Rechercher une radio…" aria-label="Rechercher une radio" autocomplete="off" data-ia="placeholder:searchPh,aria-label:searchL"></label>
+    <nav id="tabs" aria-label="Catégories" data-ia="aria-label:categories"></nav>
+    <div class="side-foot"><div id="clock"></div><span data-i="help">Espace : lecture/pause · ↑ ↓ volume · ← → changer de station · S : radio surprise</span><br><br><span data-i="dirCredit">Annuaire Explorer et secours des flux :</span> <a href="https://www.radio-browser.info" target="_blank" rel="noopener">radio-browser.info</a></div>
   </aside>
 
   <main>
@@ -274,84 +285,88 @@ input[type=color]:disabled{opacity:.35;cursor:not-allowed}
         <h1 id="npName">Choisissez une radio</h1>
         <div class="sub" id="npGenre">Plus de 130 stations en France, en Europe et aux États-Unis</div>
         <a class="site" id="npSite" target="_blank" rel="noopener" hidden></a>
+        <div class="track" id="npTrack" hidden></div>
         <canvas class="viz" id="viz" aria-hidden="true"></canvas>
         <div class="ctrls">
-          <button class="cb" id="prev" aria-label="Station précédente"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 5h2v14H6zM20 5v14L9 12z"/></svg></button>
+          <button class="cb" id="prev" aria-label="Station précédente" data-ia="aria-label:prevSt"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 5h2v14H6zM20 5v14L9 12z"/></svg></button>
           <button class="cb play" id="play" aria-label="Lecture"></button>
-          <button class="cb" id="next" aria-label="Station suivante"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 5h2v14h-2zM4 5v14l11-7z"/></svg></button>
+          <button class="cb" id="next" aria-label="Station suivante" data-ia="aria-label:nextSt"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 5h2v14h-2zM4 5v14l11-7z"/></svg></button>
           <button class="cb fav" id="npFav" aria-label="Ajouter aux favoris" aria-pressed="false"></button>
-          <div class="vol"><button class="cb" id="mute" aria-label="Couper le son"></button><input id="vol" type="range" min="0" max="1" step="0.01" value="0.8" aria-label="Volume"></div>
-          <select id="sleep" aria-label="Minuterie de mise en veille">
-            <option value="0">Veille</option><option value="15">Veille 15 min</option><option value="30">Veille 30 min</option><option value="60">Veille 1 h</option><option value="90">Veille 1 h 30</option>
+          <div class="vol"><button class="cb" id="mute" aria-label="Couper le son" data-ia="aria-label:mute"></button><input id="vol" type="range" min="0" max="1" step="0.01" value="0.8" aria-label="Volume"></div>
+          <select id="sleep" aria-label="Minuterie de mise en veille" data-ia="aria-label:sleepL">
+            <option value="0" data-i="sleep0">Veille</option><option value="15" data-i="sleep15">Veille 15 min</option><option value="30" data-i="sleep30">Veille 30 min</option><option value="60" data-i="sleep60">Veille 1 h</option><option value="90" data-i="sleep90">Veille 1 h 30</option>
           </select>
         </div>
       </div>
     </section>
 
     <section>
-      <div class="head"><h2 id="title">Toutes les stations</h2><label class="cc" id="cc" hidden><span class="fi" id="ccFlag"></span><select id="ccSel" aria-label="Pays de l’annuaire"></select></label><span id="info"></span><label class="sort"><span class="vh">Trier les radios</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4v16M3 16l4 4 4-4M17 20V4M13 8l4-4 4 4"/></svg><select id="sort"><option value="def">Ordre par défaut</option><option value="az">Nom de A à Z</option><option value="za">Nom de Z à A</option><option value="cc">Par pays</option><option value="genre">Par genre</option></select></label></div>
-      <div class="recent" id="recent" hidden><div class="rh"><span>Écoutées récemment</span><button id="recClear">Effacer</button></div><div class="rl" id="recList"></div></div>
-      <div class="ccf" id="ccf" role="group" aria-label="Filtrer par pays" hidden></div>
+      <div class="head"><h2 id="title">Toutes les stations</h2><label class="cc" id="cc" hidden><span class="fi" id="ccFlag"></span><select id="ccSel" aria-label="Pays de l’annuaire" data-ia="aria-label:dirCountry"></select></label><span id="info"></span><button class="surp" id="surprise" title="Une radio au hasard (touche S)" data-ia="title:surpriseL"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8" cy="8" r="1.3" fill="currentColor"/><circle cx="16" cy="16" r="1.3" fill="currentColor"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/><circle cx="16" cy="8" r="1.3" fill="currentColor"/><circle cx="8" cy="16" r="1.3" fill="currentColor"/></svg><span data-i="surprise">Surprise</span></button><label class="sort"><span class="vh" data-i="sortL">Trier les radios</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4v16M3 16l4 4 4-4M17 20V4M13 8l4-4 4 4"/></svg><select id="sort"><option value="def" data-i="sortDef">Ordre par défaut</option><option value="az" data-i="sortAz">Nom de A à Z</option><option value="za" data-i="sortZa">Nom de Z à A</option><option value="cc" data-i="sortCc">Par pays</option><option value="genre" data-i="sortGenre">Par genre</option></select></label></div>
+      <div class="recent" id="recent" hidden><div class="rh"><span data-i="recent">Écoutées récemment</span><button id="recClear" data-i="clear">Effacer</button></div><div class="rl" id="recList"></div></div>
+      <div class="ccf" id="ccf" role="group" aria-label="Filtrer par pays" data-ia="aria-label:filterCc" hidden></div>
       <div class="grid" id="grid"></div>
     </section>
   </main>
 </div>
 
 <dialog class="set" id="settings" aria-labelledby="setTitle">
-  <header><h2 id="setTitle">Réglages</h2><button class="x" id="setClose" aria-label="Fermer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></header>
-  <h3>Thèmes sombres <small>10</small></h3>
-  <div class="skins" id="skDark" role="group" aria-label="Thèmes sombres"></div>
-  <h3>Thèmes clairs <small>10</small></h3>
-  <div class="skins" id="skLight" role="group" aria-label="Thèmes clairs"></div>
+  <header><h2 id="setTitle" data-i="settings">Réglages</h2><button class="x" id="setClose" aria-label="Fermer" data-ia="aria-label:close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></header>
+  <h3>Langue · Language</h3>
+  <div class="pane"><div class="row"><span data-i="language">Langue de l’interface</span><div class="seg" id="langSeg" role="group" aria-label="Langue · Language"><button data-l="fr" lang="fr">Français</button><button data-l="en" lang="en">English</button></div></div></div>
 
-  <h3>Personnaliser le thème</h3>
+  <h3><span data-i="darkThemes">Thèmes sombres</span> <small>10</small></h3>
+  <div class="skins" id="skDark" role="group" aria-label="Thèmes sombres" data-ia="aria-label:darkThemes"></div>
+  <h3><span data-i="lightThemes">Thèmes clairs</span> <small>10</small></h3>
+  <div class="skins" id="skLight" role="group" aria-label="Thèmes clairs" data-ia="aria-label:lightThemes"></div>
+
+  <h3 data-i="customTheme">Personnaliser le thème</h3>
   <div class="pane" id="cust">
-    <p class="msg">Partez du thème en cours et ajustez-le : le résultat devient votre thème « Personnalisé ».</p>
-    <div class="row"><span>Mode</span><div class="seg" role="group" aria-label="Mode"><button data-m="dark">Sombre</button><button data-m="light">Clair</button></div></div>
-    <div class="row"><label for="cBg">Couleur de fond</label><input type="color" id="cBg"></div>
-    <div class="row"><label for="cH1">Halo principal</label><input type="color" id="cH1"></div>
-    <label class="chk"><input type="checkbox" id="cFollow"> Le halo principal prend la couleur de la station en cours</label>
-    <div class="row"><label for="cH2">Halo secondaire</label><input type="color" id="cH2"></div>
-    <div class="row"><label for="cH3">Troisième halo</label><input type="color" id="cH3"></div>
-    <div class="row"><label for="cAo">Intensité des halos</label><input type="range" id="cAo" min="0" max="100" step="1"></div>
+    <p class="msg" data-i="customHelp">Partez du thème en cours et ajustez-le : le résultat devient votre thème « Personnalisé ».</p>
+    <div class="row"><span>Mode</span><div class="seg" role="group" aria-label="Mode"><button data-m="dark" data-i="dark">Sombre</button><button data-m="light" data-i="light">Clair</button></div></div>
+    <div class="row"><label for="cBg" data-i="bgColour">Couleur de fond</label><input type="color" id="cBg"></div>
+    <div class="row"><label for="cH1" data-i="halo1">Halo principal</label><input type="color" id="cH1"></div>
+    <label class="chk"><input type="checkbox" id="cFollow"> <span data-i="follow">Le halo principal prend la couleur de la station en cours</span></label>
+    <div class="row"><label for="cH2" data-i="halo2">Halo secondaire</label><input type="color" id="cH2"></div>
+    <div class="row"><label for="cH3" data-i="halo3">Troisième halo</label><input type="color" id="cH3"></div>
+    <div class="row"><label for="cAo" data-i="haloInt">Intensité des halos</label><input type="range" id="cAo" min="0" max="100" step="1"></div>
   </div>
 
-  <h3>Image de fond</h3>
+  <h3 data-i="bgImage">Image de fond</h3>
   <div class="pane">
-    <div class="bgprev" id="bgPrev">Aucune image. Importez une photo ou déposez-la ici.</div>
+    <div class="bgprev" id="bgPrev"><span data-i="bgNone">Aucune image. Importez une photo ou déposez-la ici.</span></div>
     <div class="btns">
-      <label class="btn main" for="bgFile">Importer une image</label>
+      <label class="btn main" for="bgFile" data-i="bgImport">Importer une image</label>
       <input type="file" id="bgFile" accept="image/*" class="vh">
-      <button class="btn" id="bgRemove" disabled>Retirer l’image</button>
+      <button class="btn" id="bgRemove" disabled data-i="bgRemove">Retirer l’image</button>
     </div>
-    <div class="row"><label for="bgDim">Voile de couleur sur l’image</label><input type="range" id="bgDim" min="0" max="90" step="1"></div>
-    <div class="row"><label for="bgBlur">Flou de l’image</label><input type="range" id="bgBlur" min="0" max="30" step="1"></div>
+    <div class="row"><label for="bgDim" data-i="bgDim">Voile de couleur sur l’image</label><input type="range" id="bgDim" min="0" max="90" step="1"></div>
+    <div class="row"><label for="bgBlur" data-i="bgBlur">Flou de l’image</label><input type="range" id="bgBlur" min="0" max="30" step="1"></div>
     <p class="msg" id="bgMsg" role="status"></p>
   </div>
 
-  <h3 id="mineTitle">Mes stations</h3>
+  <h3 id="mineTitle" data-i="tab_mine">Mes stations</h3>
   <div class="pane">
-    <p class="msg">Ajoutez une radio absente de la liste avec l’adresse de son flux audio. Elle apparaît dans l’onglet « Mes stations ».</p>
+    <p class="msg" data-i="mineHelp">Ajoutez une radio absente de la liste avec l’adresse de son flux audio. Elle apparaît dans l’onglet « Mes stations ».</p>
     <form id="mineForm" novalidate>
       <div class="pane" style="margin:0;padding:0;border:0;background:none">
-        <label class="fld">Nom de la radio<input id="mName" maxlength="60" required placeholder="Ex. : Radio Campus Paris"></label>
-        <label class="fld">Adresse du flux<input id="mUrl" type="url" inputmode="url" required placeholder="https://…/stream.mp3" spellcheck="false"></label>
+        <label class="fld"><span data-i="mName">Nom de la radio</span><input id="mName" maxlength="60" required placeholder="Ex. : Radio Campus Paris" data-ia="placeholder:mNamePh"></label>
+        <label class="fld"><span data-i="mUrl">Adresse du flux</span><input id="mUrl" type="url" inputmode="url" required placeholder="https://…/stream.mp3" spellcheck="false"></label>
         <div class="f2">
-          <label class="fld">Pays<select id="mCc"></select></label>
-          <label class="fld">Genre<input id="mGenre" maxlength="40" placeholder="Ex. : Indé, électro"></label>
+          <label class="fld"><span data-i="country">Pays</span><select id="mCc"></select></label>
+          <label class="fld"><span>Genre</span><input id="mGenre" maxlength="40" placeholder="Ex. : Indé, électro" data-ia="placeholder:mGenrePh"></label>
         </div>
-        <label class="fld">Site web (facultatif)<input id="mSite" type="url" inputmode="url" placeholder="https://…" spellcheck="false"></label>
-        <div class="btns"><button class="btn main" id="mSave" type="submit">Ajouter la station</button><button class="btn" id="mTest" type="button">Tester le flux</button><button class="btn" id="mCancel" type="button" hidden>Annuler</button></div>
+        <label class="fld"><span data-i="mSite">Site web (facultatif)</span><input id="mSite" type="url" inputmode="url" placeholder="https://…" spellcheck="false"></label>
+        <div class="btns"><button class="btn main" id="mSave" type="submit" data-i="mAdd">Ajouter la station</button><button class="btn" id="mTest" type="button" data-i="mTest">Tester le flux</button><button class="btn" id="mCancel" type="button" hidden data-i="cancel">Annuler</button></div>
         <p class="msg" id="mMsg" role="status"></p>
       </div>
     </form>
     <div class="mylist" id="mineList"></div>
   </div>
 
-  <h3>Application</h3>
+  <h3 data-i="app">Application</h3>
   <div class="pane">
     <p class="msg" id="instMsg"></p>
-    <div class="btns"><button class="btn main" id="instBtn" hidden>Installer InterRadios</button></div>
+    <div class="btns"><button class="btn main" id="instBtn" hidden data-i="installBtn">Installer InterRadios</button></div>
   </div>
   <footer></footer>
 </dialog>
@@ -360,7 +375,7 @@ input[type=color]:disabled{opacity:.35;cursor:not-allowed}
   <span class="logo" id="miniLogo">FR</span>
   <div class="t"><b id="miniName">—</b><small id="miniState"></small></div>
   <button class="cb play" id="miniPlay" aria-label="Lecture"></button>
-  <button class="cb" id="miniNext" aria-label="Station suivante"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 5h2v14h-2zM4 5v14l11-7z"/></svg></button>
+  <button class="cb" id="miniNext" aria-label="Station suivante" data-ia="aria-label:nextSt"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 5h2v14h-2zM4 5v14l11-7z"/></svg></button>
 </div>
 
 <script>
@@ -458,6 +473,80 @@ const esc = s => String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>
 const store = {get(k,d){try{return JSON.parse(localStorage.getItem('radiofr:'+k))??d}catch{return d}},set(k,v){try{localStorage.setItem('radiofr:'+k,JSON.stringify(v))}catch{}}};
 const initials = n => { const w = n.replace(/[^\p{L}\p{N} &]/gu,'').split(/\s+/).filter(x=>x&&x!=='&'); if (!w.length) return '♪'; if (w.length===1) return (w[0].length<=5?w[0]:w[0].slice(0,2)).toUpperCase(); return w.slice(0,3).map(x=>/^\d/.test(x)?x:x[0]).join('').toUpperCase(); };
 const lab = s => s.ab || initials(s.name);
+// ---- Languages: French and English ----
+const L = {
+  install:['Installer l’application','Install the app'], settings:['Réglages','Settings'],
+  searchPh:['Rechercher une radio…','Search for a station…'], searchL:['Rechercher une radio','Search for a station'], categories:['Catégories','Categories'],
+  help:['Espace : lecture/pause · ↑ ↓ volume · ← → changer de station · S : radio surprise','Space: play/pause · ↑ ↓ volume · ← → change station · S: surprise station'],
+  dirCredit:['Annuaire Explorer et secours des flux :','Explore directory and stream fallback:'],
+  choose:['Choisissez une radio','Choose a station'], tagline:['Plus de 130 stations en France, en Europe et aux États-Unis','Over 130 stations from France, Europe and the United States'],
+  prevSt:['Station précédente','Previous station'], nextSt:['Station suivante','Next station'], mute:['Couper le son','Mute'],
+  sleepL:['Minuterie de mise en veille','Sleep timer'], sleep0:['Veille','Sleep'], sleep15:['Veille 15 min','Sleep 15 min'], sleep30:['Veille 30 min','Sleep 30 min'], sleep60:['Veille 1 h','Sleep 1 h'], sleep90:['Veille 1 h 30','Sleep 1 h 30'],
+  dirCountry:['Pays de l’annuaire','Directory country'], sortL:['Trier les radios','Sort stations'],
+  sortDef:['Ordre par défaut','Default order'], sortAz:['Nom de A à Z','Name A to Z'], sortZa:['Nom de Z à A','Name Z to A'], sortCc:['Par pays','By country'], sortGenre:['Par genre','By genre'],
+  surprise:['Surprise','Surprise'], surpriseL:['Une radio au hasard (touche S)','A random station (S key)'],
+  recent:['Écoutées récemment','Recently played'], clear:['Effacer','Clear'], filterCc:['Filtrer par pays','Filter by country'], close:['Fermer','Close'],
+  language:['Langue de l’interface','Interface language'], darkThemes:['Thèmes sombres','Dark themes'], lightThemes:['Thèmes clairs','Light themes'],
+  customTheme:['Personnaliser le thème','Customise the theme'],
+  customHelp:['Partez du thème en cours et ajustez-le : le résultat devient votre thème « Personnalisé ».','Start from the current theme and adjust it: the result becomes your “Custom” theme.'],
+  dark:['Sombre','Dark'], light:['Clair','Light'], bgColour:['Couleur de fond','Background colour'], halo1:['Halo principal','Main glow'],
+  follow:['Le halo principal prend la couleur de la station en cours','The main glow takes the colour of the current station'],
+  halo2:['Halo secondaire','Second glow'], halo3:['Troisième halo','Third glow'], haloInt:['Intensité des halos','Glow intensity'],
+  bgImage:['Image de fond','Background image'], bgNone:['Aucune image. Importez une photo ou déposez-la ici.','No image. Import a photo or drop it here.'],
+  bgImport:['Importer une image','Import an image'], bgRemove:['Retirer l’image','Remove the image'], bgDim:['Voile de couleur sur l’image','Colour veil over the image'], bgBlur:['Flou de l’image','Image blur'],
+  mineHelp:['Ajoutez une radio absente de la liste avec l’adresse de son flux audio. Elle apparaît dans l’onglet « Mes stations ».','Add a station missing from the list with the address of its audio stream. It appears in the “My stations” tab.'],
+  mName:['Nom de la radio','Station name'], mNamePh:['Ex. : Radio Campus Paris','e.g. Radio Campus Paris'], mUrl:['Adresse du flux','Stream address'], country:['Pays','Country'],
+  mGenrePh:['Ex. : Indé, électro','e.g. Indie, electronic'], mSite:['Site web (facultatif)','Website (optional)'],
+  mAdd:['Ajouter la station','Add the station'], mSaveEdit:['Enregistrer','Save'], mTest:['Tester le flux','Test the stream'], cancel:['Annuler','Cancel'],
+  app:['Application','App'], installBtn:['Installer InterRadios','Install InterRadios'], play:['Lecture','Play'], pause:['Pause','Pause'],
+  tab_all:['Toutes les stations','All stations'], tab_fav:['Favoris','Favourites'], tab_mine:['Mes stations','My stations'], tab_info:['Info & talk','News & talk'],
+  tab_musique:['Musique','Music'], tab_fip:['FIP','FIP'], tab_jazz:['Classique & jazz','Classical & jazz'], tab_europe:['Europe','Europe'], tab_usa:['USA','USA'], tab_explore:['Explorer','Explore'],
+  emptyMine:['Vous n’avez pas encore ajouté de station.','You haven’t added a station yet.'], addStation:['Ajouter une station','Add a station'],
+  emptyFav:['Aucun favori pour l’instant. Touchez le cœur d’une radio pour l’ajouter ici.','No favourites yet. Tap a station’s heart to add it here.'],
+  loadingDir:['Chargement de l’annuaire…','Loading the directory…'], noneFound:['Aucune station trouvée.','No station found.'],
+  noMatch:['Aucune radio ne correspond. Essayez Explorer pour chercher dans tout l’annuaire.','No station matches. Try Explore to search the whole directory.'],
+  exploreInfo:[(n,q)=>`${n} radios${q?` pour « ${q} »`:' les plus écoutées'} · radio-browser.info`,(n,q)=>`${n} stations${q?` for “${q}”`:', most played'} · radio-browser.info`],
+  count:[n=>`${n} station${n>1?'s':''}`,n=>`${n} station${n===1?'':'s'}`],
+  dirDown:['Annuaire injoignable pour le moment','Directory unreachable right now'], allCountries:['Tous les pays','All countries'],
+  listen:[n=>`Écouter ${n}`,n=>`Listen to ${n}`], favAdd:['Ajouter aux favoris','Add to favourites'], favDel:['Retirer des favoris','Remove from favourites'],
+  siteOf:[n=>`Site web de ${n}`,n=>`${n} website`],
+  st_idle:['Rien en lecture','Nothing playing'], st_loading:['Connexion…','Connecting…'], st_playing:['En direct','Live'], st_paused:['En pause','Paused'], st_error:['Flux indisponible','Stream unavailable'],
+  buffering:['Mise en mémoire…','Buffering…'], findStream:['Recherche du flux…','Looking for the stream…'], findAlt:['Recherche d’un autre flux…','Trying another stream…'],
+  tapPlay:['Touchez lecture pour démarrer','Tap play to start'], lastPlayed:['Dernière écoute · touchez lecture','Last played · tap play'],
+  notImage:['Ce fichier n’est pas une image.','This file isn’t an image.'], preparing:['Préparation de l’image…','Preparing the image…'],
+  bgSaved:['Image appliquée et mémorisée.','Image applied and saved.'],
+  bgTooBig:['Image appliquée, mais trop lourde pour être mémorisée : elle disparaîtra si vous rechargez la page.','Image applied, but too large to be saved: it will disappear when you reload the page.'],
+  bgUnreadable:['Impossible de lire cette image.','This image can’t be read.'], bgRemoved:['Image retirée.','Image removed.'],
+  errName:['Indiquez le nom de la radio.','Enter the station name.'], errUrl:['L’adresse du flux doit commencer par https://','The stream address must start with https://'],
+  errHttp:['Ce flux est en http : le navigateur bloque ce type d’adresse sur un site sécurisé. Cherchez la version https du flux.','This stream uses http: browsers block such addresses on a secure site. Look for the https version of the stream.'],
+  errPlaylist:['Ce lien est une liste de lecture (.m3u, .pls) : ouvrez-la et copiez l’adresse du flux qu’elle contient.','This link is a playlist (.m3u, .pls): open it and copy the stream address it contains.'],
+  errSite:['L’adresse du site web doit commencer par https://','The website address must start with https://'],
+  added:[n=>`« ${n} » a été ajoutée à Mes stations.`,n=>`“${n}” was added to My stations.`], edited:[n=>`« ${n} » a été modifiée.`,n=>`“${n}” was updated.`],
+  deleted:[n=>`« ${n} » a été supprimée.`,n=>`“${n}” was deleted.`], confirmDel:[n=>`Supprimer « ${n} » de vos stations ?`,n=>`Delete “${n}” from your stations?`],
+  testing:['Test en cours : le flux se lance dans le lecteur.','Testing: the stream starts in the player.'],
+  editOf:[n=>`Modifier ${n}`,n=>`Edit ${n}`], delOf:[n=>`Supprimer ${n}`,n=>`Delete ${n}`], editT:['Modifier','Edit'], delT:['Supprimer','Delete'],
+  installed:['InterRadios est installée sur cet appareil.','InterRadios is installed on this device.'],
+  canInstall:['Installez InterRadios : elle s’ouvre dans sa propre fenêtre, avec son icône, comme une application.','Install InterRadios: it opens in its own window, with its icon, like an app.'],
+  iosInstall:['Sur iPhone et iPad : ouvrez ce site dans Safari, touchez le bouton Partager, puis « Sur l’écran d’accueil ».','On iPhone and iPad: open this site in Safari, tap the Share button, then “Add to Home Screen”.'],
+  otherInstall:['Pour installer InterRadios, utilisez le menu du navigateur : « Installer InterRadios » ou « Ajouter à l’écran d’accueil ».','To install InterRadios, use the browser menu: “Install InterRadios” or “Add to Home Screen”.'],
+};
+const GENRE_EN = {'Années 60-80':'60s to 80s','Classique':'Classical','idées':'ideas','musique':'music','Culture':'Culture','classique':'classical','Dance':'Dance','électro':'electronic','Électro':'Electronic',
+  'Éclectique':'Eclectic','éclectique':'eclectic','Généraliste':'General','Généraliste public':'Public general','Grand mix':'Eclectic mix','Humour':'Comedy','Info':'News','Info en continu':'Rolling news',
+  'Info internationale':'World news','Locale (ex-France Bleu)':'Local (ex-France Bleu)','Londres':'London','Musique live':'Live music','Musiques du monde':'World music','Rock classique':'Classic rock',
+  'Voix douces':'Soft vocals','urbain':'urban','Économie':'Business','Webradio FIP':'FIP web radio','Webradio':'Web radio','Californie':'California','Ma station':'My station','Pop-rock':'Pop rock','talk':'talk','sport':'sport','culture':'culture','hacker':'hacker','spy':'spy'};
+const SKIN_EN = {minuit:'Midnight',soleil:'Sunset',lagon:'Lagoon',braise:'Embers',neon:'Neon',foret:'Forest',ardoise:'Slate',noir:'Pitch black',clair:'Light',papier:'Paper',peche:'Peach',menthe:'Mint',lavande:'Lavender',ciel:'Sky',sable:'Sand',glacier:'Glacier',blanc:'Pure white',custom:'Custom'};
+let lang = store.get('lang', /^fr\b/i.test(navigator.language||'fr') ? 'fr' : 'en'); if (lang!=='fr' && lang!=='en') lang='fr';
+const tr = (k,...a) => { const v = (L[k]||[k,k])[lang==='en'?1:0]; return typeof v==='function' ? v(...a) : v; };
+const gn = g => lang==='en' && g ? String(g).split(', ').map(x=>GENRE_EN[x]||x).join(', ') : (g||'');
+let regionEN = null; try{ regionEN = new Intl.DisplayNames(['en'],{type:'region'}); }catch{}
+const cn = cc => !cc ? '' : lang==='en' && regionEN ? (regionEN.of(cc)||COUNTRIES[cc]||cc) : (COUNTRIES[cc]||cc);
+const skinName = k => lang==='en' ? (SKIN_EN[k.id]||k.name) : k.name;
+function applyI18n(){
+  document.documentElement.lang = lang;
+  for (const el of document.querySelectorAll('[data-i]')) el.textContent = tr(el.dataset.i);
+  for (const el of document.querySelectorAll('[data-ia]')) for (const pr of el.dataset.ia.split(',')){ const [a,k] = pr.split(':'); el.setAttribute(a, tr(k)); }
+  for (const b of document.querySelectorAll('#langSeg [data-l]')) b.setAttribute('aria-pressed', b.dataset.l===lang);
+}
 const norm = s => (s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 // [cc, name, genre, colour, url ('' = found through radio-browser), search name]
 const EU_RAW = [
@@ -543,7 +632,7 @@ for (const [cc,name,genre,c,url,q] of EU_RAW) STATIONS.push({id:'eu-'+cc.toLower
 const ccOf = s => s.cc || 'FR';
 const fresh = s => (s && STATIONS.find(x=>x.id===s.id)) || s;
 const flag = cc => `<span class="fi fi-${esc(String(cc).toLowerCase())}" aria-hidden="true"></span>`;
-const EU_CCS = [...new Set(EU_RAW.map(r=>r[0]))].sort((a,b)=>COUNTRIES[a].localeCompare(COUNTRIES[b],'fr'));
+const EU_CCS = [...new Set(EU_RAW.map(r=>r[0]))];
 const hue = str => { let h=0; for(const ch of str) h=(h*31+ch.charCodeAt(0))%360; return `hsl(${h} 65% 45%)`; };
 // station colour used for glows: dark brand colours fall back to violet so the aurora stays visible
 // Stations added by the user, kept in this browser
@@ -571,6 +660,7 @@ let euCC = store.get('eucc',''); if (euCC && !EU_CCS.includes(euCC)) euCC='';
 const resolved = store.get('res',{});
 let tab = store.get('tab','all'), favs = store.get('favs',{}), explore = [], exploreQ = null;
 let list = [], cur = null, state = 'idle', sleepT = null, searchT = null;
+let nowT = 0, nowFor = null, track = null, nowFails = 0; // now-playing titles
 if (!TABS.some(t=>t[0]===tab)) tab='all';
 let vol = Math.min(1,Math.max(0,+store.get('vol',0.8)||0)), muted = false;
 // Web Audio analyser: real amplitude when the stream allows CORS; iOS keeps plain playback (lock-screen audio)
@@ -595,7 +685,7 @@ function newAudio(cors){
   const el = new Audio(); el.preload='none'; routed=false;
   if (cors && ensureCtx()){ el.crossOrigin='anonymous'; try{ actx.createMediaElementSource(el).connect(analyser); routed=true; }catch{ el.removeAttribute('crossorigin'); } }
   el.addEventListener('playing',()=>{ if (el!==audio) return; setState('playing'); if (cur && !cur.url && cur.id && !String(cur.id).startsWith('rb:') && resolved[cur.id]!==el._url){ resolved[cur.id]=el._url; store.set('res',resolved); } });
-  el.addEventListener('waiting',()=>el===audio&&state==='playing'&&setState('loading','Mise en mémoire…'));
+  el.addEventListener('waiting',()=>el===audio&&state==='playing'&&setState('loading',tr('buffering')));
   el.addEventListener('pause',()=>el===audio&&state!=='error'&&state!=='loading'&&setState('paused'));
   el.addEventListener('error',()=>{
     if (el!==audio || !el.getAttribute('src')) return;
@@ -650,7 +740,7 @@ function setStationColour(s){
 
 function counts(k){ return k==='all'?STATIONS.length:k==='fav'?Object.keys(favs).length:k==='explore'?'':STATIONS.filter(s=>s.cat===k).length; }
 function renderTabs(){
-  $('tabs').innerHTML = TABS.map(([k,l])=>`<button data-t="${k}" aria-pressed="${k===tab}">${l}<small>${counts(k)}</small></button>`).join('');
+  $('tabs').innerHTML = TABS.map(([k])=>`<button data-t="${k}" aria-pressed="${k===tab}">${esc(tr('tab_'+k))}<small>${counts(k)}</small></button>`).join('');
 }
 
 function visible(){
@@ -658,51 +748,52 @@ function visible(){
   if (tab==='explore') return sortList(explore);
   let l = tab==='all' ? STATIONS : tab==='fav' ? Object.values(favs).map(fresh) : STATIONS.filter(s=>s.cat===tab);
   if (tab==='europe' && euCC) l = l.filter(s=>s.cc===euCC);
-  if (q) l = l.filter(s=>norm(s.name+' '+s.genre+' '+(COUNTRIES[ccOf(s)]||'')).includes(q));
+  if (q) l = l.filter(s=>norm([s.name,s.genre,gn(s.genre),COUNTRIES[ccOf(s)],cn(ccOf(s))].join(' ')).includes(q));
   return sortList(l);
 }
 // Sorting: names compared the French way, ignoring accents and case ("Ö1" next to "O", "ici Paris" with the I)
-const coll = new Intl.Collator('fr',{sensitivity:'base',numeric:true,ignorePunctuation:true});
+const mkColl = () => new Intl.Collator(lang,{sensitivity:'base',numeric:true,ignorePunctuation:true});
+let coll = mkColl();
 function sortList(l){
   const byName = (a,b) => coll.compare(a.name,b.name);
   if (sortBy==='def') return l;
   const c = [...l];
   if (sortBy==='az') c.sort(byName);
   else if (sortBy==='za') c.sort((a,b)=>byName(b,a));
-  else if (sortBy==='cc') c.sort((a,b)=>coll.compare(COUNTRIES[ccOf(a)]||'',COUNTRIES[ccOf(b)]||'') || byName(a,b));
-  else if (sortBy==='genre') c.sort((a,b)=>coll.compare(a.genre||'',b.genre||'') || byName(a,b));
+  else if (sortBy==='cc') c.sort((a,b)=>coll.compare(cn(ccOf(a)),cn(ccOf(b))) || byName(a,b));
+  else if (sortBy==='genre') c.sort((a,b)=>coll.compare(gn(a.genre),gn(b.genre)) || byName(a,b));
   return c;
 }
 
 function drawRecent(){
   const r = recent.map(fresh), show = tab==='all' && !$('q').value.trim() && r.length > 0;
   $('recent').hidden = !show; if (!show) return;
-  $('recList').innerHTML = r.map((s,i)=>`<button data-r="${i}" class="${cur&&cur.id===s.id?'on':''}" style="--c:${esc(s.c)}" aria-label="Écouter ${esc(s.name)}"><span class="logo" style="color:${esc(s.ink||'#fff')}" aria-hidden="true">${logoInner(s)}</span><span class="txt"><b>${esc(s.name)}</b><small>${flag(ccOf(s))}${esc(COUNTRIES[ccOf(s)]||'')}</small></span></button>`).join('');
+  $('recList').innerHTML = r.map((s,i)=>`<button data-r="${i}" class="${cur&&cur.id===s.id?'on':''}" style="--c:${esc(s.c)}" aria-label="${esc(tr('listen',s.name))}"><span class="logo" style="color:${esc(s.ink||'#fff')}" aria-hidden="true">${logoInner(s)}</span><span class="txt"><b>${esc(s.name)}</b><small>${flag(ccOf(s))}${esc(cn(ccOf(s)))}</small></span></button>`).join('');
 }
 function render(){
   logoIO.disconnect();
   list = visible();
-  $('title').textContent = TABS.find(t=>t[0]===tab)[1];
+  $('title').textContent = tr('tab_'+tab);
   $('cc').hidden = tab!=='explore';
   $('ccSel').value = exCC; $('ccFlag').className = 'fi fi-'+exCC.toLowerCase();
   $('ccf').hidden = tab!=='europe';
   drawRecent();
-  if (tab==='europe') $('ccf').innerHTML = `<button data-e="" aria-pressed="${!euCC}">Tous les pays <small>${EU_RAW.length}</small></button>` +
-    EU_CCS.map(cc=>`<button data-e="${cc}" aria-pressed="${cc===euCC}">${flag(cc)}${esc(COUNTRIES[cc])} <small>${EU_RAW.filter(r=>r[0]===cc).length}</small></button>`).join('');
+  if (tab==='europe') $('ccf').innerHTML = `<button data-e="" aria-pressed="${!euCC}">${esc(tr('allCountries'))} <small>${EU_RAW.length}</small></button>` +
+    [...EU_CCS].sort((a,b)=>coll.compare(cn(a),cn(b))).map(cc=>`<button data-e="${cc}" aria-pressed="${cc===euCC}">${flag(cc)}${esc(cn(cc))} <small>${EU_RAW.filter(r=>r[0]===cc).length}</small></button>`).join('');
   const g = $('grid');
   if (!list.length){
-    g.innerHTML = `<div class="empty">${tab==='mine' && !$('q').value ? 'Vous n’avez pas encore ajouté de station.<br><button class="btn main" id="addMine">Ajouter une station</button>' : tab==='fav' && !$('q').value ? 'Aucun favori pour l’instant. Touchez le cœur d’une radio pour l’ajouter ici.' : tab==='explore' ? (exploreQ===null?'Chargement de l’annuaire…':'Aucune station trouvée.') : 'Aucune radio ne correspond. Essayez Explorer pour chercher dans tout l’annuaire.'}</div>`;
+    g.innerHTML = `<div class="empty">${tab==='mine' && !$('q').value ? esc(tr('emptyMine'))+`<br><button class="btn main" id="addMine">${esc(tr('addStation'))}</button>` : esc(tab==='fav' && !$('q').value ? tr('emptyFav') : tab==='explore' ? (exploreQ===null?tr('loadingDir'):tr('noneFound')) : tr('noMatch'))}</div>`;
   } else {
-    g.innerHTML = list.map((s,i)=>`<div class="cell"><button class="tile${cur&&cur.id===s.id?' on':''}" style="--c:${esc(s.c)}" data-i="${i}" aria-label="Écouter ${esc(s.name)}">
+    g.innerHTML = list.map((s,i)=>`<div class="cell"><button class="tile${cur&&cur.id===s.id?' on':''}" style="--c:${esc(s.c)}" data-i="${i}" aria-label="${esc(tr('listen',s.name))}">
       <span class="lw"><span class="logo" style="color:${esc(s.ink||'#fff')}" aria-hidden="true">${logoInner(s)}</span>${flag(ccOf(s))}</span>
-      <span class="txt"><b>${esc(s.name)}</b><small>${ccOf(s)==='FR'?'':esc(COUNTRIES[ccOf(s)]||'')+' · '}${esc(s.genre)}</small></span><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span></button>
-      <button class="hf" data-f="${i}" aria-pressed="${!!favs[s.id]}" aria-label="${favs[s.id]?'Retirer des':'Ajouter aux'} favoris">${favs[s.id]?ICON.heart:ICON.heartO}</button>${s.site?`<a class="hs" href="${esc(s.site)}" target="_blank" rel="noopener" aria-label="Site web de ${esc(s.name)}" title="${esc(host(s.site))}">${ICON.link}</a>`:''}</div>`).join('');
+      <span class="txt"><b>${esc(s.name)}</b><small>${ccOf(s)==='FR'?'':esc(cn(ccOf(s)))+' · '}${esc(gn(s.genre))}</small></span><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span></button>
+      <button class="hf" data-f="${i}" aria-pressed="${!!favs[s.id]}" aria-label="${esc(tr(favs[s.id]?'favDel':'favAdd'))}">${favs[s.id]?ICON.heart:ICON.heartO}</button>${s.site?`<a class="hs" href="${esc(s.site)}" target="_blank" rel="noopener" aria-label="${esc(tr('siteOf',s.name))}" title="${esc(host(s.site))}">${ICON.link}</a>`:''}</div>`).join('');
   }
   for (const t of g.querySelectorAll('.tile')) logoIO.observe(t);
   const n = list.length;
   $('info').textContent = tab==='explore'
-    ? (exploreQ===null ? '' : `${n} radios${exploreQ?` pour « ${exploreQ} »`:' les plus écoutées'} · radio-browser.info`)
-    : `${n} station${n>1?'s':''}`;
+    ? (exploreQ===null ? '' : tr('exploreInfo',n,exploreQ))
+    : tr('count',n);
   favBtn();
 }
 
@@ -726,7 +817,7 @@ async function loadExplore(q=''){
   }catch{ explore=[]; }
   exploreQ = q;
   if (tab==='explore') render();
-  if (!explore.length && tab==='explore') $('info').textContent='Annuaire injoignable pour le moment';
+  if (!explore.length && tab==='explore') $('info').textContent=tr('dirDown');
 }
 
 async function findAlt(s){
@@ -737,7 +828,7 @@ async function findAlt(s){
   return [...new Set(urls)].filter(u=>u!==s.url && !(location.protocol==='https:' && u.startsWith('http:')));
 }
 
-const LABEL = {idle:'Rien en lecture',loading:'Connexion…',playing:'En direct',paused:'En pause',error:'Flux indisponible'};
+
 // Amplitude visual: real spectrum when the analyser has data, smooth simulation otherwise
 const viz = $('viz'), vctx = viz.getContext('2d'), bars = new Float32Array(96);
 const calm = matchMedia('(prefers-reduced-motion: reduce)');
@@ -774,25 +865,27 @@ const vizRO = new ResizeObserver(kick); vizRO.observe(viz);
 function setState(st,msg){
   state = st; kick();
   const ic = st==='loading' ? ICON.load : st==='playing' ? ICON.pause : ICON.play;
-  for (const b of [$('play'),$('miniPlay')]){ b.innerHTML = ic; b.setAttribute('aria-label', st==='playing'?'Pause':'Lecture'); }
+  for (const b of [$('play'),$('miniPlay')]){ b.innerHTML = ic; b.setAttribute('aria-label', tr(st==='playing'?'pause':'play')); }
   $('app').classList.toggle('playing', st==='playing');
-  $('npState').textContent = $('miniState').textContent = msg || LABEL[st];
+  $('npState').textContent = $('miniState').textContent = msg || tr('st_'+st);
+  if (st!=='playing' && st!=='loading') nowStop(); else nowStart();
+  nowUI();
   if ('mediaSession' in navigator) navigator.mediaSession.playbackState = st==='playing'?'playing':'paused';
 }
 function favBtn(){
   const on = !!(cur && favs[cur.id]);
   $('npFav').innerHTML = on?ICON.heart:ICON.heartO;
   $('npFav').setAttribute('aria-pressed',on);
-  $('npFav').setAttribute('aria-label',on?'Retirer des favoris':'Ajouter aux favoris');
+  $('npFav').setAttribute('aria-label',tr(on?'favDel':'favAdd'));
 }
 function show(s){
   cur = s;
   setStationColour(s);
   paint($('art'),s); paint($('miniLogo'),s);
   $('npName').textContent = $('miniName').textContent = s.name;
-  $('npGenre').innerHTML = flag(ccOf(s)) + esc((COUNTRIES[ccOf(s)]||'') + ' · ' + s.genre);
+  $('npGenre').innerHTML = flag(ccOf(s)) + esc(cn(ccOf(s)) + ' · ' + gn(s.genre));
   const site = $('npSite'); site.hidden = !s.site;
-  if (s.site){ site.href = s.site; site.innerHTML = ICON.link + esc(host(s.site)); site.setAttribute('aria-label','Site web de '+s.name); }
+  if (s.site){ site.href = s.site; site.innerHTML = ICON.link + esc(host(s.site)); site.setAttribute('aria-label',tr('siteOf',s.name)); }
   $('mini').classList.add('show');
 }
 
@@ -800,21 +893,21 @@ function play(s){
   show(s); s._alt = null;
   if (s.id!=='my-test'){ store.set('last',slim(s)); recent = [slim(s), ...recent.filter(x=>x.id!==s.id)].slice(0,8); store.set('recent',recent); }
   document.title = s.name + ' · InterRadios';
-  if ('mediaSession' in navigator) navigator.mediaSession.metadata = new MediaMetadata({title:s.name,artist:s.genre,album:'InterRadios'});
+  
   render();
   const u = s.url || resolved[s.id];
-  if (u) start(u); else { setState('loading','Recherche du flux…'); onFail(); }
+  if (u) start(u); else { setState('loading',tr('findStream')); onFail(); }
 }
 function start(url, cors = !noCors.has(url)){
   setState('loading');
   if (actx && actx.state==='suspended') actx.resume().catch(()=>{});
   const el = newAudio(cors); el._url = url; el.src = url;
-  el.play().catch(e=>{ if (e.name==='NotAllowedError') setState('paused','Touchez lecture pour démarrer'); });
+  el.play().catch(e=>{ if (e.name==='NotAllowedError') setState('paused',tr('tapPlay')); });
 }
 async function onFail(){
   if (!cur) return;
   try{
-    if (!cur._alt){ setState('loading','Recherche d’un autre flux…'); cur._alt = await findAlt(cur); }
+    if (!cur._alt){ setState('loading',tr('findAlt')); cur._alt = await findAlt(cur); }
     const u = cur._alt.shift();
     if (u) return start(u);
   }catch{}
@@ -848,7 +941,13 @@ $('grid').addEventListener('click',e=>{
   const s=list[+c.dataset.i];
   if (cur && cur.id===s.id && (state==='playing'||state==='loading')) toggle(); else play(s);
 });
-$('ccSel').innerHTML = ['FR','US',...Object.keys(COUNTRIES).filter(c=>c!=='FR'&&c!=='US').sort((a,b)=>COUNTRIES[a].localeCompare(COUNTRIES[b],'fr'))].map(c=>`<option value="${c}">${esc(COUNTRIES[c])}</option>`).join('');
+function fillCountries(){
+  const opts = first => [...first,...Object.keys(COUNTRIES).filter(c=>!first.includes(c)).sort((a,b)=>coll.compare(cn(a),cn(b)))].map(c=>`<option value="${c}">${esc(cn(c))}</option>`).join('');
+  const a = $('ccSel').value, b = $('mCc').value;
+  $('ccSel').innerHTML = opts(['FR','US']); $('mCc').innerHTML = opts(['FR']);
+  $('ccSel').value = a || exCC; $('mCc').value = b || 'FR';
+}
+fillCountries();
 $('sort').value = sortBy;
 $('sort').addEventListener('change',e=>{ sortBy=e.target.value; store.set('sort',sortBy); render(); });
 $('ccSel').addEventListener('change',e=>{ exCC=e.target.value; store.set('cc',exCC); loadExplore($('q').value.trim()); });
@@ -874,6 +973,7 @@ addEventListener('keydown',e=>{
   else if (e.key==='ArrowRight') step(1);
   else if (e.key==='ArrowLeft') step(-1);
   else if (e.key==='/'){ e.preventDefault(); $('q').focus(); }
+  else if ((e.key==='s'||e.key==='S') && !e.ctrlKey && !e.metaKey && !e.altKey) surprise();
 });
 if ('mediaSession' in navigator){
   const ms=navigator.mediaSession;
@@ -882,7 +982,7 @@ if ('mediaSession' in navigator){
   ms.setActionHandler('previoustrack',()=>step(-1));
   ms.setActionHandler('nexttrack',()=>step(1));
 }
-const tick=()=>{ $('clock').textContent=new Date().toLocaleString('fr-FR',{weekday:'long',day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'}); };
+const tick=()=>{ $('clock').textContent=new Date().toLocaleString(lang==='en'?'en-GB':'fr-FR',{weekday:'long',day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'}); };
 tick(); setInterval(tick,15000);
 
 renderTabs(); volUI(); setState('idle');
@@ -921,7 +1021,7 @@ function applySkin(k){
   drawSkins(); fillCustom();
 }
 function drawSkins(){
-  const card = t => `<button data-k="${t.id}" aria-pressed="${t.id===skin}"><i style="${swatch(t)}" aria-hidden="true"></i>${esc(t.name)}</button>`;
+  const card = t => `<button data-k="${t.id}" aria-pressed="${t.id===skin}"><i style="${swatch(t)}" aria-hidden="true"></i>${esc(skinName(t))}</button>`;
   $('skDark').innerHTML = SKINS.filter(t=>t.mode==='dark').map(card).join('') + (custom&&custom.mode==='dark'?card(custom):'');
   $('skLight').innerHTML = SKINS.filter(t=>t.mode==='light').map(card).join('') + (custom&&custom.mode==='light'?card(custom):'');
 }
@@ -961,8 +1061,8 @@ function applyBg(){
 }
 function loadImage(file){
   const msg = $('bgMsg');
-  if (!file || !/^image\//.test(file.type)){ msg.textContent = 'Ce fichier n’est pas une image.'; return; }
-  msg.textContent = 'Préparation de l’image…';
+  if (!file || !/^image\//.test(file.type)){ msg.textContent = tr('notImage'); return; }
+  msg.textContent = tr('preparing');
   const url = URL.createObjectURL(file), img = new Image();
   img.onload = () => {
     const k = Math.min(1, 1920/Math.max(img.naturalWidth, img.naturalHeight));
@@ -971,15 +1071,15 @@ function loadImage(file){
     let data = c.toDataURL('image/jpeg',.85);
     if (data.length > 3e6) data = c.toDataURL('image/jpeg',.6);
     bgData = data;
-    try{ localStorage.setItem('radiofr:bgimg', data); msg.textContent = 'Image appliquée et mémorisée.'; }
-    catch{ msg.textContent = 'Image appliquée, mais trop lourde pour être mémorisée : elle disparaîtra si vous rechargez la page.'; }
+    try{ localStorage.setItem('radiofr:bgimg', data); msg.textContent = tr('bgSaved'); }
+    catch{ msg.textContent = tr('bgTooBig'); }
     applyBg();
   };
-  img.onerror = () => { URL.revokeObjectURL(url); msg.textContent = 'Impossible de lire cette image.'; };
+  img.onerror = () => { URL.revokeObjectURL(url); msg.textContent = tr('bgUnreadable'); };
   img.src = url;
 }
 $('bgFile').addEventListener('change',e=>{ loadImage(e.target.files[0]); e.target.value=''; });
-$('bgRemove').onclick = () => { bgData = null; try{ localStorage.removeItem('radiofr:bgimg'); }catch{} $('bgMsg').textContent = 'Image retirée.'; applyBg(); };
+$('bgRemove').onclick = () => { bgData = null; try{ localStorage.removeItem('radiofr:bgimg'); }catch{} $('bgMsg').textContent = tr('bgRemoved'); applyBg(); };
 $('bgDim').addEventListener('input',e=>{ bg.dim=+e.target.value; store.set('bg',bg); applyBg(); });
 $('bgBlur').addEventListener('input',e=>{ bg.blur=+e.target.value; store.set('bg',bg); applyBg(); });
 const pv = $('bgPrev');
@@ -1002,46 +1102,45 @@ $('recClear').onclick=()=>{ recent=[]; store.set('recent',recent); drawRecent();
 const ICON_EDIT = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg>';
 const ICON_DEL = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>';
 let editing = null;
-$('mCc').innerHTML = ['FR',...Object.keys(COUNTRIES).filter(c=>c!=='FR').sort((a,b)=>COUNTRIES[a].localeCompare(COUNTRIES[b],'fr'))].map(c=>`<option value="${c}">${esc(COUNTRIES[c])}</option>`).join('');
 function drawMine(){
   $('mineList').innerHTML = mine.map(m=>{ const s=mineStation(m); return `<div class="myit"><span class="logo" style="--c:${esc(s.c)};background:${esc(s.c)}" aria-hidden="true">${logoInner(s)}</span>
-    <div class="t"><b>${esc(s.name)}</b><small>${esc(COUNTRIES[s.cc])} · ${esc(host(s.url))}</small></div>
-    <button data-me="${esc(m.id)}" aria-label="Modifier ${esc(s.name)}" title="Modifier">${ICON_EDIT}</button><button data-md="${esc(m.id)}" aria-label="Supprimer ${esc(s.name)}" title="Supprimer">${ICON_DEL}</button></div>`; }).join('');
+    <div class="t"><b>${esc(s.name)}</b><small>${esc(cn(s.cc))} · ${esc(host(s.url))}</small></div>
+    <button data-me="${esc(m.id)}" aria-label="${esc(tr('editOf',s.name))}" title="${esc(tr('editT'))}">${ICON_EDIT}</button><button data-md="${esc(m.id)}" aria-label="${esc(tr('delOf',s.name))}" title="${esc(tr('delT'))}">${ICON_DEL}</button></div>`; }).join('');
 }
 function mineMsg(t,err){ $('mMsg').textContent=t; $('mMsg').classList.toggle('err',!!err); }
 function readForm(){
   const name=$('mName').value.trim(), url=$('mUrl').value.trim(), site=$('mSite').value.trim();
   const isUrl = u => { try{ return /^https?:$/.test(new URL(u).protocol); }catch{ return false; } };
-  if (!name){ mineMsg('Indiquez le nom de la radio.',1); $('mName').focus(); return null; }
-  if (!isUrl(url)){ mineMsg('L’adresse du flux doit commencer par https://',1); $('mUrl').focus(); return null; }
-  if (location.protocol==='https:' && url.startsWith('http:')){ mineMsg('Ce flux est en http : le navigateur bloque ce type d’adresse sur un site sécurisé. Cherchez la version https du flux.',1); $('mUrl').focus(); return null; }
-  if (/\.(m3u8?|pls|asx|xspf)(\?|$)/i.test(url) && !/\.m3u8/i.test(url)){ mineMsg('Ce lien est une liste de lecture (.m3u, .pls) : ouvrez-la et copiez l’adresse du flux qu’elle contient.',1); $('mUrl').focus(); return null; }
-  if (site && !isUrl(site)){ mineMsg('L’adresse du site web doit commencer par https://',1); $('mSite').focus(); return null; }
+  if (!name){ mineMsg(tr('errName'),1); $('mName').focus(); return null; }
+  if (!isUrl(url)){ mineMsg(tr('errUrl'),1); $('mUrl').focus(); return null; }
+  if (location.protocol==='https:' && url.startsWith('http:')){ mineMsg(tr('errHttp'),1); $('mUrl').focus(); return null; }
+  if (/\.(m3u8?|pls|asx|xspf)(\?|$)/i.test(url) && !/\.m3u8/i.test(url)){ mineMsg(tr('errPlaylist'),1); $('mUrl').focus(); return null; }
+  if (site && !isUrl(site)){ mineMsg(tr('errSite'),1); $('mSite').focus(); return null; }
   return {name,url,cc:$('mCc').value,genre:$('mGenre').value.trim(),site};
 }
-function resetForm(){ editing=null; $('mineForm').reset(); $('mCc').value='FR'; $('mSave').textContent='Ajouter la station'; $('mCancel').hidden=true; }
+function resetForm(){ editing=null; $('mineForm').reset(); $('mCc').value='FR'; $('mSave').dataset.i='mAdd'; $('mSave').textContent=tr('mAdd'); $('mCancel').hidden=true; }
 $('mineForm').addEventListener('submit',e=>{
   e.preventDefault(); const f=readForm(); if (!f) return;
   let m;
-  if (editing){ m = mine.find(x=>x.id===editing); Object.assign(m,f); const i=STATIONS.findIndex(s=>s.id===m.id); if (i>=0) STATIONS[i]=mineStation(m); delete meta[m.id]; mineMsg(`« ${f.name} » a été modifiée.`); }
-  else { m = {id:'my-'+Date.now().toString(36),...f}; mine.push(m); STATIONS.push(mineStation(m)); mineMsg(`« ${f.name} » a été ajoutée à Mes stations.`); }
+  if (editing){ m = mine.find(x=>x.id===editing); Object.assign(m,f); const i=STATIONS.findIndex(s=>s.id===m.id); if (i>=0) STATIONS[i]=mineStation(m); delete meta[m.id]; mineMsg(tr('edited',f.name)); }
+  else { m = {id:'my-'+Date.now().toString(36),...f}; mine.push(m); STATIONS.push(mineStation(m)); mineMsg(tr('added',f.name)); }
   store.set('mine',mine); resetForm(); drawMine(); renderTabs(); render();
 });
-$('mTest').onclick=()=>{ const f=readForm(); if (!f) return; mineMsg('Test en cours : le flux se lance dans le lecteur.');
+$('mTest').onclick=()=>{ const f=readForm(); if (!f) return; mineMsg(tr('testing'));
   play({...mineStation({id:editing||'my-test',...f})}); };
 $('mCancel').onclick=()=>{ resetForm(); mineMsg(''); };
 $('mineList').addEventListener('click',e=>{
   const ed=e.target.closest('[data-me]'), del=e.target.closest('[data-md]');
   if (ed){ const m=mine.find(x=>x.id===ed.dataset.me); if (!m) return; editing=m.id;
     $('mName').value=m.name; $('mUrl').value=m.url; $('mCc').value=COUNTRIES[m.cc]?m.cc:'FR'; $('mGenre').value=m.genre||''; $('mSite').value=m.site||'';
-    $('mSave').textContent='Enregistrer'; $('mCancel').hidden=false; mineMsg(''); $('mName').focus(); }
-  if (del){ const m=mine.find(x=>x.id===del.dataset.md); if (!m || !confirm(`Supprimer « ${m.name} » de vos stations ?`)) return;
+    $('mSave').dataset.i='mSaveEdit'; $('mSave').textContent=tr('mSaveEdit'); $('mCancel').hidden=false; mineMsg(''); $('mName').focus(); }
+  if (del){ const m=mine.find(x=>x.id===del.dataset.md); if (!m || !confirm(tr('confirmDel',m.name))) return;
     mine=mine.filter(x=>x!==m); store.set('mine',mine);
     const i=STATIONS.findIndex(s=>s.id===m.id); if (i>=0) STATIONS.splice(i,1);
     if (favs[m.id]){ delete favs[m.id]; store.set('favs',favs); }
     recent=recent.filter(x=>x.id!==m.id); store.set('recent',recent);
     if (editing===m.id) resetForm();
-    mineMsg(`« ${m.name} » a été supprimée.`); drawMine(); renderTabs(); render(); }
+    mineMsg(tr('deleted',m.name)); drawMine(); renderTabs(); render(); }
 });
 
 // Installable app
@@ -1051,10 +1150,7 @@ function instUI(){
   const b=$('instBtn'), m=$('instMsg');
   $('instSide').hidden = !instEvt || standalone();
   b.hidden = !instEvt || standalone();
-  m.textContent = standalone() ? 'InterRadios est installée sur cet appareil.'
-    : instEvt ? 'Installez InterRadios : elle s’ouvre dans sa propre fenêtre, avec son icône, comme une application.'
-    : IOS ? 'Sur iPhone et iPad : ouvrez ce site dans Safari, touchez le bouton Partager, puis « Sur l’écran d’accueil ».'
-    : 'Pour installer InterRadios, utilisez le menu du navigateur : « Installer InterRadios » ou « Ajouter à l’écran d’accueil ».';
+  m.textContent = tr(standalone() ? 'installed' : instEvt ? 'canInstall' : IOS ? 'iosInstall' : 'otherInstall');
 }
 async function install(){ if (!instEvt) return; instEvt.prompt(); try{ await instEvt.userChoice; }catch{} instEvt=null; instUI(); }
 addEventListener('beforeinstallprompt',e=>{ e.preventDefault(); instEvt=e; instUI(); });
@@ -1063,8 +1159,87 @@ $('instBtn').onclick=$('instSide').onclick=install;
 instUI();
 if ('serviceWorker' in navigator && isSecureContext) navigator.serviceWorker.register('sw.js').catch(()=>{});
 
+// Surprise: a random station from what is on screen, never the one already playing
+function surprise(){
+  const pool = (list.length ? list : STATIONS).filter(s=>!cur || s.id!==cur.id);
+  if (!pool.length) return;
+  play(pool[Math.floor(Math.random()*pool.length)]);
+  $('surprise').animate && $('surprise').querySelector('svg').animate([{transform:'rotate(0)'},{transform:'rotate(360deg)'}],{duration:500,easing:'ease-out'});
+}
+$('surprise').onclick = surprise;
+
+// Now playing: only radios that publish their titles in a form a browser may read (Radio France, SomaFM, Radio Paradise, KEXP, KCRW).
+// If a radio refuses, the line simply stays hidden.
+const RFA = (st,wr) => ({url:`https://www.radiofrance.fr/api/v2.1/stations/${st}/live${wr?'/webradios/'+wr:''}`, parse:d=>{
+  const n = d && d.now; if (!n) return null;
+  const a = n.firstLine && n.firstLine.title, b = n.secondLine && n.secondLine.title;
+  const v = n.visuals && n.visuals.card && n.visuals.card.src || n.visual && n.visual.src || '';
+  return a || b ? {title:a||b, artist:a&&b?b:'', cover:v, next:d.delayToRefresh} : null; }});
+const SOMA = ch => ({url:`https://somafm.com/songs/${ch}.json`, parse:d=>{ const x = d && d.songs && d.songs[0]; return x ? {title:x.title, artist:x.artist} : null; }});
+const NP = {
+  inter:RFA('franceinter'), franceinfo:RFA('franceinfo'), culture:RFA('franceculture'), musique:RFA('francemusique'), mouv:RFA('mouv'), fip:RFA('fip'),
+  fipjazz:RFA('fip','fip_jazz'), fiprock:RFA('fip','fip_rock'), fipgroove:RFA('fip','fip_groove'), fipelectro:RFA('fip','fip_electro'), fipworld:RFA('fip','fip_world'),
+  fipreggae:RFA('fip','fip_reggae'), fipnouv:RFA('fip','fip_nouveautes'), fippop:RFA('fip','fip_pop'),
+  fmjazz:RFA('francemusique','francemusique_la_jazz'), fmbaroque:RFA('francemusique','francemusique_baroque'), fmcontemp:RFA('francemusique','francemusique_classique_plus'),
+  'us-soma-gs':SOMA('groovesalad'), 'us-soma-dz':SOMA('dronezone'), 'us-soma-ip':SOMA('indiepop'), 'us-soma-sa':SOMA('secretagent'), 'us-soma-lush':SOMA('lush'), 'us-soma-def':SOMA('defcon'),
+  'us-rp':{url:'https://api.radioparadise.com/api/now_playing?chan=0', parse:d=>d && d.title ? {title:d.title, artist:d.artist, cover:d.cover} : null},
+  'us-kexp':{url:'https://api.kexp.org/v2/plays/?format=json&limit=1', parse:d=>{ const x = d && d.results && d.results[0]; return x && x.play_type==='trackplay' && x.song ? {title:x.song, artist:x.artist, cover:x.thumbnail_uri||x.image_uri} : null; }},
+  'us-kcrw':{url:'https://tracklist-api.kcrw.com/Simulcast', parse:d=>d && d.title && d.artist && d.artist!=='[BREAK]' ? {title:d.title, artist:d.artist, cover:d.albumImage} : null},
+};
+const nowDead = new Set();
+const hs = u => /^https:\/\//.test(u||'') ? u : '';
+function nowStop(){ clearTimeout(nowT); nowT = 0; nowFor = null; if (track){ track = null; } }
+function nowStart(){
+  if (!cur || nowFor===cur.id || !NP[cur.id] || nowDead.has(cur.id)) { if (cur && nowFor!==cur.id) { nowStop(); } return; }
+  nowStop(); nowFor = cur.id; nowFails = 0; poll(cur.id);
+}
+async function poll(id){
+  const src = NP[id]; let wait = 30000;
+  try{
+    const r = await fetch(src.url, {headers:{Accept:'application/json'}, signal: AbortSignal.timeout ? AbortSignal.timeout(8000) : undefined});
+    if (!r.ok) throw 0;
+    const x = src.parse(await r.json());
+    if (nowFor!==id) return;
+    nowFails = 0;
+    track = x && x.title ? {title:String(x.title).trim(), artist:String(x.artist||'').trim(), cover:hs(x.cover)} : null;
+    if (x && x.next > 5000) wait = Math.min(120000, Math.max(15000, x.next + 2000));
+  }catch{
+    if (nowFor!==id) return;
+    if (++nowFails >= 2){ nowDead.add(id); track = null; nowFor = null; nowUI(); return; }
+  }
+  nowUI();
+  if (nowFor===id) nowT = setTimeout(()=>poll(id), wait);
+}
+function nowUI(){
+  const el = $('npTrack'), on = !!(track && cur && nowFor===cur.id && (state==='playing'||state==='loading'));
+  el.hidden = !on;
+  if (on){
+    const note = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 18V6l11-2v12" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/></svg>';
+    el.innerHTML = (track.cover ? `<img src="${esc(track.cover)}" alt="" referrerpolicy="no-referrer" onerror="this.remove()">` : note) + `<span><b>${esc(track.title)}</b>${track.artist?' · '+esc(track.artist):''}</span>`;
+    el.title = track.title + (track.artist ? ' · '+track.artist : '');
+    if (state==='playing') $('miniState').textContent = track.title + (track.artist ? ' · '+track.artist : '');
+  }
+  if ('mediaSession' in navigator && cur){
+    const art = on && track.cover ? [{src:track.cover, sizes:'512x512'}] : [];
+    try{ navigator.mediaSession.metadata = new MediaMetadata(on ? {title:track.title, artist:track.artist ? track.artist+' · '+cur.name : cur.name, album:'InterRadios', artwork:art}
+      : {title:cur.name, artist:gn(cur.genre), album:'InterRadios'}); }catch{}
+  }
+}
+
+// Language switch
+function setLang(l){
+  if (l===lang) return;
+  lang = l; store.set('lang',lang); coll = mkColl();
+  applyI18n(); fillCountries(); renderTabs(); render(); drawSkins(); drawMine(); instUI(); tick();
+  if (cur){ show(cur); setState(state); } else { $('npName').textContent = tr('choose'); $('npGenre').textContent = tr('tagline'); setState(state); }
+}
+$('langSeg').addEventListener('click',e=>{ const b=e.target.closest('[data-l]'); if (b) setLang(b.dataset.l); });
+applyI18n();
+if (!store.get('last',null)){ $('npName').textContent = tr('choose'); $('npGenre').textContent = tr('tagline'); }
+setState(state);
+
 const last = fresh(store.get('last',null));
-if (last){ show(last); $('npState').textContent=$('miniState').textContent='Dernière écoute · touchez lecture'; }
+if (last){ show(last); $('npState').textContent=$('miniState').textContent=tr('lastPlayed'); }
 if (tab==='explore') loadExplore();
 render();
 }
