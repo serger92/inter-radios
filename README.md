@@ -1,20 +1,21 @@
-# Radios françaises
+# InterRadios
 
-Webapp pour écouter en direct les radios françaises (et une sélection de radios américaines), dans un seul fichier HTML, sans installation ni compte.
+Webapp pour écouter en direct les radios françaises, européennes et américaines, dans un seul fichier HTML, sans installation ni compte.
 
-**▶ En ligne : https://serger92.github.io/radios-fr**
+**▶ En ligne : https://serger92.github.io/inter-radios**
 
 Interface « Aurora glass » : fond sombre avec des halos qui prennent la couleur de la station en cours, panneaux en verre dépoli, onde sonore animée pendant la lecture.
 
 ## Fonctionnalités
 
-- **58 stations** classées par catégorie :
+- **131 stations**, chacune avec le drapeau de son pays, classées par catégorie :
   - **Info & talk** : France Inter, franceinfo, France Culture, ici Paris, RTL, Europe 1, RMC, BFM Business, Sud Radio, RFI
   - **Musique** : France Musique, Mouv', NRJ, Chérie FM, Nostalgie, Rire & Chansons, Skyrock, Fun Radio, RTL2, Europe 2, Radio Nova, OÜI FM, Radio FG, Radio Meuh
   - **FIP** : FIP et ses webradios (Jazz, Rock, Groove, Electro, Monde, Reggae, Nouveautés, Pop)
   - **Classique & jazz** : Radio Classique, TSF Jazz, webradios France Musique
+  - **Europe** : 73 stations dans 33 pays (Allemagne, Belgique, Suisse, Royaume-Uni, Espagne, Italie, Pays-Bas, pays nordiques, Europe centrale et de l'Est…), avec un filtre par pays
   - **USA** : KEXP, KCRW, WNYC, WQXR, KQED, WBUR, WFMU, The Current, KUTX, WWOZ, WBGO, KJazz, KUSC, Radio Paradise et 6 chaînes SomaFM
-- **Explorer** : environ 200 radios françaises ou américaines (bouton France / États-Unis) de l'annuaire libre [radio-browser.info](https://www.radio-browser.info), triées par popularité, avec recherche par nom (radios locales comprises).
+- **Explorer** : environ 200 radios du pays choisi (France, États-Unis ou l'un des pays européens) de l'annuaire libre [radio-browser.info](https://www.radio-browser.info), triées par popularité, avec recherche par nom (radios locales comprises).
 - **Secours automatique** : si un flux ne répond pas, l'app cherche la station dans radio-browser.info et essaie les autres adresses connues.
 - **6 thèmes de couleurs** au choix, mémorisés dans le navigateur :
   - **Aurora** (par défaut) : fond sombre, halo à la couleur de la station en cours
@@ -40,7 +41,7 @@ Interface « Aurora glass » : fond sombre avec des halos qui prennent la couleu
 
 ## Utilisation
 
-- **En ligne** : ouvrez https://serger92.github.io/radios-fr.
+- **En ligne** : ouvrez https://serger92.github.io/inter-radios.
 - **En local** : téléchargez `index.html` et ouvrez-le dans Chrome, Firefox ou Safari.
 
 ## Publier sa propre copie
@@ -62,12 +63,19 @@ Les stations sont définies dans la liste `STATIONS`, au début du script de `in
 | --- | --- |
 | `id` | Identifiant unique (sert aux favoris) |
 | `name`, `genre` | Texte affiché |
-| `cat` | Catégorie : `info`, `musique`, `fip`, `jazz` ou `usa` |
-| `cc` | Facultatif : pays pour le secours (`FR` par défaut, `US` pour les radios américaines) |
+| `cat` | Catégorie : `info`, `musique`, `fip`, `jazz`, `europe` ou `usa` |
+| `cc` | Facultatif : code pays à deux lettres (`FR` par défaut), utilisé pour le drapeau et le secours |
 | `ab` | Facultatif : texte du logo (sinon les initiales du nom) |
 | `c` | Couleur de la station (pochette et halo) |
-| `url` | Adresse du flux audio, en `https` de préférence |
+| `url` | Adresse du flux audio, en `https` de préférence (vide : l'app trouve le flux dans radio-browser.info) |
 | `q` | Facultatif : nom à chercher dans radio-browser.info si le flux échoue |
+
+Les radios européennes sont dans une liste plus courte, `EU_RAW`, une ligne par station :
+
+```js
+['BE','Studio Brussel','Rock, indie','#e2001a','https://icecast.vrtcdn.be/stubru-high.mp3','Studio Brussel'],
+// code pays, nom, genre, couleur, adresse du flux (ou '' pour la trouver automatiquement), nom à chercher
+```
 
 ## Limites
 
@@ -79,3 +87,4 @@ Les stations sont définies dans la liste `STATIONS`, au début du script de `in
 - Flux audio : les radios elles-mêmes.
 - Annuaire et adresses de secours : [radio-browser.info](https://www.radio-browser.info) (données libres).
 - Polices : Inter et Space Grotesk (Google Fonts).
+- Drapeaux : [flag-icons](https://github.com/lipis/flag-icons) (licence MIT).

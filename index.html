@@ -3,11 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Radios françaises</title>
+<title>InterRadios</title>
 <meta name="description" content="Écoutez en direct les radios françaises : France Inter, franceinfo, FIP, RTL, NRJ, Nova et des centaines d'autres.">
 <meta name="theme-color" content="#07070d">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/flag-icons@7.5.0/css/flag-icons.min.css" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--st:#ff2d7a;--bg:#07070d;--ink:#fff;--panel:#16162a;--deep:#1a103a;--h1:var(--st);--h2:#4f46e5;--h3:#00c2ff;--ao:1}
 :root[data-skin=minuit]{--bg:#050a18;--panel:#0f1a33;--deep:#0b1a3a;--h1:#1d4ed8;--h2:#0891b2;--h3:#7c3aed}
@@ -90,10 +91,19 @@ select option{background:var(--panel)}
 .head h2{font:600 18px Inter;margin:0}
 .head span{color:var(--dim);font-size:13px}
 .head{flex-wrap:wrap}.head h2{margin-right:auto}
-.cc[hidden]{display:none}
-.cc{display:flex;gap:4px;padding:3px;border-radius:99px;background:var(--glass);border:1px solid var(--line)}
-.cc button{height:36px;padding:0 14px;border:0;border-radius:99px;background:none;color:var(--mute);font-size:14px;font-weight:500}
-.cc button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.cc[hidden],.ccf[hidden]{display:none}
+.cc{display:flex;align-items:center;gap:8px}
+.cc .fi{font-size:18px;border-radius:3px}
+.cc select{height:40px;font-size:15px}
+.ccf{display:flex;gap:8px;overflow-x:auto;padding:2px 0 14px;scrollbar-width:thin}
+.ccf button{flex:none;display:flex;align-items:center;gap:8px;height:40px;padding:0 14px;border:1px solid var(--line);border-radius:99px;background:var(--glass);color:var(--mute);font-size:14px;font-weight:500}
+.ccf button:hover{color:var(--ink)}
+.ccf button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.ccf small{opacity:.6;font-size:12px}
+.fi{border-radius:3px;box-shadow:0 0 0 1px #0000001f;flex:none}
+.lw{position:relative;display:block}
+.lw>.fi{position:absolute;right:-6px;bottom:-4px;font-size:15px;box-shadow:0 0 0 2px var(--bg)}
+.hero .sub .fi{font-size:15px;margin-right:8px;vertical-align:-1px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:14px}
 .tile{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:12px;padding:16px;border-radius:20px;border:1px solid var(--line);background:var(--glass);text-align:left;width:100%;height:100%;transition:transform .15s,background .2s,border-color .2s,box-shadow .2s}
 .tile:hover{transform:translateY(-3px);background:var(--glass2)}
@@ -168,7 +178,7 @@ select option{background:var(--panel)}
 <div class="aurora" aria-hidden="true"><i class="a1"></i><i class="a2"></i><i class="a3"></i></div>
 <div class="app" id="app">
   <aside>
-    <div class="brand"><i></i>Radios FR</div>
+    <div class="brand"><i></i>InterRadios</div>
     <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
       <input id="q" type="search" placeholder="Rechercher une radio…" aria-label="Rechercher une radio" autocomplete="off"></label>
     <nav id="tabs" aria-label="Catégories"></nav>
@@ -182,7 +192,7 @@ select option{background:var(--panel)}
       <div class="meta">
         <span class="pill"><b></b><span id="npState">Rien en lecture</span></span>
         <h1 id="npName">Choisissez une radio</h1>
-        <div class="sub" id="npGenre">Près de 60 stations françaises et américaines, et tout l’annuaire dans Explorer</div>
+        <div class="sub" id="npGenre">Plus de 130 stations en France, en Europe et aux États-Unis</div>
         <div class="wave" id="wave" aria-hidden="true"></div>
         <div class="ctrls">
           <button class="cb" id="prev" aria-label="Station précédente"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 5h2v14H6zM20 5v14L9 12z"/></svg></button>
@@ -198,7 +208,8 @@ select option{background:var(--panel)}
     </section>
 
     <section>
-      <div class="head"><h2 id="title">Toutes les stations</h2><div class="cc" id="cc" role="group" aria-label="Pays de l’annuaire" hidden><button data-cc="FR">France</button><button data-cc="US">États-Unis</button></div><span id="info"></span></div>
+      <div class="head"><h2 id="title">Toutes les stations</h2><label class="cc" id="cc" hidden><span class="fi" id="ccFlag"></span><select id="ccSel" aria-label="Pays de l’annuaire"></select></label><span id="info"></span></div>
+      <div class="ccf" id="ccf" role="group" aria-label="Filtrer par pays" hidden></div>
       <div class="grid" id="grid"></div>
     </section>
   </main>
@@ -284,7 +295,7 @@ const SKINS = [
   ['noir','Noir absolu','radial-gradient(#2a2a2a,#000 70%)','#000000'],
   ['clair','Clair','conic-gradient(#ffffff,#c7d2fe,#a5f3fc,#ffffff)','#f3f1fa'],
 ];
-const TABS = [['all','Toutes les stations'],['fav','Favoris'],['info','Info & talk'],['musique','Musique'],['fip','FIP'],['jazz','Classique & jazz'],['usa','USA'],['explore','Explorer']];
+const TABS = [['all','Toutes les stations'],['fav','Favoris'],['info','Info & talk'],['musique','Musique'],['fip','FIP'],['jazz','Classique & jazz'],['europe','Europe'],['usa','USA'],['explore','Explorer']];
 const API = ['de1','nl1','at1','fi1'].map(h=>`https://${h}.api.radio-browser.info/json`);
 
 const $ = i => document.getElementById(i);
@@ -293,6 +304,89 @@ const store = {get(k,d){try{return JSON.parse(localStorage.getItem('radiofr:'+k)
 const initials = n => { const w = n.replace(/[^\p{L}\p{N} &]/gu,'').split(/\s+/).filter(x=>x&&x!=='&'); if (!w.length) return '♪'; if (w.length===1) return (w[0].length<=5?w[0]:w[0].slice(0,2)).toUpperCase(); return w.slice(0,3).map(x=>/^\d/.test(x)?x:x[0]).join('').toUpperCase(); };
 const lab = s => s.ab || initials(s.name);
 const norm = s => (s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+// [cc, name, genre, colour, url ('' = found through radio-browser), search name]
+const EU_RAW = [
+  ['BE','Studio Brussel','Rock, indie','#e2001a','https://icecast.vrtcdn.be/stubru-high.mp3','Studio Brussel'],
+  ['BE','Radio 1 (VRT)','Info, culture','#00a1de','https://icecast.vrtcdn.be/radio1-high.mp3','VRT Radio 1'],
+  ['BE','La Première (RTBF)','Généraliste','#d6001c','','La Premiere'],
+  ['BE','Classic 21','Rock classique','#111','','Classic 21'],
+  ['CH','RTS La Première','Généraliste','#e30613','https://stream.srg-ssr.ch/m/la-1ere/mp3_128','RTS La Premiere'],
+  ['CH','Couleur 3','Pop, électro','#ff5a00','https://stream.srg-ssr.ch/m/couleur3/mp3_128','Couleur 3'],
+  ['CH','SRF 3','Pop, rock','#00a99d','https://stream.srg-ssr.ch/m/drs3/mp3_128','SRF 3'],
+  ['CH','Radio Swiss Jazz','Jazz','#3d2b1f','https://stream.srg-ssr.ch/m/rsj/mp3_128','Radio Swiss Jazz'],
+  ['LU','RTL Radio Lëtzebuerg','Généraliste','#e30613','','RTL Radio'],
+  ['LU','Radio 100,7','Culture','#0055a4','','100,7'],
+  ['DE','Deutschlandfunk','Info','#1f4e9a','https://st01.sslstream.dlf.de/dlf/01/128/mp3/stream.mp3','Deutschlandfunk'],
+  ['DE','1LIVE','Hits','#ef7d00','https://wdr-1live-live.icecastssl.wdr.de/wdr/1live/live/mp3/128/stream.mp3','1LIVE'],
+  ['DE','Bayern 3','Pop','#0b5fa5','','Bayern 3'],
+  ['DE','radioeins','Rock, indie, Berlin','#e4003a','','radioeins'],
+  ['AT','Ö1','Culture, classique','#c8102e','https://orf-live.ors-shoutcast.at/oe1-q2a','Ö1'],
+  ['AT','FM4','Alternative','#f9b000','https://orf-live.ors-shoutcast.at/fm4-q2a','FM4'],
+  ['AT','Hitradio Ö3','Hits','#e2001a','https://orf-live.ors-shoutcast.at/oe3-q2a','Ö3'],
+  ['GB','BBC World Service','Info internationale','#bb1919','','BBC World Service'],
+  ['GB','BBC Radio 6 Music','Alternative','#00b3b3','','BBC Radio 6 Music'],
+  ['GB','Jazz FM','Jazz, soul','#7a1f5c','','Jazz FM'],
+  ['GB','Absolute Radio','Rock','#d4145a','','Absolute Radio'],
+  ['GB','LBC','Talk, Londres','#0c2340','','LBC'],
+  ['IE','RTÉ Radio 1','Généraliste','#00594f','','RTE Radio 1'],
+  ['IE','RTÉ 2FM','Hits','#d50032','','RTE 2FM'],
+  ['IE','Today FM','Pop','#f39200','','Today FM'],
+  ['ES','Cadena SER','Généraliste','#003d7c','','Cadena SER'],
+  ['ES','RNE Radio Nacional','Généraliste public','#d4001a','','Radio Nacional'],
+  ['ES','Radio 3','Indie, alternative','#ff6b00','','Radio 3'],
+  ['ES','LOS40','Hits','#e30613','','LOS40'],
+  ['PT','Antena 1','Généraliste public','#005baa','','Antena 1'],
+  ['PT','Rádio Comercial','Pop, rock','#e30613','','Radio Comercial'],
+  ['PT','RFM','Pop','#00a0df','','RFM'],
+  ['IT','Rai Radio 1','Info','#0064b4','','Rai Radio 1'],
+  ['IT','Rai Radio 3','Culture, classique','#6c2e8b','','Rai Radio 3'],
+  ['IT','Radio Deejay','Hits','#e30613','','Radio Deejay'],
+  ['IT','RTL 102.5','Pop','#ffcc00','','RTL 102.5'],
+  ['NL','NPO Radio 1','Info','#ff6d00','https://icecast.omroep.nl/radio1-bb-mp3','NPO Radio 1'],
+  ['NL','NPO Radio 2','Pop, rock','#e4002b','https://icecast.omroep.nl/radio2-bb-mp3','NPO Radio 2'],
+  ['NL','NPO 3FM','Pop, alternative','#ff3c00','https://icecast.omroep.nl/3fm-bb-mp3','NPO 3FM'],
+  ['DK','DR P1','Info, culture','#1d1d1b','','DR P1'],
+  ['DK','DR P3','Hits','#e3007a','','DR P3'],
+  ['SE','Sveriges Radio P1','Info, culture','#0f6e8c','https://sverigesradio.se/topsy/direkt/132-hi.mp3','Sveriges Radio P1'],
+  ['SE','Sveriges Radio P3','Pop','#e4003b','https://sverigesradio.se/topsy/direkt/164-hi.mp3','Sveriges Radio P3'],
+  ['NO','NRK P1','Généraliste','#1e3a8a','','NRK P1'],
+  ['NO','NRK P3','Pop','#e4002b','','NRK P3'],
+  ['FI','Yle Radio Suomi','Généraliste','#00b4c8','','Yle Radio Suomi'],
+  ['FI','YleX','Pop','#ff006e','','YleX'],
+  ['IS','RÚV Rás 2','Pop, rock','#003897','','Rás 2'],
+  ['PL','Polskie Radio Trójka','Culture, musique','#0057a0','','Trojka'],
+  ['PL','RMF FM','Hits','#f39200','','RMF FM'],
+  ['PL','Radio ZET','Pop','#e30613','','Radio ZET'],
+  ['CZ','ČRo Radiožurnál','Info','#d81e05','','Radiozurnal'],
+  ['CZ','Radio Wave','Alternative','#00a3e0','','Radio Wave'],
+  ['SK','Rádio Slovensko','Généraliste','#0b4ea2','','Radio Slovensko'],
+  ['HU','Kossuth Rádió','Info','#477050','','Kossuth'],
+  ['HU','Petőfi Rádió','Pop','#cd2a3e','','Petofi'],
+  ['RO','Radio România Actualități','Info','#002b7f','','Romania Actualitati'],
+  ['RO','Kiss FM Romania','Hits','#e4003a','','Kiss FM'],
+  ['BG','BNR Horizont','Info','#00966e','','Horizont'],
+  ['GR','ERT Proto Programma','Généraliste public','#0d5eaf','','Proto Programma'],
+  ['GR','Kosmos 93.6','Musiques du monde','#7b2d8b','','Kosmos'],
+  ['HR','HRT HR1','Généraliste','#171796','','HR1'],
+  ['HR','Otvoreni Radio','Pop','#e30613','','Otvoreni'],
+  ['SI','Val 202','Pop, rock','#005da4','','Val 202'],
+  ['RS','Radio Beograd 202','Pop, rock','#c6363c','','Beograd 202'],
+  ['UA','Hromadske Radio','Info','#0057b7','','Hromadske'],
+  ['UA','Radio Promin','Pop, culture','#e8a200','','Promin'],
+  ['EE','Vikerraadio','Généraliste','#0072ce','','Vikerraadio'],
+  ['EE','Raadio 2','Alternative','#e4002b','','Raadio 2'],
+  ['LV','Latvijas Radio 1','Info','#9e3039','','Latvijas Radio 1'],
+  ['LT','LRT Radijas','Info','#006a44','','LRT Radijas'],
+  ['MT','Radju Malta','Généraliste','#cf142b','','Radju Malta'],
+  ['CY','CyBC Radio 1','Généraliste','#d57800','','CyBC'],
+];
+const COUNTRIES = {FR:'France',US:'États-Unis',DE:'Allemagne',AT:'Autriche',BE:'Belgique',BG:'Bulgarie',CY:'Chypre',HR:'Croatie',DK:'Danemark',ES:'Espagne',EE:'Estonie',FI:'Finlande',GR:'Grèce',HU:'Hongrie',IE:'Irlande',IS:'Islande',IT:'Italie',LV:'Lettonie',LT:'Lituanie',LU:'Luxembourg',MT:'Malte',NO:'Norvège',NL:'Pays-Bas',PL:'Pologne',PT:'Portugal',CZ:'Tchéquie',RO:'Roumanie',GB:'Royaume-Uni',RS:'Serbie',SK:'Slovaquie',SI:'Slovénie',SE:'Suède',CH:'Suisse',UA:'Ukraine'};
+const slug = t => norm(t).replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+const EU_AB = {'Deutschlandfunk':'DLF','BBC World Service':'BBC','BBC Radio 6 Music':'6MU','Ö1':'Ö1','FM4':'FM4','Hitradio Ö3':'Ö3','LOS40':'40','RTL 102.5':'RTL','Radio 3':'R3','RFM':'RFM','LBC':'LBC','1LIVE':'1LIVE'};
+for (const [cc,name,genre,c,url,q] of EU_RAW) STATIONS.push({id:'eu-'+cc.toLowerCase()+'-'+slug(name),name,genre,cat:'europe',cc,c,url,q,ab:EU_AB[name]});
+const ccOf = s => s.cc || 'FR';
+const flag = cc => `<span class="fi fi-${esc(String(cc).toLowerCase())}" aria-hidden="true"></span>`;
+const EU_CCS = [...new Set(EU_RAW.map(r=>r[0]))].sort((a,b)=>COUNTRIES[a].localeCompare(COUNTRIES[b],'fr'));
 const hue = str => { let h=0; for(const ch of str) h=(h*31+ch.charCodeAt(0))%360; return `hsl(${h} 65% 45%)`; };
 // station colour used for glows: dark brand colours fall back to violet so the aurora stays visible
 const glow = c => { const m=/^#([0-9a-f]{6})$/i.exec(c||''); if(!m) return c||'#ff2d7a'; const n=parseInt(m[1],16); return Math.max(n>>16,n>>8&255,n&255)<90?'#7c5cff':c; };
@@ -307,7 +401,9 @@ const ICON = {
   heartO:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20s-7.5-5-7.5-10.2A4.3 4.3 0 0 1 12 7.2a4.3 4.3 0 0 1 7.5 2.6C19.5 15 12 20 12 20z"/></svg>'
 };
 
-let exCC = store.get('cc','FR') === 'US' ? 'US' : 'FR';
+let exCC = store.get('cc','FR'); if (!COUNTRIES[exCC]) exCC='FR';
+let euCC = store.get('eucc',''); if (euCC && !EU_CCS.includes(euCC)) euCC='';
+const resolved = store.get('res',{});
 let tab = store.get('tab','all'), favs = store.get('favs',{}), explore = [], exploreQ = null;
 let list = [], cur = null, state = 'idle', sleepT = null, searchT = null;
 if (!TABS.some(t=>t[0]===tab)) tab='all';
@@ -335,7 +431,8 @@ function visible(){
   const q = norm($('q').value.trim());
   if (tab==='explore') return explore;
   let l = tab==='all' ? STATIONS : tab==='fav' ? Object.values(favs) : STATIONS.filter(s=>s.cat===tab);
-  if (q) l = l.filter(s=>norm(s.name+' '+s.genre).includes(q));
+  if (tab==='europe' && euCC) l = l.filter(s=>s.cc===euCC);
+  if (q) l = l.filter(s=>norm(s.name+' '+s.genre+' '+(COUNTRIES[ccOf(s)]||'')).includes(q));
   return l;
 }
 
@@ -343,14 +440,17 @@ function render(){
   list = visible();
   $('title').textContent = TABS.find(t=>t[0]===tab)[1];
   $('cc').hidden = tab!=='explore';
-  for (const b of $('cc').children) b.setAttribute('aria-pressed', b.dataset.cc===exCC);
+  $('ccSel').value = exCC; $('ccFlag').className = 'fi fi-'+exCC.toLowerCase();
+  $('ccf').hidden = tab!=='europe';
+  if (tab==='europe') $('ccf').innerHTML = `<button data-e="" aria-pressed="${!euCC}">Tous les pays <small>${EU_RAW.length}</small></button>` +
+    EU_CCS.map(cc=>`<button data-e="${cc}" aria-pressed="${cc===euCC}">${flag(cc)}${esc(COUNTRIES[cc])} <small>${EU_RAW.filter(r=>r[0]===cc).length}</small></button>`).join('');
   const g = $('grid');
   if (!list.length){
     g.innerHTML = `<div class="empty">${tab==='fav' && !$('q').value ? 'Aucun favori pour l’instant. Touchez le cœur d’une radio pour l’ajouter ici.' : tab==='explore' ? (exploreQ===null?'Chargement de l’annuaire…':'Aucune station trouvée.') : 'Aucune radio ne correspond. Essayez Explorer pour chercher dans tout l’annuaire.'}</div>`;
   } else {
     g.innerHTML = list.map((s,i)=>`<div class="cell"><button class="tile${cur&&cur.id===s.id?' on':''}" style="--c:${esc(s.c)}" data-i="${i}" aria-label="Écouter ${esc(s.name)}">
-      <span class="logo" style="color:${esc(s.ink||'#fff')}" aria-hidden="true">${logoInner(s)}</span>
-      <span class="txt"><b>${esc(s.name)}</b><small>${esc(s.genre)}</small></span><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span></button>
+      <span class="lw"><span class="logo" style="color:${esc(s.ink||'#fff')}" aria-hidden="true">${logoInner(s)}</span>${flag(ccOf(s))}</span>
+      <span class="txt"><b>${esc(s.name)}</b><small>${ccOf(s)==='FR'?'':esc(COUNTRIES[ccOf(s)]||'')+' · '}${esc(s.genre)}</small></span><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span></button>
       <button class="hf" data-f="${i}" aria-pressed="${!!favs[s.id]}" aria-label="${favs[s.id]?'Retirer des':'Ajouter aux'} favoris">${favs[s.id]?ICON.heart:ICON.heartO}</button></div>`).join('');
   }
   const n = list.length;
@@ -411,16 +511,17 @@ function show(s){
   setStationColour(s);
   paint($('art'),s); paint($('miniLogo'),s);
   $('npName').textContent = $('miniName').textContent = s.name;
-  $('npGenre').textContent = s.genre;
+  $('npGenre').innerHTML = flag(ccOf(s)) + esc((COUNTRIES[ccOf(s)]||'') + ' · ' + s.genre);
   $('mini').classList.add('show');
 }
 
 function play(s){
   show(s); store.set('last',s); s._alt = null;
-  document.title = s.name + ' · Radios françaises';
-  if ('mediaSession' in navigator) navigator.mediaSession.metadata = new MediaMetadata({title:s.name,artist:s.genre,album:'Radios françaises'});
+  document.title = s.name + ' · InterRadios';
+  if ('mediaSession' in navigator) navigator.mediaSession.metadata = new MediaMetadata({title:s.name,artist:s.genre,album:'InterRadios'});
   render();
-  start(s.url);
+  const u = s.url || resolved[s.id];
+  if (u) start(u); else { setState('loading','Recherche du flux…'); onFail(); }
 }
 function start(url){
   setState('loading');
@@ -436,7 +537,7 @@ async function onFail(){
   }catch{}
   setState('error');
 }
-audio.addEventListener('playing',()=>setState('playing'));
+audio.addEventListener('playing',()=>{ setState('playing'); if (cur && !cur.url && cur.id && !String(cur.id).startsWith('rb:') && resolved[cur.id]!==audio.src){ resolved[cur.id]=audio.src; store.set('res',resolved); } });
 audio.addEventListener('waiting',()=>state==='playing'&&setState('loading','Mise en mémoire…'));
 audio.addEventListener('pause',()=>state!=='error'&&state!=='loading'&&setState('paused'));
 audio.addEventListener('error',()=>{ if (audio.getAttribute('src')) onFail(); });
@@ -467,7 +568,9 @@ $('grid').addEventListener('click',e=>{
   const s=list[+c.dataset.i];
   if (cur && cur.id===s.id && (state==='playing'||state==='loading')) toggle(); else play(s);
 });
-$('cc').addEventListener('click',e=>{ const b=e.target.closest('[data-cc]'); if(!b||b.dataset.cc===exCC) return; exCC=b.dataset.cc; store.set('cc',exCC); loadExplore($('q').value.trim()); });
+$('ccSel').innerHTML = ['FR','US',...Object.keys(COUNTRIES).filter(c=>c!=='FR'&&c!=='US').sort((a,b)=>COUNTRIES[a].localeCompare(COUNTRIES[b],'fr'))].map(c=>`<option value="${c}">${esc(COUNTRIES[c])}</option>`).join('');
+$('ccSel').addEventListener('change',e=>{ exCC=e.target.value; store.set('cc',exCC); loadExplore($('q').value.trim()); });
+$('ccf').addEventListener('click',e=>{ const b=e.target.closest('[data-e]'); if(!b) return; euCC=b.dataset.e; store.set('eucc',euCC); render(); });
 $('q').addEventListener('input',()=>{
   if (tab==='explore'){ clearTimeout(searchT); searchT=setTimeout(()=>loadExplore($('q').value.trim()),400); }
   else render();
