@@ -17,13 +17,11 @@ Interface « Aurora glass » : fond sombre avec des halos qui prennent la couleu
   - **USA** : KEXP, KCRW, WNYC, WQXR, KQED, WBUR, WFMU, The Current, KUTX, WWOZ, WBGO, KJazz, KUSC, Radio Paradise et 6 chaînes SomaFM
 - **Explorer** : environ 200 radios du pays choisi (France, États-Unis ou l'un des pays européens) de l'annuaire libre [radio-browser.info](https://www.radio-browser.info), triées par popularité, avec recherche par nom (radios locales comprises).
 - **Secours automatique** : si un flux ne répond pas, l'app cherche la station dans radio-browser.info et essaie les autres adresses connues.
-- **6 thèmes de couleurs**, à choisir dans les **Réglages** (icône d'engrenage à côté du logo), mémorisés dans le navigateur :
-  - **Aurora** (par défaut) : fond sombre, halo à la couleur de la station en cours
-  - **Minuit** : bleus profonds et violet
-  - **Coucher de soleil** : orange, rose et or
-  - **Lagon** : turquoise et bleu océan
-  - **Noir absolu** : noir pur sans halo, idéal pour les écrans OLED et la nuit
-  - **Clair** : fond clair, verre dépoli blanc
+- **20 thèmes de couleurs** (10 sombres, 10 clairs), dans les **Réglages** (icône d'engrenage à côté du logo) :
+  - sombres : Aurora, Minuit, Coucher de soleil, Lagon, Braise, Néon, Forêt, Cosmos, Ardoise, Noir absolu
+  - clairs : Clair, Papier, Pêche, Menthe, Lavande, Ciel, Sable, Rose, Glacier, Blanc pur
+- **Thème personnalisé** : partez de n'importe quel thème et réglez le mode (sombre ou clair), la couleur de fond, les trois halos (le principal peut suivre la couleur de la station) et leur intensité.
+- **Image de fond** : importez une photo (bouton ou glisser-déposer), réglez le voile de couleur et le flou. L'image est réduite automatiquement et reste dans votre navigateur ; elle n'est envoyée nulle part.
 - **Visuel d'amplitude** pendant l'écoute : un spectre qui suit le son et une pochette qui pulse au rythme du volume. Il réagit au vrai son quand la radio l'autorise (en-tête CORS), sinon une animation prend le relais. Sur iPhone et iPad, c'est toujours l'animation, pour garder la lecture écran verrouillé.
 - **Recherche** par nom ou par genre.
 - **Favoris**, volume et dernière station écoutée, conservés dans le navigateur.

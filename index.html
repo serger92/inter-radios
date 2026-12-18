@@ -11,13 +11,7 @@
 <link href="https://cdn.jsdelivr.net/npm/flag-icons@7.5.0/css/flag-icons.min.css" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--st:#ff2d7a;--bg:#07070d;--ink:#fff;--panel:#16162a;--deep:#1a103a;--h1:var(--st);--h2:#4f46e5;--h3:#00c2ff;--ao:1}
-:root[data-skin=minuit]{--bg:#050a18;--panel:#0f1a33;--deep:#0b1a3a;--h1:#1d4ed8;--h2:#0891b2;--h3:#7c3aed}
-:root[data-skin=soleil]{--bg:#140809;--panel:#2a1214;--deep:#3a1010;--h1:#ff5e3a;--h2:#ff2d7a;--h3:#ffb03a}
-:root[data-skin=lagon]{--bg:#031417;--panel:#0b2a2e;--deep:#042a30;--h1:#00b3a4;--h2:#0077b6;--h3:#48cae4}
-:root[data-skin=noir]{--bg:#000;--panel:#121212;--deep:#111;--ao:0}
-:root[data-skin=clair]{color-scheme:light;--bg:#f3f1fa;--ink:#16131f;--panel:#fff;--deep:#2a1f55;--h2:#a5b4fc;--h3:#67e8f9;--ao:.45}
 :root{--mute:color-mix(in srgb,var(--ink) 63%,transparent);--dim:color-mix(in srgb,var(--ink) 50%,transparent);--glass:color-mix(in srgb,var(--ink) 4.5%,transparent);--glass2:color-mix(in srgb,var(--ink) 8%,transparent);--line:color-mix(in srgb,var(--ink) 11%,transparent)}
-:root[data-skin=clair]{--glass:#ffffff8c;--glass2:#ffffffd0;--line:#16131f1a}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
@@ -27,6 +21,9 @@ button{cursor:pointer;-webkit-tap-highlight-color:transparent}
 .sg{font-family:"Space Grotesk",Inter,sans-serif}
 
 /* Aurora */
+.bgimg{position:fixed;inset:0;z-index:0;pointer-events:none;background:center/cover no-repeat;filter:blur(var(--bgblur,0px));transform:scale(1.06);opacity:0;transition:opacity .5s}
+.bgimg.on{opacity:1}
+.bgimg::after{content:"";position:absolute;inset:0;background:var(--bg);opacity:var(--bgdim,.45)}
 .aurora{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;opacity:var(--ao);transition:opacity .6s}
 .aurora i{position:absolute;border-radius:50%;filter:blur(90px);opacity:.55;transition:background 1.2s}
 .aurora .a1{width:60vw;height:60vw;left:45%;top:-25%;background:var(--h1);animation:d1 26s ease-in-out infinite alternate}
@@ -127,20 +124,44 @@ select option{background:var(--panel)}
 .gear{margin-left:auto;width:40px;height:40px;border:0;border-radius:12px;background:none;color:var(--mute);display:grid;place-items:center;transition:background .2s,color .2s,transform .4s}
 .gear:hover{background:var(--glass2);color:var(--ink);transform:rotate(45deg)}
 .gear svg{width:22px;height:22px}
-dialog.set{width:min(460px,calc(100vw - 32px));padding:0;border:1px solid var(--line);border-radius:24px;background:color-mix(in srgb,var(--panel) 88%,transparent);color:var(--ink);backdrop-filter:blur(30px);-webkit-backdrop-filter:blur(30px);box-shadow:0 40px 100px -30px #000}
+dialog.set{width:min(600px,calc(100vw - 24px));max-height:min(88vh,900px);padding:0;border:1px solid var(--line);border-radius:24px;background:color-mix(in srgb,var(--panel) 92%,transparent);color:var(--ink);backdrop-filter:blur(30px);-webkit-backdrop-filter:blur(30px);box-shadow:0 40px 100px -30px #000;overflow:auto;overscroll-behavior:contain}
 dialog.set::backdrop{background:#0008;backdrop-filter:blur(4px)}
 dialog.set[open]{animation:pop .2s ease-out}
 @keyframes pop{from{opacity:0;transform:translateY(10px) scale(.98)}}
-.set header{display:flex;align-items:center;justify-content:space-between;padding:18px 18px 6px 22px}
+.set header{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;padding:16px 16px 12px 22px;background:var(--panel);border-bottom:1px solid var(--line)}
 .set h2{margin:0;font:700 20px "Space Grotesk",sans-serif}
-.set h3{margin:14px 22px 10px;font-size:13px;font-weight:600;color:var(--dim)}
+.set h3{margin:20px 22px 10px;font-size:14px;font-weight:600;color:var(--ink)}
+.set h3 small{font-weight:400;color:var(--dim);margin-left:6px}
 .set .x{width:40px;height:40px;border:0;border-radius:50%;background:var(--glass2);display:grid;place-items:center}
 .set .x svg{width:18px;height:18px}
-#skins{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding:0 22px 22px}
-#skins button{display:flex;flex-direction:column;align-items:center;gap:8px;padding:14px 6px 12px;border:1px solid var(--line);border-radius:16px;background:var(--glass);color:var(--mute);font-size:13px;font-weight:500;transition:border-color .2s,background .2s}
-#skins button:hover{background:var(--glass2);color:var(--ink)}
-#skins button[aria-pressed=true]{border-color:var(--ink);color:var(--ink);background:var(--glass2)}
-#skins i{width:40px;height:40px;border-radius:50%;box-shadow:inset 0 0 0 1px #ffffff30}
+.skins{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px;padding:0 22px}
+.skins button{display:flex;flex-direction:column;align-items:stretch;gap:7px;padding:6px 6px 9px;border:1px solid var(--line);border-radius:14px;background:var(--glass);color:var(--mute);font-size:12.5px;font-weight:500;line-height:1.2;transition:border-color .2s,background .2s}
+.skins button:hover{background:var(--glass2);color:var(--ink)}
+.skins button[aria-pressed=true]{border-color:var(--ink);color:var(--ink);background:var(--glass2);box-shadow:0 0 0 1px var(--ink)}
+.skins i{display:block;height:46px;border-radius:9px;box-shadow:inset 0 0 0 1px #8883}
+.pane{margin:0 22px;padding:16px;border:1px solid var(--line);border-radius:16px;background:var(--glass);display:grid;gap:14px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:14px}
+.row>span{color:var(--mute)}
+.seg{display:flex;gap:3px;padding:3px;border-radius:99px;background:var(--glass2)}
+.seg button{height:36px;padding:0 16px;border:0;border-radius:99px;background:none;color:var(--mute);font-size:14px;font-weight:500}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+input[type=color]{-webkit-appearance:none;appearance:none;width:52px;height:36px;padding:3px;border:1px solid var(--line);border-radius:10px;background:var(--glass2);cursor:pointer}
+input[type=color]::-webkit-color-swatch-wrapper{padding:0}input[type=color]::-webkit-color-swatch{border:0;border-radius:7px}input[type=color]::-moz-color-swatch{border:0;border-radius:7px}
+input[type=color]:disabled{opacity:.35;cursor:not-allowed}
+.chk{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--mute);cursor:pointer}
+.chk input{width:18px;height:18px;accent-color:var(--h2)}
+.pane input[type=range]{width:min(220px,50%)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:42px;padding:0 16px;border:1px solid var(--line);border-radius:12px;background:var(--glass2);color:var(--ink);font-size:14px;font-weight:600;cursor:pointer}
+.btn:hover{border-color:var(--dim)}
+.btn.main{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+.bgprev{height:120px;border-radius:12px;border:1px dashed var(--line);display:grid;place-items:center;color:var(--dim);font-size:13px;background:center/cover no-repeat var(--glass);text-align:center;padding:10px;transition:border-color .2s}
+.bgprev.has{border-style:solid;color:transparent}
+.bgprev.drag{border-color:var(--ink);color:var(--ink)}
+.msg{font-size:13px;color:var(--mute);min-height:1em;margin:0}
+.set footer{height:22px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .tip{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);opacity:0;padding:10px 16px;border-radius:99px;background:var(--panel);border:1px solid var(--line);font-size:14px;z-index:9;transition:.25s;pointer-events:none}
 .tip.show{opacity:1;transform:translate(-50%,0)}
 /* Mobile */
@@ -180,6 +201,7 @@ dialog.set[open]{animation:pop .2s ease-out}
 </style>
 </head>
 <body>
+<div class="bgimg" id="bgimg" aria-hidden="true"></div>
 <div class="aurora" aria-hidden="true"><i class="a1"></i><i class="a2"></i><i class="a3"></i></div>
 <div class="app" id="app">
   <aside>
@@ -221,8 +243,36 @@ dialog.set[open]{animation:pop .2s ease-out}
 
 <dialog class="set" id="settings" aria-labelledby="setTitle">
   <header><h2 id="setTitle">Réglages</h2><button class="x" id="setClose" aria-label="Fermer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></header>
-  <h3>Thème de couleurs</h3>
-  <div id="skins" role="group" aria-label="Thème de couleurs"></div>
+  <h3>Thèmes sombres <small>10</small></h3>
+  <div class="skins" id="skDark" role="group" aria-label="Thèmes sombres"></div>
+  <h3>Thèmes clairs <small>10</small></h3>
+  <div class="skins" id="skLight" role="group" aria-label="Thèmes clairs"></div>
+
+  <h3>Personnaliser le thème</h3>
+  <div class="pane" id="cust">
+    <p class="msg">Partez du thème en cours et ajustez-le : le résultat devient votre thème « Personnalisé ».</p>
+    <div class="row"><span>Mode</span><div class="seg" role="group" aria-label="Mode"><button data-m="dark">Sombre</button><button data-m="light">Clair</button></div></div>
+    <div class="row"><label for="cBg">Couleur de fond</label><input type="color" id="cBg"></div>
+    <div class="row"><label for="cH1">Halo principal</label><input type="color" id="cH1"></div>
+    <label class="chk"><input type="checkbox" id="cFollow"> Le halo principal prend la couleur de la station en cours</label>
+    <div class="row"><label for="cH2">Halo secondaire</label><input type="color" id="cH2"></div>
+    <div class="row"><label for="cH3">Troisième halo</label><input type="color" id="cH3"></div>
+    <div class="row"><label for="cAo">Intensité des halos</label><input type="range" id="cAo" min="0" max="100" step="1"></div>
+  </div>
+
+  <h3>Image de fond</h3>
+  <div class="pane">
+    <div class="bgprev" id="bgPrev">Aucune image. Importez une photo ou déposez-la ici.</div>
+    <div class="btns">
+      <label class="btn main" for="bgFile">Importer une image</label>
+      <input type="file" id="bgFile" accept="image/*" class="vh">
+      <button class="btn" id="bgRemove" disabled>Retirer l’image</button>
+    </div>
+    <div class="row"><label for="bgDim">Voile de couleur sur l’image</label><input type="range" id="bgDim" min="0" max="90" step="1"></div>
+    <div class="row"><label for="bgBlur">Flou de l’image</label><input type="range" id="bgBlur" min="0" max="30" step="1"></div>
+    <p class="msg" id="bgMsg" role="status"></p>
+  </div>
+  <footer></footer>
 </dialog>
 <div class="tip" id="tip" role="status"></div>
 <div class="mini" id="mini">
@@ -296,13 +346,28 @@ const STATIONS = [
   {id:'us-soma-lush',ab:'SOMA',name:'SomaFM Lush',genre:'Voix douces, électro',cat:'usa',cc:'US',c:'#b05fa3',url:'https://ice2.somafm.com/lush-128-mp3',q:'SomaFM Lush'},
   {id:'us-soma-def',ab:'SOMA',name:'SomaFM DEF CON',genre:'Électro, hacker',cat:'usa',cc:'US',c:'#222',url:'https://ice2.somafm.com/defcon-128-mp3',q:'SomaFM DEF CON'},
 ];
+// Themes: h1 null = main halo follows the playing station's colour
 const SKINS = [
-  ['aurora','Aurora','conic-gradient(#ff2d7a,#4f46e5,#00c2ff,#ff2d7a)','#07070d'],
-  ['minuit','Minuit','conic-gradient(#1d4ed8,#0891b2,#7c3aed,#1d4ed8)','#050a18'],
-  ['soleil','Coucher de soleil','conic-gradient(#ff5e3a,#ff2d7a,#ffb03a,#ff5e3a)','#140809'],
-  ['lagon','Lagon','conic-gradient(#00b3a4,#0077b6,#48cae4,#00b3a4)','#031417'],
-  ['noir','Noir absolu','radial-gradient(#2a2a2a,#000 70%)','#000000'],
-  ['clair','Clair','conic-gradient(#ffffff,#c7d2fe,#a5f3fc,#ffffff)','#f3f1fa'],
+  {id:'aurora',name:'Aurora',mode:'dark',bg:'#07070d',panel:'#16162a',deep:'#1a103a',h1:null,h2:'#4f46e5',h3:'#00c2ff'},
+  {id:'minuit',name:'Minuit',mode:'dark',bg:'#050a18',panel:'#0f1a33',deep:'#0b1a3a',h1:'#1d4ed8',h2:'#0891b2',h3:'#7c3aed'},
+  {id:'soleil',name:'Coucher de soleil',mode:'dark',bg:'#140809',panel:'#2a1214',deep:'#3a1010',h1:'#ff5e3a',h2:'#ff2d7a',h3:'#ffb03a'},
+  {id:'lagon',name:'Lagon',mode:'dark',bg:'#031417',panel:'#0b2a2e',deep:'#042a30',h1:'#00b3a4',h2:'#0077b6',h3:'#48cae4'},
+  {id:'braise',name:'Braise',mode:'dark',bg:'#120604',panel:'#24100a',deep:'#3a160a',h1:'#ff4d00',h2:'#b3001b',h3:'#ffb000'},
+  {id:'neon',name:'Néon',mode:'dark',bg:'#07020f',panel:'#170b2b',deep:'#2a0b4a',h1:'#ff00c8',h2:'#00e5ff',h3:'#7a00ff'},
+  {id:'foret',name:'Forêt',mode:'dark',bg:'#050f0a',panel:'#0f2418',deep:'#0c2a18',h1:'#2e9e5b',h2:'#0f766e',h3:'#a3e635'},
+  {id:'cosmos',name:'Cosmos',mode:'dark',bg:'#04030c',panel:'#12102a',deep:'#1b1440',h1:'#6d28d9',h2:'#db2777',h3:'#1e3a8a'},
+  {id:'ardoise',name:'Ardoise',mode:'dark',bg:'#0f1115',panel:'#1b1e25',deep:'#22262e',h1:null,h2:'#475569',h3:'#64748b',ao:.6},
+  {id:'noir',name:'Noir absolu',mode:'dark',bg:'#000000',panel:'#121212',deep:'#111111',h1:null,h2:'#333333',h3:'#222222',ao:0},
+  {id:'clair',name:'Clair',mode:'light',bg:'#f3f1fa',h1:null,h2:'#a5b4fc',h3:'#67e8f9'},
+  {id:'papier',name:'Papier',mode:'light',bg:'#f7f5f0',ink:'#1c1a17',h1:null,h2:'#e7d8c0',h3:'#cbd5e1',ao:.35},
+  {id:'peche',name:'Pêche',mode:'light',bg:'#fff4ee',h1:'#ff8a65',h2:'#ffb3c1',h3:'#ffd27a',ao:.55},
+  {id:'menthe',name:'Menthe',mode:'light',bg:'#effaf6',ink:'#0f2a22',h1:'#34d399',h2:'#67e8f9',h3:'#a7f3d0',ao:.5},
+  {id:'lavande',name:'Lavande',mode:'light',bg:'#f5f2ff',h1:'#a78bfa',h2:'#f0abfc',h3:'#93c5fd',ao:.55},
+  {id:'ciel',name:'Ciel',mode:'light',bg:'#eef6ff',ink:'#0f1b33',h1:'#60a5fa',h2:'#a5f3fc',h3:'#c4b5fd',ao:.55},
+  {id:'sable',name:'Sable',mode:'light',bg:'#faf6ec',ink:'#2a2114',h1:'#f59e0b',h2:'#fcd34d',h3:'#fdba74',ao:.5},
+  {id:'rose',name:'Rose',mode:'light',bg:'#fff1f5',ink:'#2a0f19',h1:'#fb7185',h2:'#f9a8d4',h3:'#fda4af',ao:.5},
+  {id:'glacier',name:'Glacier',mode:'light',bg:'#f2f7f9',ink:'#0f1f2a',h1:'#22d3ee',h2:'#93c5fd',h3:'#e0f2fe',ao:.55},
+  {id:'blanc',name:'Blanc pur',mode:'light',bg:'#ffffff',ink:'#111111',h1:null,h2:'#e5e7eb',h3:'#f3f4f6',ao:0},
 ];
 const TABS = [['all','Toutes les stations'],['fav','Favoris'],['info','Info & talk'],['musique','Musique'],['fip','FIP'],['jazz','Classique & jazz'],['europe','Europe'],['usa','USA'],['explore','Explorer']];
 const API = ['de1','nl1','at1','fi1'].map(h=>`https://${h}.api.radio-browser.info/json`);
@@ -672,17 +737,108 @@ const tick=()=>{ $('clock').textContent=new Date().toLocaleString('fr-FR',{weekd
 tick(); setInterval(tick,15000);
 
 renderTabs(); volUI(); setState('idle');
-let skin = store.get('skin','aurora'); if (!SKINS.some(k=>k[0]===skin)) skin='aurora';
-function applySkin(k, announce){
-  skin = k; store.set('skin',k);
-  if (k==='aurora') document.documentElement.removeAttribute('data-skin'); else document.documentElement.dataset.skin = k;
-  const sk = SKINS.find(x=>x[0]===k);
-  document.querySelector('meta[name=theme-color]').content = sk[3];
-  $('skins').innerHTML = SKINS.map(([id,l,g])=>`<button data-k="${id}" aria-pressed="${id===k}"><i style="background:${g}" aria-hidden="true"></i>${l}</button>`).join('');
-  if (announce){ const t=$('tip'); t.textContent='Thème : '+sk[1]; t.classList.add('show'); clearTimeout(t._h); t._h=setTimeout(()=>t.classList.remove('show'),1400); }
+const HEX = /^#[0-9a-f]{6}$/i;
+const okHex = (v,d) => HEX.test(v||'') ? v : d;
+let custom = store.get('custom',null);
+function cleanCustom(c){
+  if (!c || typeof c!=='object') return null;
+  const light = c.mode==='light';
+  return {id:'custom',name:'Personnalisé',mode:light?'light':'dark',bg:okHex(c.bg,light?'#f3f1fa':'#07070d'),
+    h1:c.h1===null?null:okHex(c.h1,'#ff2d7a'),h2:okHex(c.h2,'#4f46e5'),h3:okHex(c.h3,'#00c2ff'),ao:Math.min(1,Math.max(0,+c.ao||0))};
 }
-$('skins').addEventListener('click',e=>{ const b=e.target.closest('[data-k]'); if(b) applySkin(b.dataset.k); });
-$('gear').onclick=()=>{ const d=$('settings'); if (d.showModal) d.showModal(); else d.setAttribute('open',''); };
+custom = cleanCustom(custom);
+const allSkins = () => custom ? [...SKINS, custom] : SKINS;
+let skin = store.get('skin','aurora'); if (!allSkins().some(k=>k.id===skin)) skin='aurora';
+const skinOf = id => allSkins().find(k=>k.id===id) || SKINS[0];
+function swatch(t){
+  const a = t.h1 || '#ff2d7a';
+  return `background:radial-gradient(circle at 28% 32%,${a} 0 22%,transparent 52%),radial-gradient(circle at 74% 66%,${t.h2} 0 24%,transparent 58%),radial-gradient(circle at 80% 18%,${t.h3} 0 14%,transparent 42%),${t.bg}`;
+}
+function applySkin(k){
+  skin = k; store.set('skin',k);
+  const t = skinOf(k), light = t.mode==='light', r = document.documentElement, st = r.style;
+  r.removeAttribute('data-skin');
+  st.colorScheme = light ? 'light' : 'dark';
+  st.setProperty('--bg', t.bg);
+  st.setProperty('--ink', t.ink || (light ? '#16131f' : '#ffffff'));
+  st.setProperty('--panel', t.panel || (light ? '#ffffff' : `color-mix(in srgb,${t.bg},#ffffff 8%)`));
+  st.setProperty('--deep', t.deep || (light ? '#2a1f55' : `color-mix(in srgb,${t.bg},#000000 30%)`));
+  st.setProperty('--h1', t.h1 || 'var(--st)');
+  st.setProperty('--h2', t.h2); st.setProperty('--h3', t.h3);
+  st.setProperty('--ao', t.ao ?? (light ? .45 : 1));
+  for (const [v,x] of [['--glass','#ffffff8c'],['--glass2','#ffffffd0'],['--line','color-mix(in srgb,var(--ink) 10%,transparent)']])
+    light ? st.setProperty(v,x) : st.removeProperty(v);
+  document.querySelector('meta[name=theme-color]').content = t.bg;
+  drawSkins(); fillCustom();
+}
+function drawSkins(){
+  const card = t => `<button data-k="${t.id}" aria-pressed="${t.id===skin}"><i style="${swatch(t)}" aria-hidden="true"></i>${esc(t.name)}</button>`;
+  $('skDark').innerHTML = SKINS.filter(t=>t.mode==='dark').map(card).join('') + (custom&&custom.mode==='dark'?card(custom):'');
+  $('skLight').innerHTML = SKINS.filter(t=>t.mode==='light').map(card).join('') + (custom&&custom.mode==='light'?card(custom):'');
+}
+// Customiser: controls show the current theme; any change saves it as the "Personnalisé" theme
+function fillCustom(){
+  const t = skinOf(skin), stc = getComputedStyle(document.documentElement).getPropertyValue('--st').trim();
+  for (const b of document.querySelectorAll('#cust [data-m]')) b.setAttribute('aria-pressed', b.dataset.m===t.mode);
+  $('cBg').value = t.bg; $('cH2').value = t.h2; $('cH3').value = t.h3;
+  $('cFollow').checked = !t.h1; $('cH1').value = t.h1 || (HEX.test(stc)?stc:'#ff2d7a'); $('cH1').disabled = !t.h1;
+  $('cAo').value = Math.round((t.ao ?? (t.mode==='light'?.45:1))*100);
+}
+function saveCustom(mode){
+  const prev = skinOf(skin);
+  const m = mode || prev.mode;
+  const switching = mode && mode!==prev.mode;
+  custom = cleanCustom({mode:m, bg: switching ? (m==='light'?'#f3f1fa':'#07070d') : $('cBg').value,
+    h1: $('cFollow').checked ? null : $('cH1').value, h2:$('cH2').value, h3:$('cH3').value,
+    ao: switching ? (m==='light'?.45:1) : $('cAo').value/100});
+  store.set('custom',custom); applySkin('custom');
+}
+$('cust').addEventListener('click',e=>{ const b=e.target.closest('[data-m]'); if(b) saveCustom(b.dataset.m); });
+for (const id of ['cBg','cH1','cH2','cH3','cAo']) $(id).addEventListener('input',()=>saveCustom());
+$('cFollow').addEventListener('change',()=>saveCustom());
+for (const id of ['skDark','skLight']) $(id).addEventListener('click',e=>{ const b=e.target.closest('[data-k]'); if(b) applySkin(b.dataset.k); });
+
+// Background image: downscaled to JPEG so it fits in the browser's storage
+let bg = store.get('bg',{dim:45,blur:0});
+let bgData = null; try{ bgData = localStorage.getItem('radiofr:bgimg'); }catch{}
+function applyBg(){
+  const on = !!bgData, el = $('bgimg'), pv = $('bgPrev');
+  el.style.backgroundImage = on ? `url("${bgData}")` : 'none';
+  el.classList.toggle('on', on);
+  document.documentElement.style.setProperty('--bgdim', (bg.dim/100).toFixed(2));
+  document.documentElement.style.setProperty('--bgblur', bg.blur+'px');
+  pv.style.backgroundImage = on ? `url("${bgData}")` : ''; pv.classList.toggle('has', on);
+  $('bgRemove').disabled = !on; $('bgDim').value = bg.dim; $('bgBlur').value = bg.blur;
+}
+function loadImage(file){
+  const msg = $('bgMsg');
+  if (!file || !/^image\//.test(file.type)){ msg.textContent = 'Ce fichier n’est pas une image.'; return; }
+  msg.textContent = 'Préparation de l’image…';
+  const url = URL.createObjectURL(file), img = new Image();
+  img.onload = () => {
+    const k = Math.min(1, 1920/Math.max(img.naturalWidth, img.naturalHeight));
+    const c = document.createElement('canvas'); c.width = Math.round(img.naturalWidth*k); c.height = Math.round(img.naturalHeight*k);
+    c.getContext('2d').drawImage(img,0,0,c.width,c.height); URL.revokeObjectURL(url);
+    let data = c.toDataURL('image/jpeg',.85);
+    if (data.length > 3e6) data = c.toDataURL('image/jpeg',.6);
+    bgData = data;
+    try{ localStorage.setItem('radiofr:bgimg', data); msg.textContent = 'Image appliquée et mémorisée.'; }
+    catch{ msg.textContent = 'Image appliquée, mais trop lourde pour être mémorisée : elle disparaîtra si vous rechargez la page.'; }
+    applyBg();
+  };
+  img.onerror = () => { URL.revokeObjectURL(url); msg.textContent = 'Impossible de lire cette image.'; };
+  img.src = url;
+}
+$('bgFile').addEventListener('change',e=>{ loadImage(e.target.files[0]); e.target.value=''; });
+$('bgRemove').onclick = () => { bgData = null; try{ localStorage.removeItem('radiofr:bgimg'); }catch{} $('bgMsg').textContent = 'Image retirée.'; applyBg(); };
+$('bgDim').addEventListener('input',e=>{ bg.dim=+e.target.value; store.set('bg',bg); applyBg(); });
+$('bgBlur').addEventListener('input',e=>{ bg.blur=+e.target.value; store.set('bg',bg); applyBg(); });
+const pv = $('bgPrev');
+pv.addEventListener('dragover',e=>{ e.preventDefault(); pv.classList.add('drag'); });
+pv.addEventListener('dragleave',()=>pv.classList.remove('drag'));
+pv.addEventListener('drop',e=>{ e.preventDefault(); pv.classList.remove('drag'); loadImage(e.dataTransfer.files[0]); });
+applyBg();
+$('gear').onclick=()=>{ fillCustom(); const d=$('settings'); if (d.showModal) d.showModal(); else d.setAttribute('open',''); };
 $('setClose').onclick=()=>$('settings').close();
 $('settings').addEventListener('click',e=>{ if (e.target===$('settings')) $('settings').close(); });
 applySkin(skin);
