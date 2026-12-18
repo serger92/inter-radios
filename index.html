@@ -126,13 +126,23 @@ select option{background:var(--panel)}
 .empty{grid-column:1/-1;padding:40px;text-align:center;color:var(--mute);border:1px dashed var(--line);border-radius:20px}
 
 /* Themes */
-.themes{display:flex;flex-direction:column;gap:8px}
-.themes>span{font-size:12px;color:var(--dim);padding-left:12px}
-#skins{display:flex;flex-wrap:wrap;gap:0}
-#skins button{width:36px;height:36px;border:0;background:none;padding:0;display:grid;place-items:center;border-radius:50%}
-#skins i{width:28px;height:28px;border-radius:50%;box-shadow:inset 0 0 0 1px #ffffff30,0 0 0 2px transparent;transition:box-shadow .2s,transform .2s}
-#skins button:hover i{transform:scale(1.1)}
-#skins button[aria-pressed=true] i{box-shadow:inset 0 0 0 1px #ffffff30,0 0 0 2px var(--bg),0 0 0 4px var(--ink)}
+.gear{margin-left:auto;width:40px;height:40px;border:0;border-radius:12px;background:none;color:var(--mute);display:grid;place-items:center;transition:background .2s,color .2s,transform .4s}
+.gear:hover{background:var(--glass2);color:var(--ink);transform:rotate(45deg)}
+.gear svg{width:22px;height:22px}
+dialog.set{width:min(460px,calc(100vw - 32px));padding:0;border:1px solid var(--line);border-radius:24px;background:color-mix(in srgb,var(--panel) 88%,transparent);color:var(--ink);backdrop-filter:blur(30px);-webkit-backdrop-filter:blur(30px);box-shadow:0 40px 100px -30px #000}
+dialog.set::backdrop{background:#0008;backdrop-filter:blur(4px)}
+dialog.set[open]{animation:pop .2s ease-out}
+@keyframes pop{from{opacity:0;transform:translateY(10px) scale(.98)}}
+.set header{display:flex;align-items:center;justify-content:space-between;padding:18px 18px 6px 22px}
+.set h2{margin:0;font:700 20px "Space Grotesk",sans-serif}
+.set h3{margin:14px 22px 10px;font-size:13px;font-weight:600;color:var(--dim)}
+.set .x{width:40px;height:40px;border:0;border-radius:50%;background:var(--glass2);display:grid;place-items:center}
+.set .x svg{width:18px;height:18px}
+#skins{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding:0 22px 22px}
+#skins button{display:flex;flex-direction:column;align-items:center;gap:8px;padding:14px 6px 12px;border:1px solid var(--line);border-radius:16px;background:var(--glass);color:var(--mute);font-size:13px;font-weight:500;transition:border-color .2s,background .2s}
+#skins button:hover{background:var(--glass2);color:var(--ink)}
+#skins button[aria-pressed=true]{border-color:var(--ink);color:var(--ink);background:var(--glass2)}
+#skins i{width:40px;height:40px;border-radius:50%;box-shadow:inset 0 0 0 1px #ffffff30}
 .tip{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);opacity:0;padding:10px 16px;border-radius:99px;background:var(--panel);border:1px solid var(--line);font-size:14px;z-index:9;transition:.25s;pointer-events:none}
 .tip.show{opacity:1;transform:translate(-50%,0)}
 /* Mobile */
@@ -143,9 +153,6 @@ select option{background:var(--panel)}
   nav{flex-direction:row;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:0 16px}
   nav button{flex:none;height:38px;border-radius:99px;background:var(--glass)}
   nav small,.side-foot{display:none}
-  .themes{flex-direction:row;align-items:center;gap:6px}
-  .themes>span{padding:0}
-  #skins{flex-wrap:nowrap;overflow-x:auto}
   .tip{bottom:100px}
   main{padding:18px 16px 120px;gap:22px}
   .hero{grid-template-columns:92px minmax(0,1fr);gap:4px 16px;padding:16px;border-radius:22px;align-items:start}
@@ -178,11 +185,10 @@ select option{background:var(--panel)}
 <div class="aurora" aria-hidden="true"><i class="a1"></i><i class="a2"></i><i class="a3"></i></div>
 <div class="app" id="app">
   <aside>
-    <div class="brand"><i></i>InterRadios</div>
+    <div class="brand"><i></i>InterRadios<button class="gear" id="gear" aria-label="Réglages" title="Réglages" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button></div>
     <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
       <input id="q" type="search" placeholder="Rechercher une radio…" aria-label="Rechercher une radio" autocomplete="off"></label>
     <nav id="tabs" aria-label="Catégories"></nav>
-    <div class="themes"><span>Thème</span><div id="skins" role="group" aria-label="Thème de couleurs"></div></div>
     <div class="side-foot"><div id="clock"></div>Espace : lecture/pause · ↑ ↓ volume · ← → changer de station<br><br>Annuaire Explorer et secours des flux : <a href="https://www.radio-browser.info" target="_blank" rel="noopener">radio-browser.info</a></div>
   </aside>
 
@@ -215,6 +221,11 @@ select option{background:var(--panel)}
   </main>
 </div>
 
+<dialog class="set" id="settings" aria-labelledby="setTitle">
+  <header><h2 id="setTitle">Réglages</h2><button class="x" id="setClose" aria-label="Fermer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></header>
+  <h3>Thème de couleurs</h3>
+  <div id="skins" role="group" aria-label="Thème de couleurs"></div>
+</dialog>
 <div class="tip" id="tip" role="status"></div>
 <div class="mini" id="mini">
   <span class="logo" id="miniLogo">FR</span>
@@ -585,7 +596,7 @@ $('sleep').onchange=e=>{
   if (m) sleepT=setTimeout(()=>{ if(state==='playing'||state==='loading') toggle(); e.target.value='0'; }, m*60000);
 };
 addEventListener('keydown',e=>{
-  if (e.target.matches('input,select,textarea')) return;
+  if (e.target.matches('input,select,textarea') || $('settings').open) return;
   if (e.code==='Space'){ e.preventDefault(); toggle(); }
   else if (e.key==='ArrowUp'){ e.preventDefault(); setVol(audio.volume+.05); }
   else if (e.key==='ArrowDown'){ e.preventDefault(); setVol(audio.volume-.05); }
@@ -610,10 +621,13 @@ function applySkin(k, announce){
   if (k==='aurora') document.documentElement.removeAttribute('data-skin'); else document.documentElement.dataset.skin = k;
   const sk = SKINS.find(x=>x[0]===k);
   document.querySelector('meta[name=theme-color]').content = sk[3];
-  $('skins').innerHTML = SKINS.map(([id,l,g])=>`<button data-k="${id}" aria-pressed="${id===k}" aria-label="Thème ${l}" title="${l}"><i style="background:${g}"></i></button>`).join('');
+  $('skins').innerHTML = SKINS.map(([id,l,g])=>`<button data-k="${id}" aria-pressed="${id===k}"><i style="background:${g}" aria-hidden="true"></i>${l}</button>`).join('');
   if (announce){ const t=$('tip'); t.textContent='Thème : '+sk[1]; t.classList.add('show'); clearTimeout(t._h); t._h=setTimeout(()=>t.classList.remove('show'),1400); }
 }
-$('skins').addEventListener('click',e=>{ const b=e.target.closest('[data-k]'); if(b) applySkin(b.dataset.k,true); });
+$('skins').addEventListener('click',e=>{ const b=e.target.closest('[data-k]'); if(b) applySkin(b.dataset.k); });
+$('gear').onclick=()=>{ const d=$('settings'); if (d.showModal) d.showModal(); else d.setAttribute('open',''); };
+$('setClose').onclick=()=>$('settings').close();
+$('settings').addEventListener('click',e=>{ if (e.target===$('settings')) $('settings').close(); });
 applySkin(skin);
 const last = store.get('last',null);
 if (last){ show(last); $('npState').textContent=$('miniState').textContent='Dernière écoute · touchez lecture'; }
