@@ -44,6 +44,7 @@ button{cursor:pointer;-webkit-tap-highlight-color:transparent}
 
 /* Sidebar */
 aside{position:sticky;top:0;height:100vh;padding:26px 20px;border-right:1px solid var(--line);background:color-mix(in srgb,var(--ink) 2%,transparent);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);display:flex;flex-direction:column;gap:22px}
+.topbar{display:contents}
 .brand{display:flex;align-items:center;gap:10px;font:700 20px "Space Grotesk",sans-serif}
 .brand i{width:26px;height:26px;border-radius:8px;background:conic-gradient(from 200deg,var(--st),#4f46e5,#00c2ff,var(--st));box-shadow:0 0 24px -4px var(--st);transition:background 1s}
 .search{position:relative}
@@ -354,8 +355,10 @@ body.fs .fsclock{display:block;position:absolute;top:3vh;left:6vw;font:600 clamp
   nav button{flex:none;height:38px;border-radius:99px;background:var(--glass)}
   nav small,.side-foot{display:none}
   /* phone: no logo row; settings and install buttons sit beside the search field */
-  aside{display:grid;grid-template-columns:minmax(0,1fr) auto auto;column-gap:0}
-  aside>*{grid-column:1/-1}
+  /* the sidebar dissolves into the page: the search row is a bar stuck to the top of the screen, the tabs scroll with the page */
+  aside{display:contents}
+  .topbar{position:sticky;top:0;z-index:6;display:grid;grid-template-columns:minmax(0,1fr) auto auto;column-gap:0;padding:calc(12px + env(safe-area-inset-top)) 16px 10px;background:color-mix(in srgb,var(--bg) 80%,transparent);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px)}
+  nav#tabs{margin:0;padding:4px 16px 12px;border-bottom:1px solid var(--line)}
   .brand{display:contents}.brand i,.brand span{display:none}
   .search{grid-row:1;grid-column:1}
   .brand .gear,.brand .inst{grid-row:1;align-self:center;margin-left:8px;width:44px;height:44px;border-radius:12px;background:var(--glass);border:1px solid var(--line);color:var(--ink)}
@@ -399,9 +402,11 @@ body.fs .fsclock{display:block;position:absolute;top:3vh;left:6vw;font:600 clamp
 <div class="aurora" aria-hidden="true"><i class="a1"></i><i class="a2"></i><i class="a3"></i></div>
 <div class="app" id="app">
   <aside>
+    <div class="topbar">
     <div class="brand"><i></i><span>InterRadios</span><button class="inst" id="instSide" hidden aria-label="Installer l’application" title="Installer l’application" data-ia="aria-label:install,title:install"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></button><button class="gear" id="gear" aria-label="Réglages" title="Réglages" aria-haspopup="dialog" data-ia="aria-label:settings,title:settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button></div>
     <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
       <input id="q" type="search" placeholder="Rechercher une radio…" aria-label="Rechercher une radio" autocomplete="off" data-ia="placeholder:searchPh,aria-label:searchL"></label>
+    </div>
     <nav id="tabs" aria-label="Catégories" data-ia="aria-label:categories"></nav>
     <div class="side-foot"><div id="clock"></div><span data-i="help">Espace : lecture/pause · ↑ ↓ volume · ← → changer de station · S : radio surprise</span><br><br><span data-i="dirCredit">Annuaire Explorer et secours des flux :</span> <a href="https://www.radio-browser.info" target="_blank" rel="noopener">radio-browser.info</a></div>
   </aside>
