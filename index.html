@@ -353,6 +353,14 @@ body.fs .fsclock{display:block;position:absolute;top:3vh;left:6vw;font:600 clamp
   nav{flex-direction:row;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:0 16px}
   nav button{flex:none;height:38px;border-radius:99px;background:var(--glass)}
   nav small,.side-foot{display:none}
+  /* phone: no logo row; settings and install buttons sit beside the search field */
+  aside{display:grid;grid-template-columns:minmax(0,1fr) auto auto;column-gap:0}
+  aside>*{grid-column:1/-1}
+  .brand{display:contents}.brand i,.brand span{display:none}
+  .search{grid-row:1;grid-column:1}
+  .brand .gear,.brand .inst{grid-row:1;align-self:center;margin-left:8px;width:44px;height:44px;border-radius:12px;background:var(--glass);border:1px solid var(--line);color:var(--ink)}
+  .brand .gear{grid-column:2}.brand .inst{grid-column:3}
+  .brand .inst[hidden]{display:none}
   .tip{bottom:100px}
   main{padding:18px 16px 120px;gap:22px}
   .hero{grid-template-columns:92px minmax(0,1fr);gap:4px 16px;padding:16px;border-radius:22px;align-items:start}
@@ -391,7 +399,7 @@ body.fs .fsclock{display:block;position:absolute;top:3vh;left:6vw;font:600 clamp
 <div class="aurora" aria-hidden="true"><i class="a1"></i><i class="a2"></i><i class="a3"></i></div>
 <div class="app" id="app">
   <aside>
-    <div class="brand"><i></i>InterRadios<button class="inst" id="instSide" hidden aria-label="Installer l’application" title="Installer l’application" data-ia="aria-label:install,title:install"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></button><button class="gear" id="gear" aria-label="Réglages" title="Réglages" aria-haspopup="dialog" data-ia="aria-label:settings,title:settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button></div>
+    <div class="brand"><i></i><span>InterRadios</span><button class="inst" id="instSide" hidden aria-label="Installer l’application" title="Installer l’application" data-ia="aria-label:install,title:install"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></button><button class="gear" id="gear" aria-label="Réglages" title="Réglages" aria-haspopup="dialog" data-ia="aria-label:settings,title:settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button></div>
     <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
       <input id="q" type="search" placeholder="Rechercher une radio…" aria-label="Rechercher une radio" autocomplete="off" data-ia="placeholder:searchPh,aria-label:searchL"></label>
     <nav id="tabs" aria-label="Catégories" data-ia="aria-label:categories"></nav>
