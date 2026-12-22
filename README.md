@@ -104,6 +104,16 @@ Leur site web se règle dans la liste `EU_SITE` (nom de la station → adresse).
 
 Les radios du reste du monde sont dans `W_RAW`, au même format avec le site web en septième colonne. Leurs flux sont tous trouvés automatiquement dans radio-browser.info.
 
+## Sécurité et vie privée
+
+- **Aucun serveur ni compte** : tout ce que vous enregistrez (favoris, stations, historique, statistiques, image de fond) reste dans votre navigateur.
+- **Politique de sécurité du contenu** (balise `Content-Security-Policy` en tête de `index.html`) : le navigateur n'accepte des scripts que du site lui-même et du kit Google Cast, et des requêtes de données que vers l'annuaire radio-browser.info et les services de titres en cours. Pour ajouter un service de titres en cours, ajoutez aussi son adresse dans `connect-src`.
+- **Contrôle d'intégrité** des drapeaux chargés depuis jsDelivr : si le fichier était modifié, le navigateur le refuserait (les drapeaux disparaîtraient, l'app continuerait de marcher). Pour changer de version de flag-icons, il faut recalculer l'empreinte `integrity`.
+- **Polices intégrées** : aucune requête vers Google Fonts.
+- **Données vérifiées** : au démarrage et à chaque import, les adresses doivent commencer par `https://` (ou `http://` pour les flux et sites), les couleurs doivent être des codes couleur, et seuls les réglages connus de l'app sont importés. Un fichier de sauvegarde modifié ne peut donc ni lancer de code ni faire contacter un autre site.
+- **Ce qui sort de votre appareil** : vos recherches Explorer (radio-browser.info), les demandes de titres en cours, l'adresse des sites de stations sans logo (service d'icônes de Google) et, bien sûr, l'écoute elle-même auprès de chaque radio.
+- **Le fichier exporté** contient votre historique et vos statistiques : gardez-le pour vous.
+
 ## Limites
 
 - Les flux sont diffusés directement par les radios. Une station peut changer l'adresse de son flux : le secours automatique couvre la plupart des cas, sinon il faut corriger l'`url` dans la liste.
@@ -117,6 +127,6 @@ Les radios du reste du monde sont dans `W_RAW`, au même format avec le site web
 - Flux audio : les radios elles-mêmes.
 - Annuaire et adresses de secours : [radio-browser.info](https://www.radio-browser.info) (données libres).
 - Diffusion : kit Google Cast, chargé seulement dans les navigateurs compatibles.
-- Polices : Inter et Space Grotesk (Google Fonts).
+- Polices : Inter et Space Grotesk (licence SIL Open Font), intégrées dans `index.html`.
 - Drapeaux : [flag-icons](https://github.com/lipis/flag-icons) (licence MIT).
 - Fond de carte : [Natural Earth](https://www.naturalearthdata.com) (domaine public), via [world-atlas](https://github.com/topojson/world-atlas), simplifié et projeté en Equal Earth.
